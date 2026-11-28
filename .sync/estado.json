@@ -369,6 +369,14 @@
     "sha": "2729a1cbbe89a7f9214ad1e904c3f26e2c8027025b2ef83e98f76ffeb5df7e14",
     "updatedAt": "2026-11-25T17:00:12.940670Z"
   },
+  "triagem-assessoria-next": {
+    "arquivos": [
+      "SKILL.md"
+    ],
+    "pasta": "01 Editorial/01 Rotinas de notícias/triagem-assessoria-next",
+    "sha": "15b6063751326011f3d894c9a74b90d777edea5beef650219509d19d8a0dc763",
+    "updatedAt": "2026-11-28T21:01:51.245124Z"
+  },
   "validacao-diaria-datafe": {
     "arquivos": [
       "SKILL.md"
