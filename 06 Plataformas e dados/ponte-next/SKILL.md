@@ -1,6 +1,6 @@
 ---
 name: ponte-next
-description: "Inventaria projetos corporativos, consulta o Manifesto Canônico da Ponte Next no Google Drive, consolida decisões e conclusões com fontes e prepara sincronização auditável entre Claude e ChatGPT. Use quando o usuário pedir Ponte Next, sincronização de projetos, memória compartilhada, estado atual, inventário, auditoria de conhecimentos ou cadastro de projeto novo."
+description: "Inventaria projetos corporativos, consulta o Manifesto Canônico da Ponte Next no Google Drive, consolida decisões e conclusões com fontes e prepara sincronização auditável entre Claude e ChatGPT. Use quando o usuário pedir Ponte Next, sincronização de projetos, memória compartilhada, estado atual, inventário, auditoria de conhecimentos, conferência de lacunas ou cadastro de projeto novo."
 ---
 
 # Ponte Next — memória corporativa compartilhada
@@ -44,6 +44,20 @@ Vale quando o usuário pedir ("Ponte Next: cadastrar o projeto X") e na tarefa a
 5. Anexe o registro e o mapa geral no projeto nativo: no Claude, Contexto → Adicionar → Google Drive (deve aparecer "Fonte sincronizada"); no ChatGPT, Fontes → Adicionar fontes → Google Drive (deve aparecer "Última sincronização"). Não crie projeto na outra plataforma.
 6. Acrescente a linha no pareamento e registre a execução na aba Execuções. Nunca apague, renomeie, mova ou arquive projeto, arquivo ou linha.
 7. A fonte do Drive no ChatGPT não atualiza na hora: em 21/11/2026, três minutos depois de uma gravação, ela ainda estava na versão anterior e só atualizou com "Sincronizar novamente". Antes de trabalhar ou testar pelo ChatGPT, confira a data de "Última sincronização".
+
+## Conferência de lacunas do lado Claude ("Ponte Next: conferir")
+Vale quando o usuário pedir, dentro de um projeto do Claude, para conferir o que o Claude tem e o registro canônico não tem.
+1. Descubra o registro canônico do projeto pela aba Projetos do pareamento (linha da plataforma Claude com o link deste projeto) ou pelas instruções do projeto. Leia a versão atual completa com mcp__Google_Docs__read_doc (a saída grande vai para arquivo: use grep).
+2. Levante o lado Claude que este projeto alcança: documentos do projeto (Projects project_info e project_read), memória do projeto (/projects/<uuid>/...) e conversas do projeto (recent_chats e conversation_search, só deste projeto).
+3. Para cada decisão, número, proposta ou pendência do lado Claude, procure no registro por termos e valores característicos. Só o que não estiver lá entra.
+4. Acrescente no fim do registro (insertText com endOfSegmentLocation), uma entrada por assunto: data e hora (America/Sao_Paulo) | Origem: Claude (conferência do lado Claude) | status (hipótese, proposta ou decisão aprovada, sem promover proposta a decisão) | assunto | conteúdo | fontes e links | pendências | próxima ação. Nunca edite nem apague o que já existe; em divergência, nota de conflito com as duas versões.
+5. Confira a gravação relendo com read_doc (o snippet do Drive atrasa alguns minutos) e registre a execução na aba Execuções do pareamento.
+6. Responda com: o que entrou, o que já estava e o que não deu para conferir. O Claude não alcança outros projetos nem o ChatGPT a partir deste: diga isso e indique rodar o mesmo comando no outro projeto.
+
+## Instrução padrão para os projetos do ChatGPT
+Texto para colar nas instruções de cada projeto do ChatGPT pareado (com o registro anexado como fonte do Drive):
+"Antes de cada resposta sobre este projeto, leia a versão atual do registro canônico anexado (PONTE). Ao fechar qualquer decisão, proposta ou número, acrescente no fim do mesmo documento, na mesma hora: data e hora (America/Sao_Paulo) | origem ChatGPT | status (hipótese, proposta ou decisão aprovada) | assunto | conteúdo | fontes | pendências | próxima ação. Nunca apague nem reescreva o que já está lá. Se não conseguir acessar o documento, avise antes de responder."
+Para recuperar o que ficou só no ChatGPT, pedir lá: "Liste tudo o que decidimos, calculamos ou propusemos neste projeto que ainda não está no registro canônico e acrescente no fim do registro, um item por linha, com data, origem ChatGPT e status."
 
 ## Captura de conversas
 - Não alegue acesso a chats nativos do Claude/ChatGPT, históricos, mensagens ou memórias pessoais sem exportação ou API autorizada.
