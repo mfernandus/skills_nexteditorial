@@ -1,6 +1,6 @@
 ---
 name: "validacao-diaria-datafe"
-description: "Validação diária dos números do Datafé (datafe.com.br): confere o banco, uma amostra de municípios contra o IBGE (SIDRA) e o site publicado, e acusa igreja escondida, soma errada, dado vencido e erro de texto. Só lê."
+description: "Validação diária dos números do Datafé (datafe.com.br): confere o banco, uma amostra de municípios contra o IBGE (SIDRA), as escolas evangélicas contra a lista oficial da Rede Adventista e o site publicado, e acusa igreja escondida, soma errada, nome de pessoa ou bairro contado como igreja, dado vencido e erro de texto. Só lê."
 ---
 
 # Validação diária do Datafé
@@ -18,7 +18,8 @@ Regras:
 - Leitura pública pelo Supabase (o script usa): `https://mvxzozxjzbrzndaunlxj.supabase.co`, com a chave publicável que está no script.
 - Site publicado: https://datafe.com.br. O HTML pré-renderizado de cada página traz no título e no texto o percentual e o número de evangélicos (é o que o script confere).
 - IBGE: `https://apisidra.ibge.gov.br/values/...` (tabela 10183 para 2022, 10 anos ou mais, classificação c133 de religião; tabela 137 para 2010, igrejas, todas as idades). O terminal alcança o SIDRA; o servicodados.ibge.gov.br recusa leitura automática.
-- Tabelas: `religiao_censo`, `denominacoes_2010`, `denominacoes_2022_estimativa` (13 grupos por território desde 17/11/2026), `modelo_parametros`, `templos`, `mv_templos_municipio`, `v_municipio_religiao`, `materias_home`, `municipios`, `ufs`.
+- Tabelas: `religiao_censo`, `denominacoes_2010`, `denominacoes_2022_estimativa` (13 grupos por território desde 17/11/2026), `modelo_parametros`, `templos`, `mv_templos_municipio`, `v_municipio_religiao`, `materias_home`, `municipios`, `ufs`, `educacao_escolas` e `educacao_escolas_resumo` (página Educação cristã).
+- Lista oficial de unidades da Rede Adventista (a mesma do localizador encontreumaescola.com.br): `https://api-usuario.educacaoadventista.org.br/api/v1/encontre-uma-escola/localizacao`. O terminal alcança.
 
 ## Passo 1: painel de checagens no banco
 
@@ -291,6 +292,89 @@ if __name__ == '__main__':
 
 A última linha da saída começa com `RESUMO_JSON` e traz os totais e os problemas.
 
+## Passo 3: escolas evangélicas no banco
+
+Nasceu em 29/11/2026, quando Mário achou baixos os alunos adventistas e batistas. A conferência mostrou que o total batia com o Censo, mas achou escolas contadas por engano: "Batista" de bairro (Colégio Ideal Batista Campos, Belém), de sobrenome (Pereira Batista, Souza Batista, Lucena Batista, Batista Araújo) e "Adventista" de bairro (CEI Cohab Adventista, São Paulo, creche da ONG Turma da Touca). Também achou escolas que faltavam porque o Inep abrevia ("ESC ADV") ou inverte o nome ("BATISTA AGAPE COLEGIO").
+
+Rodar numa chamada só, com `mcp__Lovable__query_database`. Devolve 6 linhas.
+
+```sql
+with
+e as (select *, lower(translate(nome, 'áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ', 'aaaaeeiooouc aaaaeeiooouc')) n, lower(translate(coalesce(mantenedora,''), 'áàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ', 'aaaaeeiooouc aaaaeeiooouc')) m from educacao_escolas),
+r as (select * from educacao_escolas_resumo),
+e1 as (select (select escolas_forte from r where nivel='brasil') rf, (select alunos_forte from r where nivel='brasil') ra, count(*) filter (where confianca='forte') ef, sum(alunos_basica) filter (where confianca='forte') ea, (select escolas_provavel from r where nivel='brasil') rp, count(*) filter (where confianca='provavel') ep from e),
+e2 as (select count(*) n from r u join (select uf, count(*) filter (where confianca='forte') f, sum(alunos_basica) filter (where confianca='forte') a from e group by 1) s on s.uf=u.codigo where u.nivel='uf' and (u.escolas_forte<>s.f or u.alunos_forte<>s.a)),
+e3 as (select count(*) n, string_agg(nome||' ('||municipio||'-'||uf||')', '; ') ex from e where denominacao_slug='batista' and regra='batista'
+  and (n ~ '\m(joao|sao|vovo|tia|tio|dona|seu) batista' or n ~ 'batista (campos|araujo|de souza|da silva|dos santos|do nascimento|de oliveira|filho|neto|junior)' or n ~ '\m(araujo|lucena|silva|souza|santos|oliveira|pereira|lima|costa|alves|adnilson|abdon|aquiles) batista')),
+e4 as (select count(*) n, string_agg(nome||' ('||municipio||'-'||uf||') · '||coalesce(mantenedora,'sem mantenedora'), '; ') ex from e where denominacao_slug='adventista' and m <> '' and m !~ '(advent|adv |iasd|setimo dia)'),
+e5 as (select count(*) n, string_agg(nome||' ('||municipio||'-'||uf||')', '; ') ex from e where denominacao_slug='adventista' and n ~ '(cohab|conjunto|jardim|vila|bairro|parque) (instituto )?adventista'),
+e6 as (select count(*) n from e where confianca='provavel' and (n ~ '^(colegio|escola|centro educacional|instituto) batista' or n ~ ' batista (colegio|escola)$' or n ~ '^(esc|col|cole|colegio|escola) adv'))
+select 1 ordem, 'Escolas: resumo Brasil = soma das escolas' checagem, case when rf=ef and ra=ea and rp=ep then 'ok' else 'erro' end status, 'forte '||ef||'/'||ea||' x resumo '||rf||'/'||ra||'; provável '||ep||' x '||rp detalhe from e1
+union all select 2, 'Escolas: estado = soma das escolas', case when n=0 then 'ok' else 'erro' end, n||' estados' from e2
+union all select 3, 'Batista: nome de pessoa ou lugar contado como igreja', case when n=0 then 'ok' else 'alerta' end, n||' '||coalesce(ex,'') from e3
+union all select 4, 'Adventista: mantenedora que não é da rede', case when n<=2 then 'ok' else 'alerta' end, n||' (linha de base 2: Rui Barbosa-Gravataí e Rio Grande) '||coalesce(ex,'') from e4
+union all select 5, 'Adventista: nome de bairro contado como igreja', case when n=0 then 'ok' else 'alerta' end, n||' '||coalesce(ex,'') from e5
+union all select 6, 'Prováveis com igreja no nome (devia ser forte)', case when n=0 then 'ok' else 'alerta' end, n||' escolas' from e6
+order by 1;
+```
+
+O que cada checagem pega:
+1–2. O resumo (Brasil e estados) bate com a soma das escolas. Toda correção de escola mexe nos dois.
+3. "Batista" que é nome de pessoa (João Batista, Vovó Batista, Pereira Batista) ou de lugar (Batista Campos, bairro de Belém) contado como igreja. Para cada achado, procurar a escola na web: só fica se ela se apresentar como batista.
+4. Escola adventista com mantenedora que não é da rede. Linha de base 2: o Colégio Adventista Rui Barbosa (Gravataí, se diz cristão, fora da lista oficial) e a Escola Adventista de Rio Grande (na lista oficial, mantenedora desatualizada no Inep).
+5. "Adventista" de bairro: em São Paulo, Cohab Instituto Adventista é bairro.
+6. Escola com igreja no nome que ficou na camada provável (erro do nome invertido ou abreviado).
+
+## Passo 4: lista oficial da Rede Adventista (só às segundas)
+
+Gravar em `~/validacao-datafe/rede_adventista.py` (sobrescrever) e rodar `cd ~/validacao-datafe && python3 -I rede_adventista.py`. Compara, cidade por cidade, as unidades da rede com as escolas adventistas do banco. Diferenças já explicadas ficam em CONHECIDAS e não voltam como novidade; cidade nova na saída é alerta (escola que falta no banco ou unidade aberta depois do Censo).
+
+```python
+"""Datafé: confere a lista oficial de unidades da Rede Adventista contra as escolas adventistas do banco.
+Só lê. Uso: python3 -I rede_adventista.py
+Imprime as cidades em que a rede tem mais unidades que o banco, separando as já conhecidas, e uma linha RESUMO_JSON."""
+import collections, json, re, unicodedata, urllib.request
+
+API = 'https://api-usuario.educacaoadventista.org.br/api/v1/encontre-uma-escola/localizacao'
+SB = 'https://mvxzozxjzbrzndaunlxj.supabase.co/rest/v1/educacao_escolas?select=municipio,uf&denominacao_slug=eq.adventista&limit=2000'
+KEY = 'sb_publishable_ewekwTa4nrpdlXkhyfdYGg_IZkZskj2'  # chave publicável (leitura pública)
+# Diferenças já explicadas em 29/11/2026: abertas depois do Censo 2025, paralisada, ou cadastro que não é escola
+CONHECIDAS = {('BA', 'irece'): 1, ('PI', 'teresina'): 1, ('RJ', 'resende'): 1, ('RS', 'osorio'): 1, ('SP', 'atibaia'): 1,
+              ('SP', 'mogi das cruzes'): 1, ('SP', 'tatui'): 4, ('DF', 'brasilia'): 1, ('ES', 'vila velha'): 1,
+              ('MG', 'governador valadares'): 1, ('MT', 'varzea grande'): 1, ('RJ', 'rio de janeiro'): 1,
+              ('BA', 'salvador'): 1, ('SP', 'sao bernardo do campo'): 1}
+
+def norm(s):
+    return re.sub(r'[\s-]+', ' ', unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().lower()).strip()
+
+def get(url, headers=None):
+    req = urllib.request.Request(url, headers=headers or {'User-Agent': 'Mozilla/5.0 (validacao-datafe)'})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        return json.loads(r.read().decode('utf-8', 'ignore'))
+
+rede = get(API)['result']['data']
+banco = get(SB, {'apikey': KEY, 'Authorization': 'Bearer ' + KEY})
+cr = collections.Counter((x['estado'], norm(x['cidade'])) for x in rede)
+cb = collections.Counter((x['uf'], norm(x['municipio'])) for x in banco)
+novas, conhecidas = [], 0
+for k, v in sorted(cr.items()):
+    falta = v - cb.get(k, 0)
+    if falta <= 0:
+        continue
+    ja = min(falta, CONHECIDAS.get(k, 0))
+    conhecidas += ja
+    if falta > ja:
+        nomes = [x['nome'] for x in rede if (x['estado'], norm(x['cidade'])) == k]
+        novas.append({'cidade': f'{k[1]} ({k[0]})', 'faltam': falta - ja, 'unidades_da_rede': nomes})
+        print(f'[alerta] {k[1]} ({k[0]}): a rede lista {v}, o banco tem {cb.get(k, 0)} · {"; ".join(nomes)}')
+print(f'Rede: {len(rede)} unidades · banco: {len(banco)} escolas adventistas · diferenças conhecidas: {conhecidas}')
+print('RESUMO_JSON ' + json.dumps({'rede': len(rede), 'banco': len(banco), 'conhecidas': conhecidas, 'novas': novas}, ensure_ascii=False))
+```
+
+Para os batistas não há lista oficial nacional (a Rede Batista de Educação só reúne o Colégio Batista Mineiro e o Colégio Batista Brasil). A conferência batista é a do Passo 3.
+
+Regras do classificador para a próxima carga do Censo (anual, jan/fev): ler o nome abreviado ("ESC ADV", "COL ADV", "COLE") como adventista só quando a mantenedora for da rede; ler o nome invertido do Inep ("BATISTA AGAPE COLEGIO") como contexto institucional; "ADV COLEGIO" de Jaú, Botucatu e Barra Bonita e o IAE de Avaré não são adventistas.
+
 ## Como ler o resultado
 
 - **erro:** número diferente da fonte, soma que não fecha, igreja escondida, site mostrando outro número. Vai no topo do relatório.
@@ -307,7 +391,7 @@ Problema já achado e já corrigido no preview, esperando publicação, não vol
 
 ## Saída
 
-- **Tudo ok:** uma linha só. Ex.: "Datafé, 18/11: 15 checagens no banco e N conferências contra o IBGE e o site, tudo certo." (N = linhas que o script imprimiu, sem contar a do RESUMO_JSON.)
+- **Tudo ok:** uma linha só. Ex.: "Datafé, 18/11: 21 checagens no banco e N conferências contra o IBGE e o site, tudo certo." (15 do Passo 1 e 6 do Passo 3; N = linhas que o script imprimiu, sem contar a do RESUMO_JSON. Às segundas, somar a conferência da Rede Adventista.)
 - **Com problema:** mensagem curta. Primeiro os erros, depois os alertas, cada um com a correção proposta e a pergunta de ok. Depois, em uma linha, as pendências conhecidas. No fim, a contagem do que passou.
 - O relatório é para Mário: não assinar.
 - Se a ferramenta Projects estiver disponível e o projeto "Evangelicos em numeros 2026" estiver ligado, acrescentar no doc `claude/validacao-datafe.md` uma linha datada só quando houver erro ou alerta novo (não gravar rodada sem novidade).
@@ -316,6 +400,8 @@ Problema já achado e já corrigido no preview, esperando publicação, não vol
 ## Histórico
 
 - 17/11/2026: primeira rodada, feita à mão. Achou a Maranata escondida em Vitória (14,2% dos evangélicos em 2010, 3ª igreja da cidade) e a Luterana escondida em 320 municípios. A estimativa passou de 6 para 12 igrejas (Maranata, Luterana, Presbiteriana, Metodista, Deus é Amor e O Brasil para Cristo, todas com correlação de pelo menos 0,5 entre os templos do CNEFE e o Censo 2010), com regra própria para as paróquias luteranas registradas como "Comunidade Evangélica" nas 222 cidades de maioria luterana. Achou também "em Espírito Santo" e "em Amazonas" nas páginas de estado.
+
+- 29/11/2026: Passos 3 e 4 (escolas). A conferência com a lista oficial da Rede Adventista (355 unidades) e com a web achou 2 escolas que faltavam (Montes Claros e Batista Ágape, corrigidas) e escolas contadas por engano, por nome de pessoa ou de bairro.
 
 ## Modelo recomendado
 - Nível: Sonnet
