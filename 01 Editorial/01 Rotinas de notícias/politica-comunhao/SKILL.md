@@ -48,6 +48,10 @@ O agendamento começa 20 minutos antes. Descubra a rodada e o dia com `TZ=Americ
 
 ## 4. Onde procurar
 
+**Cargo, partido e mandato** do político saem do modo autoridades (seção 4A) da skill
+`enriquecimento-next` (TSE, APIs da Câmara e do Senado, sites oficiais). A fé continua só pela regra do
+item 2 desta skill: nunca pela Lemit, pelo Nextor ou por dedução.
+
 1. **Espírito Santo:** notícias da Assembleia Legislativa (al.es.gov.br), da Câmara de Vitória e das câmaras da Grande Vitória; Agência Senado para os senadores do ES; Agência Câmara para os deputados do ES. Acervo NEIA da Comunhão e da ES Brasil para saber quais políticos capixabas a casa já apresentou como evangélicos.
 2. **Senado:** página de tag por parlamentar da Agência Senado (`https://www12.senado.leg.br/noticias/tags/Senador%20<Nome>` ou `Senadora%20<Nome>`), que lista as notícias com data e hora; Rádio Senado; comissões (CDH, CAS, CE) e Plenário.
 3. **Câmara:** página do deputado (`https://www.camara.leg.br/deputados/<id>`: notícias, cargos e números do mandato) e Agência Câmara de Notícias. A página `/biografia` é bloqueada para leitura automática: use a página principal.
