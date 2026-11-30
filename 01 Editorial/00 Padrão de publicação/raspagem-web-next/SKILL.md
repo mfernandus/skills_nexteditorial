@@ -1,6 +1,6 @@
 ---
 name: "raspagem-web-next"
-description: "Raspagem na web pela API do Firecrawl, com até três contas usadas em ordem até acabar o limite de cada uma (sem Apify desde 20/11/2026). Vale para tudo da Next que precise de raspagem: rotinas e skills da ES Brasil, da Comunhão, do Datafé, do Destinos ES e do Prócidade, e as conversas e buscas do Mário. Use sempre que uma página não abrir na leitura comum por ser feita em JavaScript, quando for preciso descobrir as páginas de um site ou trazer o texto de vários resultados de busca de uma vez. Diz onde ficam as chaves (na memória, nunca na skill) e traz o script raspar.py, os tetos de crédito, o que nunca se raspa e os avisos de crédito baixo ou esgotado."
+description: "Raspagem na web pela API do Firecrawl, com as contas usadas em ordem até acabar o limite de cada uma (sem Apify desde 20/11/2026). Vale para tudo da Next que precise de raspagem: rotinas e skills da ES Brasil, da Comunhão, do Datafé, do Destinos ES e do Prócidade, e as conversas e buscas do Mário. Use sempre que uma página não abrir na leitura comum por ser feita em JavaScript, quando for preciso descobrir as páginas de um site ou trazer o texto de vários resultados de busca de uma vez. Diz onde ficam as chaves (na memória, nunca na skill) e traz o script raspar.py, os tetos de crédito, o que nunca se raspa e os avisos de crédito baixo ou esgotado."
 ---
 
 # Raspagem na web: Firecrawl, com as contas usadas em ordem
@@ -17,7 +17,7 @@ Skill de apoio do `padrao-publicacao-next`, criada em 17/11/2026 a pedido de Má
 
 Site que bloqueia leitura automática continua fora, em qualquer caso (seção 3).
 
-**Sem terminal** (conversa sem acesso a comandos, ou sem acesso à api.firecrawl.dev): use o conector Firecrawl do Claude, se estiver ligado, com as mesmas regras e tetos. Ele gasta da conta em que foi conectado, não das três contas da seção 1: diga isso no fim da resposta.
+**Sem terminal** (conversa sem acesso a comandos, ou sem acesso à api.firecrawl.dev): use o conector Firecrawl do Claude, se estiver ligado, com as mesmas regras e tetos. Ele gasta da conta em que foi conectado, não das contas da seção 1: diga isso no fim da resposta.
 
 **Para que serve:** achar pauta e nome (de artista, bar, casa de show, político) com o texto das páginas na mesma chamada, descobrir as URLs de um site sem ler página por página e ler páginas que só carregam por JavaScript (Sympla por cidade, datafe.com.br). Não serve para abrir site que bloqueia leitura automática (seção 3).
 
@@ -72,7 +72,7 @@ Grave `raspar.py` na mesma pasta (o código está no fim desta skill) e use:
 
 ## 4. Tetos de crédito
 
-O plano gratuito do Firecrawl tem 1.000 créditos por mês em cada conta, e cada conta renova na própria data (o `creditos` mostra a de cada uma). Com três contas, são até 3.000 créditos por mês. Logo depois de `creditos`, rode `python3 raspar.py teto N` com o teto da rotina. Chegou ao teto, siga com WebFetch e WebSearch.
+O plano gratuito do Firecrawl tem 1.000 créditos por mês em cada conta, e cada conta renova na própria data (o `creditos` mostra a de cada uma). Com quatro contas (a quarta, mfernandus@outlook.com, entrou em 29/11/2026), são até 4.000 créditos por mês. Logo depois de `creditos`, rode `python3 raspar.py teto N` com o teto da rotina. Chegou ao teto, siga com WebFetch e WebSearch.
 
 | Rotina | Teto | Mês (estimado) |
 |---|---|---|
@@ -88,13 +88,14 @@ O plano gratuito do Firecrawl tem 1.000 créditos por mês em cada conta, e cada
 | Conversas e buscas do Mário | 30 por pedido, salvo ordem dele; diga no fim quantos créditos gastou | o que sobrar |
 | Datafé sob demanda (seção 7) | 60 por pedido, salvo ordem de Mário | o que sobrar |
 
-Com crédito **baixo** (seção 5), corte o teto da rotina pela metade. A soma dos tetos tem de caber nos cerca de 3.000 créditos do mês: se o saldo somado cair rápido demais, avise o Mário em vez de aumentar tetos.
+Com crédito **baixo** (seção 5), corte o teto da rotina pela metade. A soma dos tetos tem de caber nos cerca de 4.000 créditos do mês: se o saldo somado cair rápido demais, avise o Mário em vez de aumentar tetos.
 
 ## 5. Créditos baixos ou esgotados: avisar o Mário
 
 Rode `python3 raspar.py creditos` no começo da execução. O campo `aviso` diz o estado:
 
-- **aviso diário (sentinela):** a rotina `datafe-materia-diaria-comunhao` (8h37, todos os dias) roda `creditos` sempre, mesmo sem usar a raspagem, porque é ela que avisa o Mário uma vez por dia. Quando houver um destes avisos, ele vai na primeira linha da notificação dela, nesta ordem de gravidade:
+- **monitor das APIs (desde 29/11/2026):** a tarefa agendada "Monitor das APIs de raspagem e enriquecimento" (6h47 e 17h47) testa todas as contas do Firecrawl, faz uma raspagem de teste e testa o CNPJ Aberto, o Nextor e o Apollo, e avisa o Mário. Falha durante uma rodada segue a seção 10 da `enriquecimento-next`: nova tentativa depois de 60 segundos e, se falhar de novo, aviso imediato com o que parou e o que fazer.
+- **aviso diário (sentinela, reforço):** a rotina `datafe-materia-diaria-comunhao` (8h37, todos os dias) continua rodando `creditos` sempre, mesmo sem usar a raspagem. Quando houver um destes avisos, ele vai na primeira linha da notificação dela, nesta ordem de gravidade:
   - `firecrawl_esgotado`: "Raspagem parada: as contas do Firecrawl estão sem créditos. Compre créditos ou mande outra chave."
   - `firecrawl_erro` ou `conta_com_erro`: "Raspagem: a conta N do Firecrawl não respondeu (HTTP X). Confira a chave."
   - `firecrawl_baixo` (saldo somado das contas em 20% do plano somado, ou menos): "Firecrawl com créditos baixos: N restantes nas contas, a próxima renova em DD/MM."
