@@ -1,11 +1,11 @@
 ---
 name: revisar-skill-editorial
-description: "Revisão editorial da Next em três funções (fatos, integridade e voz da marca) para ES Brasil, Comunhão, Destinos ES, PróCidade, DataFé, ES em Números e demais produtos. Use antes de publicar matéria (as rotinas a carregam pela padrao-publicacao-next, hoje em modo sombra), quando alguém pedir para revisar, checar ou conferir um texto, legenda, chamada ou roteiro, e para auditar mudanças em skills editoriais. Emite parecer; não publica nem agenda."
+description: "Revisão editorial da Next em três funções (fatos, integridade e voz da marca) para ES Brasil, Comunhão, Destinos ES, PróCidade, DataFé, ES em Números e demais produtos. Use antes de publicar matéria (as rotinas a carregam pela padrao-publicacao-next e corrigem sem travar), quando alguém pedir para revisar, checar ou conferir um texto, legenda, chamada ou roteiro, e para auditar mudanças em skills editoriais. Emite parecer; não publica nem agenda."
 ---
 
 # Revisão Editorial Next v5.2
 
-Esta skill emite um **parecer**. Não publica, não agenda e não grava sobre o original. Quem publica é a rotina ou a pessoa, pelas regras da `padrao-publicacao-next`. Não peça aprovação humana por matéria.
+Esta skill emite um **parecer** e, no modo das rotinas, aponta as correções que a rotina aplica. Não publica, não agenda e não grava sobre o original no NX Feed: quem grava e publica é a rotina. Quem publica é a rotina ou a pessoa, pelas regras da `padrao-publicacao-next`. Não peça aprovação humana por matéria.
 
 As três funções (fatos, integridade, voz) e o árbitro estão em [funções](references/funcoes.md). Rodam em paralelo quando o ambiente permite e em sequência quando não; o parecer diz qual modo foi usado.
 
@@ -40,13 +40,17 @@ Resumo; o critério completo está em [funções](references/funcoes.md).
 - Qualquer CORRIGIR ou BLOQUEADO: **RETIDO**, com o motivo de cada função em uma linha.
 - Função que não conseguiu concluir: INDISPONÍVEL, e o resultado é RETIDO.
 
-### Modo sombra (vigente nas rotinas desde 30/11/2026, decisão do Mário Fernando)
+### Corrigir sem travar (vigente nas rotinas desde 30/11/2026, decisão do Mário Fernando)
 
-Enquanto a `padrao-publicacao-next` disser "modo sombra", o resultado **não muda nada na publicação**: a rotina publica como já faria e só registra o parecer no resumo da rodada, na seção **Revisão (sombra)**, uma linha por matéria:
+Enquanto a seção 14 da `padrao-publicacao-next` disser "corrigir sem travar", o resultado **nunca impede a publicação**:
+- A rotina aplica as correções sustentadas: fatos só com fonte clara e em todos os campos onde a informação aparece; integridade pelas regras da casa; voz sem mudar fato, atribuição nem grau de certeza. Depois, a função de fatos confere só os trechos alterados.
+- O que não se confirma vai ao ar como está e fica pendente. RETIDO ou BLOQUEADO viram "seria retida", com o motivo, e a matéria sai mesmo assim.
+- O resumo da rodada registra, na seção **Revisão**, uma linha por matéria:
 
-`Título — LIBERÁVEL` ou `Título — RETIDO · fatos: CORRIGIR (motivo) · integridade: APROVADO · voz: CORRIGIR (motivo) · modo sequencial`
+`Título — corrigida: fatos (período 2025 → jan-set 2026), voz (lead) · pendente: nenhuma · modo sequencial`
+`Título — sem correção · pendente: fatos (número da prefeitura não confirmado; seria retida) · modo sequencial`
 
-A revisão não substitui as regras que já bloqueiam hoje (seções 2.1, 4, 5 e 6 da `padrao-publicacao-next`): essas continuam valendo como sempre. A troca para o modo ativo (corrigir ou reter) é decisão do Mário Fernando e se faz só na `padrao-publicacao-next`.
+A revisão não substitui as regras que já bloqueiam hoje (seções 2.1, 4, 5 e 6 da `padrao-publicacao-next`). Passar a reter matéria é decisão do Mário Fernando e se faz só na `padrao-publicacao-next`.
 
 ## 5. Auditar mudanças em skills
 

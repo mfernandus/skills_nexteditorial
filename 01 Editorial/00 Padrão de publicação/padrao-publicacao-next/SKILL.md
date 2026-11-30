@@ -169,7 +169,7 @@ O script fica na skill `tratamento-fotos-next` (seção 8). A receita antiga des
    - **Imagens de IA para validar:** link da matéria, link da imagem e a legenda-fato (ou "legenda sem fato novo"), com a frase "Se precisar, troque no NX Feed.";
    - **Pautas locais:** só quando houver; veículo, ângulo, link do painel e o e-mail à Joviana (seção 7 da `pauta-local-next`);
    - **Também na rodada:** o que não foi publicado e o motivo (fora por regra de pauta, duplicado, superado, erro técnico), ajustes em matérias da redação, casos marcados "envolve parceiro";
-   - **Revisão (sombra):** uma linha por matéria publicada, no formato da `revisar-skill-editorial` (seção 14);
+   - **Revisão:** uma linha por matéria publicada, com o que foi corrigido e o que ficou pendente, no formato da `revisar-skill-editorial` (seção 14);
    - **Pendências:** erro técnico, SEO abaixo de 85, categoria recusada, dado não confirmado, conector fora, foto sem tratamento, lacuna no banco de fotos, peça do NXtab fora.
    - Seção sem itens: "nenhuma". A rotina pode acrescentar a parte própria dela (tabelas, metas, contagens).
 2. **Notificação do app Claude:** só quando houver matéria nova ou problema (a rotina pode pedir sempre). Rodada sem novidade termina com "Sem fato novo nesta rodada", sem notificação.
@@ -195,11 +195,17 @@ As rotinas dividem o mesmo limite de uso do plano com tudo o que o Mário faz no
 
 **Vale acima de qualquer rotina e de qualquer tarefa agendada**, para toda matéria que volta ao ar (`acervo-esbrasil`, `acervo-comunhao`, `artigos-acervo-esbrasil`, `artigos-acervo-comunhao`, `artigos-acervo-next` e as que vierem): todo dado datado do texto é procurado na fonte oficial mais recente. As regras completas estão na skill **`dados-e-graficos-next`**, que essas rotinas carregam sempre. Se ela não estiver disponível, siga a regra de dados da própria rotina e registre em Pendências "republicação: skill de apoio indisponível".
 
-## 14. Revisão editorial em modo sombra (decisão do Mário Fernando, 30/11/2026)
+## 14. Revisão editorial: corrigir sem travar (decisão do Mário Fernando, 30/11/2026)
 
 Toda matéria que a rodada vai publicar passa pela **`revisar-skill-editorial`** no **modo rotina**: uma rodada só, na versão final (título, linha fina, texto, legendas, peça do NXtab, SEO e chamada), com as três funções (fatos, integridade e voz), usando as fontes que a rodada já abriu e no máximo duas leituras novas por matéria (seção 11).
 
-1. **Quando:** depois de a matéria estar pronta e antes de `conferir_publicacao`. Matéria alterada depois da revisão volta a ser revisada.
-2. **Modo sombra:** o parecer **não muda a publicação**. A matéria segue o fluxo da seção 2 como sempre, e o resumo da rodada registra o parecer na seção "Revisão (sombra)" (seção 10). As regras que já bloqueiam (2.1, 4, 5 e 6) continuam valendo como antes.
-3. **Fora da revisão:** previsão do tempo, resultado de jogo sem análise e matéria só de agenda curta podem ser marcados "revisão dispensada: formato fixo"; o resto passa.
-4. **Mudança de modo:** sair do modo sombra (corrigir antes de publicar ou reter a matéria RETIDO) é decisão do Mário Fernando e se faz só aqui, trocando o item 2.
+1. **Quando:** depois de a matéria estar pronta e antes de `conferir_publicacao`.
+2. **Corrigir sem travar:** a rotina aplica as correções que a revisão sustentar e **a matéria sempre vai ao ar**. A revisão nunca retém matéria, nunca adia publicação e nunca troca a pauta.
+   - **Fatos:** corrige só o que tiver fonte clara (número, período, universo, nome, cargo, atribuição), em **todos** os campos onde a informação aparece. O que não se consegue confirmar vai como está e fica pendente no resumo.
+   - **Integridade:** corrige o que as regras desta skill já resolvem (crédito, link, caixa alta, campo faltando, categoria).
+   - **Voz:** aplica cortes e ajustes de forma que não mudem fato, atribuição nem grau de certeza.
+   - Depois de corrigir, a função de fatos confere só os trechos alterados, sem nova rodada completa.
+   - Parecer BLOQUEADO também não trava: a matéria vai ao ar e o resumo registra "seria retida" com o motivo.
+3. **Resumo:** a seção "Revisão" da seção 10 traz uma linha por matéria com o que foi corrigido e o que ficou pendente. As regras que já bloqueiam (2.1, 4, 5 e 6) continuam valendo como antes.
+4. **Fora da revisão:** previsão do tempo, resultado de jogo sem análise e matéria só de agenda curta podem ser marcados "revisão dispensada: formato fixo"; o resto passa.
+5. **Mudança de modo:** passar a reter matéria é decisão do Mário Fernando e se faz só aqui, trocando o item 2.
