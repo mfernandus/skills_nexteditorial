@@ -142,7 +142,29 @@ Empate: priorizar região/município que Mário estiver trabalhando no momento.
 - tags nos 4 eixos do site (Passo 5) e qual é a **primeira categoria**;
 - vinculados por tipo, e se algum vinculado está sem tipo de categoria (não aparece no site);
 - verificação, coordenadas, data da última edição;
-- tradução: campos que em `?lang=en` ou `?lang=es` ainda saem em português.
+- tradução: campos que em `?lang=en` ou `?lang=es` ainda saem em português;
+- **coerência com as experiências do site** (regra de Mário, 29/11/2026, a partir da lista Praia & Mar):
+  o ponto tem de aparecer só nas experiências que são verdade para ele. Ver a checagem do Passo 5, item 4.
+
+**Checagem das experiências (toda auditoria, inclusive a de fila e a de cidade).** Com a base dos
+pontos (`/api/mapa/filtrar?pontoturistico=true&include_tags=1`), montar a lista de cada experiência
+como o site monta e comparar com a categoria do lugar. Para **Praia & Mar**, acusar:
+1. ponto que entra pela tag e não tem categoria "Praia" nem "Ilha" (lagoa, rio, cachoeira, balneário,
+   parque, reserva, projeto Tamar, farol, baía, evento, município inteiro);
+2. praia (categoria "Praia") que não entra porque não tem nenhuma tag de praia;
+3. atrativo que repete a praia: falésias, mirante, vila ou cidade com o mesmo nome da praia
+   (Falésias de Nova Almeida × Nova Almeida; Falésias de Marataízes × Marataízes; Itaúnas × Praia de
+   Itaúnas). A praia fica na lista; o atrativo sai, com categoria de atrativo;
+4. ponto com o mesmo nome em dois municípios ou sem categoria (Lagoa Juparanã 3667 × 3815) → fila;
+5. tag de praia falsa no lugar ("Praia Urbana" em parque, Tamar, farol, baía, evento).
+O mesmo raciocínio vale para as outras experiências (ex.: "Cachoeiras" só em cachoeira; "Rio &
+Lagoa" sem praia de mar). Tag verdadeira que só põe o lugar na experiência errada (ex.: "Águas
+Calmas" em lagoa) não sai: o problema é da regra do site e vai para o relatório como pedido.
+
+Linha de base da Praia & Mar (29/11/2026, 543 pontos): 120 na lista, só 91 praias; 189 pontos com
+categoria "Praia", 98 fora da lista por falta de tag. Pedido ao Claude Code (Mário implementa):
+Praia & Mar, a coleção Praias e o filtro "Onde? Praia" saem da categoria "Praia"/"Ilha", não das
+tags. Repetir no relatório até estar no ar e, depois disso, conferir que nenhum não-praia entrou.
 
 Sem coordenadas → não buscar próximos; apontar no relatório.
 Eventos e festivais marcados como ponto (ex.: concurso, festival) não têm endereço fixo:
@@ -409,6 +431,12 @@ das mesmas tags.
    comodidades verdadeiras entram, porque viram selos e ícones no novo layout (25/11/2026).
 3. **Primeira categoria = selo do card**: a mais representativa vem primeiro (ex.: "Cachoeira"
    antes de "Estacionamento"). Propor a reordenação quando estiver errada.
+4. **Tags compartilhadas entre experiências**: "Águas Calmas", "Mergulho", "Frutos do Mar" e
+   "Tartaruga Marinha" estão na Praia & Mar e também descrevem lagoa, rio, restaurante ou projeto
+   ambiental. Antes de propor uma delas, conferir em que listas o ponto vai cair; se cair numa
+   experiência que não é verdade para ele, não propor e registrar no relatório. Tags de "Onde? Praia"
+   (Praia Urbana, Praia Selvagem, Praia com Falésias, Praia de Tombo, Areia Monazítica) só em lugar
+   com categoria "Praia" ou "Ilha" com praia. Tirar tag falsa entra no plano do Passo 7, com o ok de Mário.
 
 ## Passo 6 — Textos (prompts da casa)
 
@@ -517,6 +545,7 @@ ou na cidade errada é pior do que nenhuma: a curadoria cobre o lugar, os dados 
 | Dados | telefone (celular de 9 dígitos começando por 9 = WhatsApp), horário, site que abre e é do próprio lugar |
 | Dados | resumo do card (`ai_description` ou `about`) presente, sem nota e sem comodidade inventada; título sem sufixo de SEO |
 | Dados | tags verdadeiras (nada de "Cachoeiras" em rio nem tag de comodidade em praia ou igreja) |
+| Dados | experiências coerentes: o local só aparece nas experiências que são verdade (checagem do Passo 2; Praia & Mar só com praia, sem atrativo repetindo a praia) |
 | Fotos | principal existe, é horizontal e mostra o lugar; sem logo, selfie, texto por cima ou paisagem que não é do lugar |
 | Fotos | todas com `autoria`, `legenda` e `alt_text`; nenhuma repetida (hash 16×16, distância ≤ 20); todas com marca de tratamento no nome do arquivo e cópia local em mapas.nx.tv.br |
 | Fotos | mínimo de 5 em ponto turístico, 6 em hospedagem e 5 em restaurante (com a cobertura por categoria do Passo 4, item 11) e 3 nos demais locais |
@@ -658,3 +687,12 @@ deve olhar primeiro.
 - Nunca digitar senha nem criar conta; sem sessão, parar e pedir login.
 - Respeitar 120 req/min.
 - Nunca inventar dados de estabelecimento, telefone, horário ou preço.
+
+## Enriquecimento (desde 29/11/2026)
+
+Telefone, WhatsApp, horário, aberto ou fechado, cardápio e promoções de estabelecimento seguem também o
+modo estabelecimento (seção 3) da skill `enriquecimento-next`: Google → site oficial → iFood e
+reservas → CNPJ → Instagram e Facebook oficiais do lugar, lidos no Chrome logado de Mário (promoção só
+com validade, publicada pelo próprio lugar). Esta skill continua mandando em fotos, gravação e
+curadoria. Falha de API (Firecrawl, CNPJ Aberto, Google) segue a seção 10 da `enriquecimento-next`:
+nova tentativa e aviso imediato a Mário.
