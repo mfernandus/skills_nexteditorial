@@ -253,7 +253,10 @@ AJUSTES_NXTAB = {
     "y+=block(c.subtitle,p,y,ss,700,inner/.92,R.subInk||R.ink,cmp?1.34:1.4)": "y+=block(c.subtitle,p,y,ss,700,inner/.92,R.subInk||R.ink,cmp?1.22:1.3)",
     "y+=block(c.subtitle,p,y,ss,700,inner/.92,R.subInk||R.ink,cmp?1.2:1.35)": "y+=block(c.subtitle,p,y,ss,700,inner/.92,R.subInk||R.ink,cmp?1.22:1.3)",
     "parts.push('</g>')}y+=cmp?(c.format==='table'?5:2):6;bodyStart=parts.length": "parts.push('</g>')}y+=cmp?(c.format==='table'?10:9):10;bodyStart=parts.length",
-    'parts.splice(k2,0,`<g font-family="${NX_MYRIAD}" letter-spacing="0">`)': 'parts.splice(k2,0,`<g font-family="\'Arial Narrow\',\'Roboto Condensed\',\'Myriad Pro Condensed\',Arial,sans-serif" letter-spacing="0">`)',
+    # 30/11/2026 (v20): linha de apoio (legenda de tabelas e gráficos) com o mesmo espaçamento entre letras do título
+    # do box e do texto dos tópicos (-0,6), em vez de 0, que deixava a linha aberta demais (pedido da produção)
+    'parts.splice(k2,0,`<g font-family="\'Arial Narrow\',\'Roboto Condensed\',Arial,sans-serif" letter-spacing="0">`)': 'parts.splice(k2,0,`<g font-family="\'Arial Narrow\',\'Roboto Condensed\',Arial,sans-serif" letter-spacing="-0.6">`)',
+    'parts.splice(k2,0,`<g font-family="${NX_MYRIAD}" letter-spacing="0">`)': 'parts.splice(k2,0,`<g font-family="\'Arial Narrow\',\'Roboto Condensed\',Arial,sans-serif" letter-spacing="-0.6">`)',
 }
 
 
