@@ -140,6 +140,14 @@ Skill `raspagem-web-next`, **uma única consulta ao Firecrawl por dia** (decisã
 
 **Nunca pela raspagem:** os sites que esta skill diz que não abrem por leitura automática (teatro.ufes.br, Folha Vitória, Le Billet, prefeituras de Guarapari, Cachoeiro e Linhares), o Instagram e o esbrasil.com.br. Continuam como na 3.7.
 
+### 3.9 Enriquecimento (desde 29/11/2026)
+
+"Onde o artista toca no fim de semana", programação de uma casa ou festival e confirmação pelo
+Instagram e pelo Facebook oficiais seguem o modo agenda (seção 4) da skill `enriquecimento-next`:
+agenda oficial do artista → bilheterias → site e perfis oficiais das casas, lidos no Chrome logado de
+Mário, perfil por perfil. Falha de Firecrawl, CNPJ ou navegador segue a seção 10 dela (nova tentativa e
+aviso imediato). As regras desta skill (base de fontes, pistas, serviço) continuam valendo acima.
+
 ## 4. Tipos de matéria
 
 ### 4.1 Agenda cultural do dia
