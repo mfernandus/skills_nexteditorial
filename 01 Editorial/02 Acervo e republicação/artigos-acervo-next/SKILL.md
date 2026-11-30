@@ -109,7 +109,7 @@ A lista completa, com contagem por articulista, edições, status e fontes, est�
 - **Atemporalidade:** o argumento vale hoje sem depender do fato da época.
 - **Autonomia:** o texto se entende sozinho, sem nota de contexto ou com uma nota curta.
 - **Qualidade do original:** texto completo, sem trechos quebrados pela digitalização.
-- **Interesse:** tema procurado hoje ou com gancho de calendário próximo. Comunhão: Reforma (31/10), Ação de Graças (4ª quinta de novembro), Advento e Natal, Ano-Novo, Páscoa, Dia das Mães e dos Pais, Dia do Pastor (2º domingo de junho), Dia da Bíblia (2º domingo de dezembro), volta às aulas. **ES Brasil:** aniversário de Vitória (8/9), Dia do Espírito Santo (23/5), Dia da Indústria (25/5), Dia do Economista (13/8), Dia do Comerciante (16/7), Dia do Agricultor (28/7), Dia do Trabalho (1/5), virada do ano e planejamento.
+- **Interesse:** tema procurado hoje ou com gancho de calendário próximo. Comunhão: Reforma (31/10), Ação de Graças (4ª quinta de novembro), Natal (sem textos sobre o Advento, bloqueados pela `padrao-publicacao-next`, 2.1, item 4), Ano-Novo, Páscoa, Dia das Mães e dos Pais, Dia do Pastor (2º domingo de junho), Dia da Bíblia (2º domingo de dezembro), volta às aulas. **ES Brasil:** aniversário de Vitória (8/9), Dia do Espírito Santo (23/5), Dia da Indústria (25/5), Dia do Economista (13/8), Dia do Comerciante (16/7), Dia do Agricultor (28/7), Dia do Trabalho (1/5), virada do ano e planejamento.
 
 Contam também como gancho: o aniversário de morte do articulista (5, 10, 20 anos), o aniversário de nascimento e uma data citada no próprio texto (criação de um município, posse, fundação).
 
