@@ -30,10 +30,10 @@ for _arq, _peso, _estilo in (('MinionPro-Cn.otf', 400, 'normal'), ('MinionPro-Cn
                    ') format("opentype");font-weight:' + str(_peso) + ';font-style:' + _estilo + '}\n')
 if _faces:
     extra = _faces + '.flow{font-family:"Minion Pro Cond","Crimson Pro",Georgia,serif!important;font-size:17.04px!important;letter-spacing:-.015em}\n' + extra
-# Fotos internas (todas menos a de abertura) com cantos arredondados no mesmo raio das tabelas do NXtab
-# (12 unidades do desenho, 9,66 px na prova, cerca de 2,2 mm), pedido do editor em 23/11/2026.
+# Todas as fotos, inclusive a de abertura, com cantos arredondados no raio do estilo de objeto "Frame Box de foto 2026"
+# (5 pt, 7,74 px na prova), como no InDesign (23/11 e 26/11/2026; abertura corrigida na v18, 30/11/2026).
 # Intertítulo sem palavra sozinha na última linha (text-wrap: balance, mais espaço inseparável entre as duas últimas palavras).
-extra = '.ph:not(.opener)>img{border-radius:9.66px!important}\n.flow h4{text-wrap:balance}\n.page>figure.ph:not(.opener){margin-bottom:8px!important}\n.page>figure.nxtab[data-vaga="tabela"]{margin-bottom:6px!important}\n.page .flow h4{margin:var(--lin) 0 0!important;position:relative;top:calc(var(--lin)*-.35)}\n.page .flow>h4:first-child{margin-top:0!important}\n.page .flow h4.topo{top:0}\n' + extra
+extra = '.ph>img,.ph.opener>img{border-radius:7.74px!important}.ph .qr img{border-radius:0!important}\n.flow h4{text-wrap:balance}\n.page>figure.ph:not(.opener){margin-bottom:8px!important}\n.page>figure.nxtab[data-vaga="tabela"]{margin-bottom:6px!important}\n.page .flow h4{margin:var(--lin) 0 0!important;position:relative;top:calc(var(--lin)*-.35)}\n.page .flow>h4:first-child{margin-top:0!important;top:0!important}\n.page .flow h4.topo{top:0!important}\n' + extra
 if extra:
     head = head.replace('</style></head>', extra + '\n</style></head>', 1)
 
@@ -66,5 +66,36 @@ texto = re.sub(r'>([^<]+)<', lambda mm: '>' + _hifeniza(mm.group(1)) + '<', text
 texto = re.sub(r'<h4>.*?</h4>', lambda mm: mm.group(0).replace('\u00ad',''), texto, flags=re.S)
 texto = re.sub(r'(<h4>[^<]*?) (\S+</h4>)', lambda mm: mm.group(1) + '\u00a0' + mm.group(2), texto)
 html = head + '<div class="wrap" lang="pt-BR">' + nota + '\n' + corpo + '\n' + secoes + '</div>\n' + texto + tail
+
+
+def revisar_texto(corpo: str, texto: str) -> list[str]:
+    """Avisos de revisão (regras da produção, 30/11/2026). Só avisa; quem corrige é o texto."""
+    limpa = lambda t: re.sub(r'<[^>]+>', '', t).replace('\u00ad', '').strip()
+    artigo = re.compile(r'^(O|A|Os|As|Um|Uma|Uns|Umas)\s', re.I)
+    avisos = []
+    pecas = ([('título', m) for m in re.findall(r'<h1[^>]*>(.*?)</h1>', corpo, re.S)]
+             + [('linha fina', m) for m in re.findall(r'<p class="fina[^"]*"[^>]*>(.*?)</p>', corpo, re.S)]
+             + [('legenda', m) for m in re.findall(r'class="(?:leg|legenda)[^"]*"[^>]*>(.*?)</(?:span|p|div|figcaption)>', corpo, re.S)]
+             + [('intertítulo', m) for m in re.findall(r'<h4[^>]*>(.*?)</h4>', texto, re.S)])
+    for tipo, m in pecas:
+        t = limpa(m)
+        if artigo.match(t):
+            avisos.append(f'{tipo} começa com artigo: "{t[:70]}"')
+    for m in re.finditer(r'([^.>]{0,70}):\s*(?:</p>\s*<p[^>]*>\s*)?(?:<span[^>]*>)?\s*[“"]', texto):
+        avisos.append(f'dois-pontos antes de aspa: "...{limpa(m.group(1))[-60:]}:"')
+    if 'vaga-aspa' in texto or 'vaga-aspa' in corpo:
+        avisos.append('sobrou vaga de aspa a colher (p.vaga-aspa): retire e reencaixe o texto')
+    for m in re.findall(r'<p class="src[^"]*"[^>]*>\s*Fonte:\s*(.*?)</p>', corpo, re.S):
+        t = re.sub(r'\([^)]*\)', '', limpa(m))
+        primeira = re.split(r'\.\s+(?=[A-ZÀ-Ú*])', t, maxsplit=1)[0]
+        partes = [x.strip(' .') for x in re.split(r';|,|\s+e\s+', primeira)]
+        partes = [x for x in partes if x and not re.match(r'(via|com dados|a partir|segundo|por meio)\b', x, re.I)]
+        if len(partes) > 1:
+            avisos.append(f'"Fonte:" com mais de uma fonte, use "Fontes:": "{limpa(m)[:70]}"')
+    return avisos
+
+
+for _aviso in revisar_texto(corpo, texto):
+    print('REVISAR:', _aviso)
 Path('capitulo.html').write_text(html, encoding='utf8')
 print('capitulo.html', len(html))
