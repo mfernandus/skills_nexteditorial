@@ -3,7 +3,7 @@ name: revisar-skill-editorial
 description: "Revisão editorial da Next em três funções (fatos, integridade e voz da marca) para ES Brasil, Comunhão, Destinos ES, PróCidade, DataFé, ES em Números e demais produtos. Use antes de publicar matéria (as rotinas a carregam pela padrao-publicacao-next e corrigem sem travar), quando alguém pedir para revisar, checar ou conferir um texto, legenda, chamada ou roteiro, e para auditar mudanças em skills editoriais. Emite parecer; não publica nem agenda."
 ---
 
-# Revisão Editorial Next v5.2
+# Revisão Editorial Next v5.2.1
 
 Esta skill emite um **parecer** e, no modo das rotinas, aponta as correções que a rotina aplica. Não publica, não agenda e não grava sobre o original no NX Feed: quem grava e publica é a rotina. Quem publica é a rotina ou a pessoa, pelas regras da `padrao-publicacao-next`. Não peça aprovação humana por matéria.
 
