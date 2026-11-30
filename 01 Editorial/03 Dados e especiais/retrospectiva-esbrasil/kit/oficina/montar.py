@@ -66,5 +66,36 @@ texto = re.sub(r'>([^<]+)<', lambda mm: '>' + _hifeniza(mm.group(1)) + '<', text
 texto = re.sub(r'<h4>.*?</h4>', lambda mm: mm.group(0).replace('\u00ad',''), texto, flags=re.S)
 texto = re.sub(r'(<h4>[^<]*?) (\S+</h4>)', lambda mm: mm.group(1) + '\u00a0' + mm.group(2), texto)
 html = head + '<div class="wrap" lang="pt-BR">' + nota + '\n' + corpo + '\n' + secoes + '</div>\n' + texto + tail
+
+
+def revisar_texto(corpo: str, texto: str) -> list[str]:
+    """Avisos de revisão (regras da produção, 30/11/2026). Só avisa; quem corrige é o texto."""
+    limpa = lambda t: re.sub(r'<[^>]+>', '', t).replace('\u00ad', '').strip()
+    artigo = re.compile(r'^(O|A|Os|As|Um|Uma|Uns|Umas)\s', re.I)
+    avisos = []
+    pecas = ([('título', m) for m in re.findall(r'<h1[^>]*>(.*?)</h1>', corpo, re.S)]
+             + [('linha fina', m) for m in re.findall(r'<p class="fina[^"]*"[^>]*>(.*?)</p>', corpo, re.S)]
+             + [('legenda', m) for m in re.findall(r'class="(?:leg|legenda)[^"]*"[^>]*>(.*?)</(?:span|p|div|figcaption)>', corpo, re.S)]
+             + [('intertítulo', m) for m in re.findall(r'<h4[^>]*>(.*?)</h4>', texto, re.S)])
+    for tipo, m in pecas:
+        t = limpa(m)
+        if artigo.match(t):
+            avisos.append(f'{tipo} começa com artigo: "{t[:70]}"')
+    for m in re.finditer(r'([^.>]{0,70}):\s*(?:</p>\s*<p[^>]*>\s*)?(?:<span[^>]*>)?\s*[“"]', texto):
+        avisos.append(f'dois-pontos antes de aspa: "...{limpa(m.group(1))[-60:]}:"')
+    if 'vaga-aspa' in texto or 'vaga-aspa' in corpo:
+        avisos.append('sobrou vaga de aspa a colher (p.vaga-aspa): retire e reencaixe o texto')
+    for m in re.findall(r'<p class="src[^"]*"[^>]*>\s*Fonte:\s*(.*?)</p>', corpo, re.S):
+        t = re.sub(r'\([^)]*\)', '', limpa(m))
+        primeira = re.split(r'\.\s+(?=[A-ZÀ-Ú*])', t, maxsplit=1)[0]
+        partes = [x.strip(' .') for x in re.split(r';|,|\s+e\s+', primeira)]
+        partes = [x for x in partes if x and not re.match(r'(via|com dados|a partir|segundo|por meio)\b', x, re.I)]
+        if len(partes) > 1:
+            avisos.append(f'"Fonte:" com mais de uma fonte, use "Fontes:": "{limpa(m)[:70]}"')
+    return avisos
+
+
+for _aviso in revisar_texto(corpo, texto):
+    print('REVISAR:', _aviso)
 Path('capitulo.html').write_text(html, encoding='utf8')
 print('capitulo.html', len(html))

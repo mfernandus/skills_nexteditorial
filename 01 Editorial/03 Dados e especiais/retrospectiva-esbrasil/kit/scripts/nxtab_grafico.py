@@ -380,7 +380,7 @@ def afastar_fonte(svg: str, folga: float = 17.0) -> str:
     de baixo do cartão, como nos gráficos da lateral. Sem isso, com a fonte em 12 px, ela encostava no box da tabela e
     da linha do tempo (pedido do editor, 22/11/2026)."""
     card = re.search(r'<path d="M[\d.]+ [\d.]+H[\d.]+Q[\d.]+ [\d.]+ [\d.]+ [\d.]+V[\d.]+Q[\d.]+ ([\d.]+) ', svg)
-    m = re.search(r'<text ([^>]*?)y="([\d.]+)"([^>]*)>((?:Fonte|Fotos):)', svg)
+    m = re.search(r'<text ([^>]*?)y="([\d.]+)"([^>]*)>((?:Fontes|Fonte|Fotos):)', svg)
     if not card or not m:
         return svg
     fundo, y = float(card.group(1)), float(m.group(2))
@@ -422,6 +422,27 @@ def fonte_em_duas_linhas(svg: str, h: float) -> tuple[str, float]:
     svg = svg.replace(vb.group(0), f'viewBox="{vb.group(1)} {vb.group(2)} {vb.group(3)} {nh:g}"', 1)
     svg = re.sub(r'(<svg[^>]*?) height="[\d.]+"', lambda k: f'{k.group(1)} height="{nh:g}"', svg, count=1)
     return svg, h * nh / vh
+
+
+def rotulo_da_fonte(fonte: str, pedido: str | None = None) -> str:
+    """"Fonte" ou "Fontes" (regra da produção, 30/11/2026): plural quando a peça cita mais de uma fonte.
+    Conta as fontes da primeira frase, sem o que está entre parênteses; intermediário ("via Findes",
+    "com dados da Antaq", "a partir de") não conta como segunda fonte. "rotulo_fonte" no pedido força um dos dois."""
+    if pedido in ("Fonte", "Fontes"):
+        return pedido
+    t = re.sub(r"\([^)]*\)", "", fonte or "")
+    primeira = re.split(r"\.\s+(?=[A-ZÀ-Ú*])", t.strip(), maxsplit=1)[0]
+    partes = [x.strip(" .") for x in re.split(r";|,|\s+e\s+", primeira)]
+    partes = [x for x in partes if x and not re.match(r"(via|com dados|a partir|segundo|por meio)\b", x, re.I)]
+    return "Fontes" if len(partes) > 1 else "Fonte"
+
+
+def plural_da_fonte(texto: str, fonte: str, rotulo: str) -> str:
+    """Troca o "Fonte: " que o NXtab escreve antes da fonte por "Fontes: " (no SVG e na versão para web)."""
+    if rotulo != "Fontes" or not fonte:
+        return texto
+    inicio = html.escape(fonte.strip(), quote=False)[:12]
+    return re.sub(r"Fonte: (?=" + re.escape(inicio) + ")", "Fontes: ", texto)
 
 
 def sem_cerco(svg: str, largura: int) -> tuple[str, float, float]:
@@ -466,9 +487,13 @@ async def main(nxtab: Path, specs: Path, saida: Path) -> None:
                 nota = g.get("nota_quebra") or f'{q["rotulo"]}: barra fora de escala.'
                 g["fonte"] = (g.get("fonte", "").rstrip() + " " + nota).strip()
             r = await pg.evaluate(JS, {k: v for k, v in g.items() if k != "fotos"})
+            rotulo = rotulo_da_fonte(g.get("fonte", ""), g.get("rotulo_fonte"))
+            r["svg"] = plural_da_fonte(r["svg"], g.get("fonte", ""), rotulo)
+            if r.get("web"):
+                r["web"] = plural_da_fonte(r["web"], g.get("fonte", ""), rotulo)
             svg_bruto = aplicar_quebra(r["svg"], q) if q else r["svg"]
             # linha de fonte no mesmo corpo em toda peça (12 px, que saem a 6,2 pt): nunca encolhida para caber (regra do editor, 22/11/2026)
-            svg_bruto = re.sub(r'(<text [^>]*?)font-size="[\d.]+"([^>]*?)( textLength="[\d.]+" lengthAdjust="[a-zA-Z]+")?>(Fonte:|Fotos:)',
+            svg_bruto = re.sub(r'(<text [^>]*?)font-size="[\d.]+"([^>]*?)( textLength="[\d.]+" lengthAdjust="[a-zA-Z]+")?>(Fontes:|Fonte:|Fotos:)',
                                r'\1font-size="12"\2>\4', svg_bruto, count=1)
             svg_bruto = linha_de_apoio_myriad(svg_bruto, g.get("subtitulo", ""))
             svg_bruto = afastar_fonte(svg_bruto)
