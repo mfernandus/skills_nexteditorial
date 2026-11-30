@@ -85,3 +85,14 @@ com parâmetros ainda não testados: conferir em https://cnpjaberto.com.br/api-d
 
 - `atualizacao-mapas-destinos-es`: modelos cidade e lista externa e curadoria do mapas (casamento de
   cadastro com CNPJ, linha da Receita na observação).
+- `enriquecimento-next`: modo empresa (seção 2), casamento de estabelecimento com CNPJ (seção 3) e
+  prospecção corporativa (seção 4B).
+
+## 7. Falhas
+
+- A chave está na memória geral (`/areas/cnpj-aberto-api.md`) desde 29/11/2026; antes estava só no
+  projeto Site Destinos ES (Novo), e as rotinas de fora do projeto não a achavam.
+- Resposta diferente de 200, sem `razao_social` ou 429: uma nova tentativa depois de 60 segundos; falhou
+  de novo, aviso imediato a Mário (seção 10 da `enriquecimento-next`) e sigo pelo `lookup_cnpj` do Nextor.
+- A tarefa agendada "Monitor das APIs de raspagem e enriquecimento" testa o CNPJ Aberto às 6h47 e às
+  17h47 (1 consulta cada).
