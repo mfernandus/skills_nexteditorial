@@ -140,6 +140,12 @@ Em toda execução, os parceiros são varridos primeiro, na ordem dos níveis ab
 
 ## 3. Varredura (fontes)
 
+**Quem ocupa cada cargo** (prefeito, vice, secretários, vereadores, deputados, senadores, Governo,
+TJES, TCE-ES), com partido, mandato e contato oficial, sai do modo autoridades (seção 4A) da skill
+`enriquecimento-next`: TSE e app de eleições do ES, sites das prefeituras, Ales e Governo pelo
+navegador quando bloqueiam leitura automática, APIs da Câmara e do Senado. Cargo com fonte de mais de
+90 dias é conferido antes de ir para o texto.
+
 Ordem: lista do que já foi ao ar e rascunhos (trava da skill-base, seção 4) → fontes oficiais dos parceiros → imprensa (pista e aspas exclusivas, seção 5). Uma leitura de cada lista por execução.
 
 | Fonte | Endereço | Como ler (nov/2026) |
