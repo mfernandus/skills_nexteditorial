@@ -132,7 +132,7 @@ A planilha "Lista de artigos do acervo — ES Brasil e Comunhão" (30/10/2026) t
 - **Atemporalidade:** o argumento vale hoje sem depender do fato da época.
 - **Autonomia:** o texto se entende sozinho, sem nota de contexto ou com uma nota curta.
 - **Qualidade do original:** texto completo, sem trechos quebrados pela digitalização.
-- **Interesse:** tema procurado hoje ou com gancho de calendário próximo: Reforma (31/10), Ação de Graças (4ª quinta de novembro), Advento e Natal, Ano-Novo, Páscoa, Dia das Mães e dos Pais, Dia do Pastor (2º domingo de junho), Dia da Bíblia (2º domingo de dezembro), volta às aulas.
+- **Interesse:** tema procurado hoje ou com gancho de calendário próximo: Reforma (31/10), Ação de Graças (4ª quinta de novembro), Natal (sem textos sobre o Advento, bloqueados pela `padrao-publicacao-next`, 2.1, item 4), Ano-Novo, Páscoa, Dia das Mães e dos Pais, Dia do Pastor (2º domingo de junho), Dia da Bíblia (2º domingo de dezembro), volta às aulas.
 
 Contam também como gancho: o aniversário de morte do articulista (5, 10, 20 anos), o aniversário de nascimento e uma data citada no próprio texto (fundação de uma igreja, posse, centenário).
 
