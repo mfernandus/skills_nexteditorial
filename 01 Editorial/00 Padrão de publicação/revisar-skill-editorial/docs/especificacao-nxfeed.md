@@ -1,6 +1,8 @@
 # Especificação para o NX Feed (não é instrução das rotinas)
 
 > Documento de engenharia herdado da V5.1. Descreve o que o NX Feed e os demais publicadores precisam implementar para a trava automática (código de versão, idempotência, fila de reservas, horário de corte, modo sombra no próprio sistema). A skill não executa nada disto: as rotinas não leem este arquivo. Fica aqui para o desenvolvimento (Brendew ou responsável designado).
+>
+> **Situação atual (30/11/2026):** nas rotinas a revisão está em "corrigir sem travar" (seção 14 da `padrao-publicacao-next`): a matéria sempre vai ao ar e RETIDO vira "seria retida" no resumo. As menções a "modo sombra", bloqueio e fila de reservas abaixo descrevem a trava automática futura do NX Feed, que só entra se o Mário Fernando decidir reter matéria.
 
 # Como integrar no fluxo real
 
