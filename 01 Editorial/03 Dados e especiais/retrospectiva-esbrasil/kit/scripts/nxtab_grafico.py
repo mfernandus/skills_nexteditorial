@@ -38,12 +38,13 @@ Linhas do tempo: i-tempo-fotos (faixa de fotos, data sob cada foto, marcos alter
 i-tempo-pictos (faixa em seta com datas, pictos e texto alternados), em CSV Data;Marco;Detalhe, na vaga "larga".
 Datas em mmm/aa (o NXtab converte abr/2026 em abr/26). Até 12 marcos; com mais de 8 o NXtab passa para a vertical.
 
-Vagas (largura de desenho no NXtab -> largura na página de 900 px), escolhidas para os dados saírem perto de 10 px (6,5 pt):
-    abertura  420 -> 320 px   painel sobre a foto de abertura
-    lateral   330 -> 246 px   uma coluna da grade da revista (55,8 mm)
-    larga    1000 -> 773 px   largura toda da mancha (176 mm), na mesma escala da coluna e da tabela (22/11/2026)
-    tabela   1000 -> 773 px   tabela t-retro na largura toda; letra do corpo perto de 7,3 pt (antes 1250 px, que deixava
-                              a letra em 5,8 pt; o editor pediu, em 22/11/2026, que tabela e gráfico nunca encolham para caber)
+Vagas (largura de desenho no NXtab -> largura na página de 900 px), na escala de 0,925 desde 30/11/2026 (v18), igual
+em todas as vagas, para as letras saírem maiores (lista perto de 8,4 pt e linha de apoio perto de 9 pt; antes, ~7,3 pt):
+    abertura  370 -> 320 px   painel sobre a foto de abertura
+    lateral   290 -> 246 px   uma coluna da grade da revista (55,8 mm)
+    dupla     590 -> 509 px   duas colunas da grade
+    larga     876 -> 773 px   largura toda da mancha (176 mm), na mesma escala da coluna e da tabela
+    tabela    876 -> 773 px   tabela t-retro na largura toda (tabela e gráfico nunca encolhem para caber, 22/11/2026)
 
 Regras da casa aplicadas na saída:
 - escala quebrada (modelo de referência: "Para onde vão as cargas", Portos, 11/11/2026): em barras e colunas de
@@ -74,7 +75,11 @@ from pathlib import Path
 
 from playwright.async_api import async_playwright
 
-VAGAS = {"abertura": (420, 320), "lateral": (330, 246), "dupla": (660, 509), "larga": (1000, 773), "tabela": (1000, 773)}   # grade da revista: coluna de 55,8 mm e mancha de 176 mm
+# Escala 0,925 desde 30/11/2026 (v18), igual em todas as vagas: a peça é desenhada um pouco mais larga do que sai na
+# página (largura / 0,925 + a margem que o recorte tira: 12 de cada lado abaixo de 500, 20 acima). Antes era ~0,80 e a
+# lista saía em ~7,3 pt; agora sai em ~8,4 pt, a linha de apoio em ~9 pt e a fonte em ~7 pt, perto dos estilos da casa.
+# Em 1:1 os rótulos das barras quebravam no meio da palavra na coluna lateral.
+VAGAS = {"abertura": (370, 320), "lateral": (290, 246), "dupla": (590, 509), "larga": (876, 773), "tabela": (876, 773)}   # grade da revista: coluna de 55,8 mm e mancha de 176 mm
 
 # Barrinha de cor no canto superior esquerdo de toda peça (filete da marca): tamanho padrão de 20 x 1 mm
 # na página impressa (pedido de 26/11/2026). A página tem 205 mm em 900 px na prova.
@@ -244,7 +249,9 @@ AJUSTES_NXTAB = {
     "ss=tlFx?(width<500?12:12.5):(width<500?12.5:13.5)": "ss=tlFx?(width<500?14:14.5):(width<500?15:16)",
     "y+=block(c.subtitle,p,y,ss,300,inner/.8,": "y+=block(c.subtitle,p,y,ss,700,inner/.92,",
     # entrelinha da linha de apoio mais aberta e respiro antes do corpo da peça (pedido do editor, 22/11/2026)
-    "y+=block(c.subtitle,p,y,ss,700,inner/.92,R.subInk||R.ink,cmp?1.2:1.35)": "y+=block(c.subtitle,p,y,ss,700,inner/.92,R.subInk||R.ink,cmp?1.34:1.4)",
+    # 30/11/2026 (v18): entrelinha da linha de apoio um pouco mais fechada (1,34 -> 1,22), pedido da produção
+    "y+=block(c.subtitle,p,y,ss,700,inner/.92,R.subInk||R.ink,cmp?1.34:1.4)": "y+=block(c.subtitle,p,y,ss,700,inner/.92,R.subInk||R.ink,cmp?1.22:1.3)",
+    "y+=block(c.subtitle,p,y,ss,700,inner/.92,R.subInk||R.ink,cmp?1.2:1.35)": "y+=block(c.subtitle,p,y,ss,700,inner/.92,R.subInk||R.ink,cmp?1.22:1.3)",
     "parts.push('</g>')}y+=cmp?(c.format==='table'?5:2):6;bodyStart=parts.length": "parts.push('</g>')}y+=cmp?(c.format==='table'?10:9):10;bodyStart=parts.length",
     'parts.splice(k2,0,`<g font-family="${NX_MYRIAD}" letter-spacing="0">`)': 'parts.splice(k2,0,`<g font-family="\'Arial Narrow\',\'Roboto Condensed\',\'Myriad Pro Condensed\',Arial,sans-serif" letter-spacing="0">`)',
 }
@@ -384,21 +391,34 @@ def afastar_fonte(svg: str, folga: float = 17.0) -> str:
 
 
 def fonte_em_duas_linhas(svg: str, h: float) -> tuple[str, float]:
-    """Se a linha de fonte (com os créditos das fotos) não couber no corpo de 12 px, quebra em duas linhas no " · ",
-    em vez de apertar as letras (regra do editor, 22/11/2026)."""
+    """A linha de fonte (com os créditos das fotos) quebra em quantas linhas precisar para caber na largura da peça,
+    sem apertar as letras (regra do editor, 22/11/2026). Quebra de preferência no " · " e, se ainda não couber, entre
+    palavras (30/11/2026, v18: antes só quebrava no " · ", e a fonte sem " · " estourava o box)."""
     vb = re.search(r'viewBox="([\d.\-]+) ([\d.\-]+) ([\d.]+) ([\d.]+)"', svg)
-    m = re.search(r'<text x="([\d.]+)" y="([\d.]+)" font-size="12"([^>]*)>((?:Fotos|Fonte):[^<]*)</text>', svg)
+    m = re.search(r'<text x="([\d.]+)" y="([\d.]+)" font-size="12"([^>]*)>((?:Fotos|Fonte|Fontes):[^<]*)</text>', svg)
     if not vb or not m:
         return svg, h
     vx, vy, vw, vh = map(float, vb.groups())
     x, y, resto, txt = float(m.group(1)), float(m.group(2)), m.group(3), m.group(4)
-    if len(html.unescape(txt)) * 12 * 0.43 <= vw - 2 * (x - vx) or " · " not in txt:
+    util = vw - 2 * (x - vx) - 2
+    cabe = lambda t: len(html.unescape(t)) * 12 * 0.44 <= util   # Roboto Condensed: ~0,40 do corpo por letra, com folga
+    if cabe(txt):
         return svg, h
-    a, b = txt.split(" · ", 1)
-    duas = (f'<text x="{m.group(1)}" y="{y:.2f}" font-size="12"{resto}>{a}</text>'
-            f'<text x="{m.group(1)}" y="{y + 15:.2f}" font-size="12"{resto}>{b}</text>')
-    svg = svg.replace(m.group(0), duas, 1)
-    nh = vh + 15
+    linhas: list[str] = []
+    for parte in txt.split(" · "):
+        atual = ""
+        for palavra in parte.split(" "):
+            tenta = (atual + " " + palavra).strip()
+            if atual and not cabe(tenta):
+                linhas.append(atual)
+                atual = palavra
+            else:
+                atual = tenta
+        linhas.append(atual)
+    passo = 14.0
+    novas = "".join(f'<text x="{m.group(1)}" y="{y + k * passo:.2f}" font-size="12"{resto}>{t}</text>' for k, t in enumerate(linhas))
+    svg = svg.replace(m.group(0), novas, 1)
+    nh = vh + passo * (len(linhas) - 1)
     svg = svg.replace(vb.group(0), f'viewBox="{vb.group(1)} {vb.group(2)} {vb.group(3)} {nh:g}"', 1)
     svg = re.sub(r'(<svg[^>]*?) height="[\d.]+"', lambda k: f'{k.group(1)} height="{nh:g}"', svg, count=1)
     return svg, h * nh / vh

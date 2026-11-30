@@ -60,6 +60,8 @@ AJUSTES_ESTILOS_CASA = {
     "ParagraphStyle/Intertexto 2026": {"SpaceBefore": "12", "SpaceAfter": "0"},
     # 28/11/2026: título da abertura alinhado à esquerda, não centralizado.
     "ParagraphStyle/Título 36pt 2026": {"Justification": "LeftAlign"},
+    # 30/11/2026 (v18): linha fina com as letras mais juntas, tracking -35 (era -20).
+    "ParagraphStyle/Lead 2026": {"Tracking": "-35"},
 }
 
 

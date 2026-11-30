@@ -30,10 +30,10 @@ for _arq, _peso, _estilo in (('MinionPro-Cn.otf', 400, 'normal'), ('MinionPro-Cn
                    ') format("opentype");font-weight:' + str(_peso) + ';font-style:' + _estilo + '}\n')
 if _faces:
     extra = _faces + '.flow{font-family:"Minion Pro Cond","Crimson Pro",Georgia,serif!important;font-size:17.04px!important;letter-spacing:-.015em}\n' + extra
-# Fotos internas (todas menos a de abertura) com cantos arredondados no mesmo raio das tabelas do NXtab
-# (12 unidades do desenho, 9,66 px na prova, cerca de 2,2 mm), pedido do editor em 23/11/2026.
+# Todas as fotos, inclusive a de abertura, com cantos arredondados no raio do estilo de objeto "Frame Box de foto 2026"
+# (5 pt, 7,74 px na prova), como no InDesign (23/11 e 26/11/2026; abertura corrigida na v18, 30/11/2026).
 # Intertítulo sem palavra sozinha na última linha (text-wrap: balance, mais espaço inseparável entre as duas últimas palavras).
-extra = '.ph:not(.opener)>img{border-radius:9.66px!important}\n.flow h4{text-wrap:balance}\n.page>figure.ph:not(.opener){margin-bottom:8px!important}\n.page>figure.nxtab[data-vaga="tabela"]{margin-bottom:6px!important}\n.page .flow h4{margin:var(--lin) 0 0!important;position:relative;top:calc(var(--lin)*-.35)}\n.page .flow>h4:first-child{margin-top:0!important}\n.page .flow h4.topo{top:0}\n' + extra
+extra = '.ph>img,.ph.opener>img{border-radius:7.74px!important}.ph .qr img{border-radius:0!important}\n.flow h4{text-wrap:balance}\n.page>figure.ph:not(.opener){margin-bottom:8px!important}\n.page>figure.nxtab[data-vaga="tabela"]{margin-bottom:6px!important}\n.page .flow h4{margin:var(--lin) 0 0!important;position:relative;top:calc(var(--lin)*-.35)}\n.page .flow>h4:first-child{margin-top:0!important;top:0!important}\n.page .flow h4.topo{top:0!important}\n' + extra
 if extra:
     head = head.replace('</style></head>', extra + '\n</style></head>', 1)
 
