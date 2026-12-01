@@ -5,6 +5,8 @@ description: "Lê os e-mails de assessoria de imprensa das caixas da redação (
 
 # Triagem de assessoria — redação Next
 
+**Grafia da marca** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): a marca se escreve **PróCidade**. Onde esta skill ainda escreve "Prócidade", vale a grafia nova.
+
 Os releases e convites das assessorias chegam a três caixas: `redacao@nxte.com.br` (geral), `esbrasilredacao@nxte.net` (**ES Brasil**) e `comunhaoredacao@nxte.net` (Comunhão). Esta skill lê o que chegou, separa por veículo e editoria e grava no NX Feed uma **pauta sugerida** por assunto aproveitável, para o jornalista ou gerente do produto decidir. A skill **não escreve matéria, não publica nada e não responde a assessoria**. A decisão é sempre humana (pedido do Mário Fernando, 28/11/2026).
 
 Carregue depois da `padrao-publicacao-next`: valem as pautas proibidas (2.1), as fontes (5), a regra da Comunhão sobre veículos do ES e a caixa alta e baixa (7).
@@ -52,7 +54,7 @@ A caixa de chegada é pista, não regra: release da ES Brasil que é de igreja v
 | **ES Brasil** | Economia, Política, Infraestrutura, Portos e logística, Petróleo, gás e energia, Agro, Rochas naturais, Mercado imobiliário, ESG, Indústria, Educação, Saúde, Tecnologia e inovação, Estilo (Vida Capixaba), Diversão e Arte, Esporte, Target (mercado publicitário e comunicação) |
 | Comunhão | Igreja, Missões, Família e Cotidiano, Fé e Política, Gestão de igrejas, Música e audiovisual |
 | Destinos ES | Turismo, eventos turísticos, gastronomia e roteiros no ES |
-| Prócidade | Gestão municipal, desenvolvimento urbano, indicadores das cidades |
+| PróCidade | Gestão municipal, desenvolvimento urbano, indicadores das cidades |
 
 Um release pode servir a dois veículos só com ângulos de fato diferentes; aí são duas pautas.
 
@@ -71,7 +73,7 @@ Vira pauta com **nota 5 ou mais**. Release de cliente ou parceiro com nota 4 tam
 
 Convites de coletiva, lançamento, feira, congresso, culto especial, show e afins **que façam sentido com as verticais e os interesses da Next ou dos parceiros** não viram pauta um a um: entram numa **agenda única por veículo e por semana**.
 
-- Um rascunho por veículo, título "Agenda de assessoria · ES Brasil: semana de DD/MM" (ou Comunhão, Destinos ES, Prócidade).
+- Um rascunho por veículo, título "Agenda de assessoria · ES Brasil: semana de DD/MM" (ou Comunhão, Destinos ES, PróCidade).
 - Antes de criar, procure com `listar_materias` (`busca` = "Agenda de assessoria", últimos 7 dias); se já existir, atualize com `editar_materia`, acrescentando os eventos novos em ordem de data e sem repetir.
 - Cada linha: data e hora, evento, local, quem promove (marque **parceiro** quando for), contato da assessoria, link do convite e uma frase sobre o que a casa ganha indo (cobertura, relacionamento, venda).
 - Evento que já passou sai da lista na próxima edição.
