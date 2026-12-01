@@ -1,9 +1,11 @@
 ---
 name: "atualizacao-cnpj-templos"
-description: "Atualização mensal dos CNPJs de organizações religiosas do Datafé (datafe.com.br): baixa a base da Receita, classifica, carrega pela função templos-ingest e confere os números."
+description: "Atualização mensal dos CNPJs de organizações religiosas do DataFé (datafe.com.br): baixa a base da Receita, classifica, carrega pela função templos-ingest e confere os números."
 ---
 
-# Atualização mensal dos CNPJs de templos (Datafé)
+# Atualização mensal dos CNPJs de templos (DataFé)
+
+**Grafia da marca** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): a marca se escreve **DataFé**. Onde esta skill ainda escreve "Datafé", use "DataFé" no relatório e nos avisos. Endereços, funções e nomes técnicos (datafe.com.br, templos-ingest, tabelas e slugs do banco) não mudam.
 
 Atualiza a tabela `templos` (origem `cnpj`) do portal Datafé com a base de CNPJ mais nova da Receita Federal: organizações religiosas, natureza jurídica 3220. Depois da carga, a matéria mensal sai pela skill `materia-igrejas-abertas-comunhao`.
 
