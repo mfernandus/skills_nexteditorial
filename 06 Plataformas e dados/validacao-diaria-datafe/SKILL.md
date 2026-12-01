@@ -1,9 +1,11 @@
 ---
 name: "validacao-diaria-datafe"
-description: "Validação diária dos números do Datafé (datafe.com.br): confere o banco, uma amostra de municípios contra o IBGE (SIDRA), as escolas evangélicas contra a lista oficial da Rede Adventista e o site publicado, e acusa igreja escondida, soma errada, nome de pessoa ou bairro contado como igreja, dado vencido e erro de texto. Só lê."
+description: "Validação diária dos números do DataFé (datafe.com.br): confere o banco, uma amostra de municípios contra o IBGE (SIDRA), as escolas evangélicas contra a lista oficial da Rede Adventista e o site publicado, e acusa igreja escondida, soma errada, nome de pessoa ou bairro contado como igreja, dado vencido e erro de texto. Só lê."
 ---
 
-# Validação diária do Datafé
+# Validação diária do DataFé
+
+**Grafia da marca** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): a marca se escreve **DataFé**. Onde esta skill ainda escreve "Datafé", use "DataFé" no relatório e nos avisos. Na checagem de erro de texto do site, "Datafé" em texto publicado conta como grafia antiga a corrigir. Endereços, tabelas, funções e nomes técnicos (datafe.com.br, slugs do banco) não mudam.
 
 Rodada diária de conferência do Datafé, o portal de dados sobre os evangélicos da Revista Comunhão (datafe.com.br). Nasceu em 17/11/2026, quando Mário viu que a Igreja Cristã Maranata não aparecia em Vitória: a estimativa de igrejas de 2022 só separava seis igrejas nacionais e escondia em "outras" as igrejas grandes de cada região.
 
