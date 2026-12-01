@@ -206,6 +206,14 @@
     "sha": "347f252d9cb12e29b18f8958ddfa26edc8ed2ddc68aa2a16dcc27c0138fb0582",
     "updatedAt": "2026-11-05T02:19:37.731888Z"
   },
+  "estilo-redacao-next": {
+    "arquivos": [
+      "SKILL.md"
+    ],
+    "pasta": "01 Editorial/00 Padrão de publicação/estilo-redacao-next",
+    "sha": "cddbd1de473f5b7d925acd9cc7b072e80038ec316dfe592c8d6b4a60d0d465a6",
+    "updatedAt": "2026-12-01T02:17:10.520621Z"
+  },
   "f1-gp-eua-2026": {
     "arquivos": [
       "SKILL.md"
