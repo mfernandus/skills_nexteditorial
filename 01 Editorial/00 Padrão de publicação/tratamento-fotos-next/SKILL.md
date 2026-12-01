@@ -1,9 +1,11 @@
 ---
 name: "tratamento-fotos-next"
-description: "Trata fotos reais no padrão da Next Editorial (calibrado no livro Destinos ES 2026 e na revista ES Brasil), por tipo — turismo, pessoas e editorial —, e grava a marca de foto tratada. Use antes de gravar, publicar, diagramar ou subir qualquer foto real nos sites, na Retrospectiva, nos mapas do Destinos ES, no Prócidade, nos artigos e no NX Fotos."
+description: "Trata fotos reais no padrão da Next Editorial (calibrado no livro Destinos ES 2026 e na revista ES Brasil), por tipo — turismo, pessoas e editorial —, e grava a marca de foto tratada. Use antes de gravar, publicar, diagramar ou subir qualquer foto real nos sites, na Retrospectiva, nos mapas do Destinos ES, na PróCidade, nos artigos e no NX Fotos."
 ---
 
 # Tratamento de fotos Next
+
+**Grafia das marcas** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): **PróCidade** e **DataFé** em legendas, créditos e relatórios. Onde esta skill ainda escreve "Prócidade" ou "Datafé", vale a grafia nova. Nomes de pasta, perfis e parâmetros do script não mudam.
 
 Skill separada, de apoio, que todas as skills e rotinas da casa usam para tratar foto real. Foi criada pelo Mário Fernando em 25/11/2026 e substitui as receitas de cor que antes ficavam espalhadas em outras skills: a 9.3 da `padrao-publicacao-next`, o item 7 da `atualizacao-mapas-destinos-es` e o `tratar_fotos.py` da Retrospectiva. Recorte, troca de fundo e montagem continuam com a skill de origem. Toda a cor e a luz passam por aqui.
 
