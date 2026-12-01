@@ -84,13 +84,13 @@ def revisar_texto(corpo: str, texto: str) -> list[str]:
     for m in re.finditer(r'([^.>]{0,70}):\s*(?:</p>\s*<p[^>]*>\s*)?(?:<span[^>]*>)?\s*[“"]', texto):
         avisos.append(f'dois-pontos antes de aspa: "...{limpa(m.group(1))[-60:]}:"')
     if 'class="mont' in texto:
-        avisos.append('aspa montada (span.mont) no texto: troque por discurso indireto e feche o parágrafo anterior sozinho (orientação da Kamila, 30/11/2026)')
+        avisos.append('aspa montada (span.mont) no texto: retire só a fala, sem reescrever os parágrafos vizinhos (limpeza mínima, 01/12/2026)')
     for m in re.finditer(r'<p[^>]*>((?:(?!</p>).)*?(?:avalia|afirma|explica|diz|destaca|ressalta|defende|aposta|acredita)(?: que)?[:,]?\s*)</p>\s*(?=<(?:p|h4)[^>]*>\s*(?!<span[^>]*>\s*[“"]|[“"]))', texto, re.S):
-        avisos.append(f'parágrafo anuncia fala que não vem: "...{limpa(m.group(1))[-60:]}"')
+        avisos.append(f'parágrafo anuncia fala que não vem (corte só essa frase): "...{limpa(m.group(1))[-60:]}"')
     if re.search(r'class="by[" ]', corpo):
         avisos.append('assinatura de repórter (p.by) no começo da matéria: retire (orientação da Kamila, 30/11/2026)')
     if 'vaga-aspa' in texto or 'vaga-aspa' in corpo:
-        avisos.append('sobrou vaga de aspa a colher (p.vaga-aspa): retire e reencaixe o texto')
+        avisos.append('sobrou vaga de aspa a colher (p.vaga-aspa): retire só a vaga e reencaixe o texto')
     for m in re.findall(r'<p class="src[^"]*"[^>]*>\s*Fonte:\s*(.*?)</p>', corpo, re.S):
         t = re.sub(r'\([^)]*\)', '', limpa(m))
         primeira = re.split(r'\.\s+(?=[A-ZÀ-Ú*])', t, maxsplit=1)[0]
