@@ -11,6 +11,8 @@ Use SEMPRE que alguém da equipe pedir título de vídeo, sugestão de título, 
 
 É a versão ES Brasil da skill `youtube-comunhao-titulos`. O processo é o mesmo; mudam a marca, o tom, os links, as playlists e a arte. Para vídeos do canal Revista Comunhão, use a outra skill.
 
+**Estilo do texto** (decisão do Mário Fernando de 30/11/2026): antes de escrever títulos, descrição, capítulos, texto da capa, comentário fixado e textos dos Shorts, carregue a skill `estilo-redacao-next` (partes 1, 2 e 4) e siga-a: tom corporativo da ES Brasil, nada de linguagem de IA, título sem artigo no início, aspas e números no padrão da casa. Regras de plataforma desta skill (tamanho dos campos, teste A/B, tags, capítulos, links, cards e tela final) continuam valendo onde o YouTube pedir. Vale também quando a `youtube-lote-noturno-next` rodar esta skill. Nos episódios do programa Destinos ES, use a parte 5 (turismo) no lugar da parte 2.
+
 ## Ferramentas
 
 **Kit de artes do canal.** A skill salva guarda só estas instruções; as artes e os scripts ficam numa pasta do computador do Mário Fernando:
