@@ -1,9 +1,11 @@
 ---
 name: "datafe-materia-diaria-comunhao"
-description: "Matéria diária da Comunhão (editoria Igreja) com os números do Datafé: uma revelação por dia sobre o Brasil evangélico, com título claro e chamada para ação, imagem de capa de impacto, análise, peça do NXtab e fecho com link para o portal Datafé."
+description: "Matéria diária da Comunhão (editoria Igreja) com os números do DataFé: uma revelação por dia sobre o Brasil evangélico, com título claro e chamada para ação, imagem de capa de impacto, análise, peça do NXtab e fecho com link para o portal DataFé."
 ---
 
-# Datafé · matéria do dia na Comunhão
+# DataFé · matéria do dia na Comunhão
+
+**Grafia da marca** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): a marca se escreve **DataFé**. Onde esta skill ainda escreve "Datafé", publique "DataFé" em título, linha fina, chapéu, tag, legenda, barra, texto e resumo. A busca no NX Feed não diferencia maiúsculas, então matérias antigas com chapéu ou tag "Datafé" continuam valendo para a checagem do que já saiu. Endereços, classes e nomes técnicos (datafe.com.br, `nxb-datafe`, `data-nxb="datafe"`) não mudam.
 
 Uma matéria por dia, todos os dias, na editoria **Igreja** do portal Comunhão (NX Feed, portal **4**), feita a partir dos dados do **Datafé** (datafe.com.br), o portal de dados da Revista Comunhão. Pedido de Mário Fernando em 13/11/2026.
 
