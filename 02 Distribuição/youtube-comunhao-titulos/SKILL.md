@@ -9,6 +9,10 @@ Esta skill padroniza a forma como a equipe da Comunhão publica os vídeos do ca
 
 Use SEMPRE que alguém da equipe pedir título de vídeo, sugestão de título, teste A/B, descrição de YouTube, tags, capítulos, tela final, cards, playlist, thumb/capa, Shorts/cortes ou "subir vídeo" da Comunhão — mesmo que mande só o tema, o nome do convidado, uma transcrição ou um link.
 
+## Estilo do texto
+
+Decisão do Mário Fernando de 30/11/2026: antes de escrever títulos, descrição, capítulos, texto da capa, comentário fixado e textos dos Shorts, carregue a skill `estilo-redacao-next` (partes 1, 3 e 4) e siga-a: linguagem evangélica do meio (membros, e não fiéis; bordões de púlpito só em fala), nada de linguagem de IA, título sem artigo no início, citação bíblica curta em NTLH, NVI ou NVT com a referência abreviada no fim da frase (Mt 5.1). Regras de plataforma desta skill (tamanho dos campos, teste A/B, tags, capítulos, links, cards e tela final) continuam valendo onde o YouTube pedir. Vale também quando a `youtube-lote-noturno-next` rodar esta skill.
+
 ## Ferramentas do pacote
 
 O arquivo `youtube-comunhao-titulos.skill` distribuído ao time traz tudo o que é preciso para reproduzir thumb e Shorts sem refazer o trabalho de base (se a pasta da skill não tiver `scripts/` e `assets/`, peça o arquivo .skill completo):
