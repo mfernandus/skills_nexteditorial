@@ -1,9 +1,11 @@
 ---
 name: "cidade-em-numeros-procidade"
-description: "Cria ou atualiza o portal \"{Cidade} em Números\" de qualquer um dos 78 municípios do ES em {cidade}.procidade.com, na plataforma Prócidade: lê as vocações, desenha layout e conteúdo a partir delas, mobile primeiro, com projeções validadas e a seção \"Para onde vai {Cidade}\", usando ES em Números, NX Fotos, Destinos ES, prefeitura, Governo do ES, IBGE, web e NXtab."
+description: "Cria ou atualiza o portal \"{Cidade} em Números\" de qualquer um dos 78 municípios do ES em {cidade}.procidade.com, na plataforma PróCidade: lê as vocações, desenha layout e conteúdo a partir delas, mobile primeiro, com projeções validadas e a seção \"Para onde vai {Cidade}\", usando ES em Números, NX Fotos, Destinos ES, prefeitura, Governo do ES, IBGE, web e NXtab."
 ---
 
-# Cidade em Números (Prócidade)
+# Cidade em Números (PróCidade)
+
+**Grafia da marca** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): a marca se escreve **PróCidade**. Onde esta skill ainda escreve "Prócidade", use "PróCidade" em todo texto que aparece no portal (cabeçalho, rodapé, títulos, cards, legendas, créditos). Endereços, pastas e nomes técnicos ({cidade}.procidade.com, `utm_source=procidade`, nome do projeto no Lovable e de assets) não mudam.
 
 Use quando Mário pedir o site de uma cidade ("{cidade}.procidade.com", "{Cidade} em Números", "faz igual Piúma / Conceição da Barra para {cidade}") ou pedir para atualizar o portal de uma cidade que já existe. A única entrada necessária é o nome do município (com ou sem acento) ou o código IBGE. Responder sempre em pt-BR.
 
