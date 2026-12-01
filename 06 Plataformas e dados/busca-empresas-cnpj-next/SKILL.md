@@ -5,10 +5,12 @@ description: "Busca de empresas pela API do CNPJ Aberto (CNPJ, razão social, si
 
 # Busca de empresas — API do CNPJ Aberto
 
+**Grafia das marcas** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): **PróCidade** e **DataFé**. Onde esta skill ainda escreve "Prócidade" ou "Datafé", vale a grafia nova.
+
 Use sempre que uma conversa, rotina ou skill da Next precisar de dados de empresa: CNPJ, razão social,
 nome fantasia, situação cadastral, atividade (CNAE), endereço, telefone, e-mail, sócios, filiais ou a
 lista de empresas de uma cidade ou atividade. Vale para todas as frentes: ES Brasil, Comunhão, Destinos
-ES, Prócidade, Datafé, comercial e Nextor. Decisão de Mário em 22/11/2026 (no ChatGPT, a mesma API
+ES, PróCidade, DataFé, comercial e Nextor. Decisão de Mário em 22/11/2026 (no ChatGPT, a mesma API
 entra por uma ação de GPT configurada por ele).
 
 Responder sempre em português do Brasil.
