@@ -5,11 +5,13 @@ description: "Apoio da padrao-publicacao-next (9.1 e 9.2): imagem por IA na Krea
 
 # Imagem por IA — apoio do padrão Next
 
+**Grafia da marca** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): a marca se escreve **DataFé**. Onde esta skill ainda escreve "Datafé", vale a grafia nova.
+
 Estas são as seções 9.1 e 9.2 da skill `padrao-publicacao-next`, separadas em 17/11/2026 para economizar o plano (decisão do Mário Fernando): só são carregadas quando nenhuma foto real com direito de uso serviu, depois de seguir a ordem de busca e a conferência das seções 9 e 9.3 do padrão. Valem para todas as rotinas, como se estivessem no padrão.
 
 ### 9.1 Imagem por IA (último recurso; autorizada em 26/10/2026 para todas as rotinas; reforçada em 01/12/2026)
 
-**Por que foi reforçada (01/12/2026, pedido do Mário Fernando).** A capa da matéria do Datafé de 30/11 saiu com imagem de IA defeituosa: uma sombra de gente no asfalto sem ninguém que a projetasse, rostos nítidos de gente que "não existia", livros flutuando e uma casa torta. Nada disso aparecia na miniatura; só aparecia ampliado. Imagem de IA com defeito é pior do que capa simples. Por isso a conferência ampliada abaixo é obrigatória e cena com gente deixou de ser permitida.
+**Por que foi reforçada (01/12/2026, pedido do Mário Fernando).** A capa da matéria do DataFé de 30/11 saiu com imagem de IA defeituosa: uma sombra de gente no asfalto sem ninguém que a projetasse, rostos nítidos de gente que "não existia", livros flutuando e uma casa torta. Nada disso aparecia na miniatura; só aparecia ampliado. Imagem de IA com defeito é pior do que capa simples. Por isso a conferência ampliada abaixo é obrigatória e cena com gente deixou de ser permitida.
 
 Só quando nenhuma foto real com direito de uso servir (uma foto real simples, sem gente em destaque, vale mais do que uma imagem de IA mediana):
 
