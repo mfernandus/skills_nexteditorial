@@ -1,9 +1,11 @@
 ---
 name: "revista-por-modelo-next"
-description: "Cria revistas e cadernos (Prócidade, ES Brasil, Destinos ES, Comunhão) copiando a diagramação de uma edição-modelo em PDF, com boneca e versão para gráfica."
+description: "Cria revistas e cadernos (PróCidade, ES Brasil, Destinos ES, Comunhão) copiando a diagramação de uma edição-modelo em PDF, com boneca e versão para gráfica."
 ---
 
 # Revista a partir de modelo estabelecido (Next Editorial)
+
+**Grafia das marcas** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): **PróCidade** e **DataFé**. Onde esta skill ainda escreve "Prócidade" ou "Datafé", use a grafia nova em capa, expediente, títulos, legendas, rodapés e textos. Nomes de arquivo, pastas, slugs e endereços (procidade.com, datafe.com.br) não mudam.
 
 Skill para produzir uma revista nova (ex.: Prócidade de uma cidade) **copiando a estrutura de uma edição já diagramada** (ex.: boneca de Viana, ESB_VIANA_BONECA_V4.pdf). Nasceu da produção da Prócidade Conceição da Barra (jan/2027) e das regras da Retrospectiva 2026 (skill `retrospectiva-esbrasil`). As seções "Erros que não podem se repetir" e "Conferência" valem como lei: foram os erros cometidos na produção e corrigidos a pedido do Mário Fernando.
 
