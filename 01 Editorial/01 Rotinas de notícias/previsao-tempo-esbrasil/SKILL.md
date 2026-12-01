@@ -7,6 +7,8 @@ description: "Rotina diária da previsão do tempo da ES Brasil: às 19h prepara
 
 Use quando pedirem a previsão do tempo da **ES Brasil** (rodar agora, refazer um dia, conferir a rotina) ou quando a tarefa agendada das 19h disparar.
 
+Antes de escrever os posts, carregue a skill `estilo-redacao-next` (partes 1, 2 e 4) e siga-a em título, linha fina, texto, legendas e stories (decisão do Mário Fernando de 30/11/2026). Na forma do texto ela vale acima do manual do pacote; formato dos posts, horários, categorias e scripts continuam como o pacote manda.
+
 ## Onde está tudo
 
 O pacote completo (scripts do gerador, mapa do ES, logos, as 6 trilhas, o manual `SKILL.md` com as seções 0 a 16, `INSTALAR.md` e `TAREFA.md`) fica no artefato **eb3abec1-a4d4-40b4-8722-9d9160b207f5** ("Previsão do tempo · ES Brasil — rotina das 19h"), no arquivo `pacote.b64.txt` (o .zip em base64, porque o artefato não serve .zip).
