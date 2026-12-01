@@ -5,6 +5,8 @@ description: "Apoio da padrao-publicacao-next (seção 10, item 0): quando a rod
 
 # Pauta local — ES Brasil e Comunhão
 
+**Grafia da marca** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): a marca se escreve **DataFé**. Onde esta skill ainda escreve "Datafé", vale a grafia nova.
+
 Quando uma rotina publica um número nacional ou internacional (pesquisa, índice, ranking, balanço oficial) sobre algo que também acontece no Espírito Santo ou na igreja brasileira, a casa não para na notícia de agência: a pergunta seguinte é "e aqui?". Esta skill avalia a matéria publicada, grava no NX Feed uma pauta de contexto local pronta para a equipe e avisa a Joviana por e-mail na hora (decisão do Mário Fernando, 17/11/2026).
 
 Os dois exemplos que deram origem à regra:
@@ -23,7 +25,7 @@ Só as matérias que a rodada **publicou** e que passaram no filtro rápido da p
 
 Na Comunhão, entram dois casos: número de fora do Brasil sobre igreja, fé, família ou juventude (pede o equivalente no Brasil) e número nacional da sociedade sem o recorte da igreja (pede o recorte da igreja evangélica brasileira).
 
-Ficam de fora: matéria que já é do ES, esporte, previsão do tempo, Diversão e Arte, republicação de acervo, artigos, pesquisa eleitoral, declaração de político sem dado e número sem fonte identificável. Na Comunhão, também a matéria que já traz o recorte da igreja no Brasil (ex.: as do Datafé).
+Ficam de fora: matéria que já é do ES, esporte, previsão do tempo, Diversão e Arte, republicação de acervo, artigos, pesquisa eleitoral, declaração de político sem dado e número sem fonte identificável. Na Comunhão, também a matéria que já traz o recorte da igreja no Brasil (ex.: as do DataFé).
 
 ## 2. Régua
 
@@ -62,7 +64,7 @@ Vira pauta com **nota 6 ou mais e "dado local" de pelo menos 1**. Se duas passar
 | Segurança | Sesp-ES, Anuário Brasileiro de Segurança Pública (recorte por UF) |
 | Portos, petróleo, energia, transporte | Antaq, ANP, Aneel, ANTT, DER-ES |
 | Agro | Incaper, Seag, IBGE (PAM e PPM), Conab |
-| Igrejas e fé (Comunhão, recorte Brasil) | Datafé (datafe.com.br: evangélicos, templos e CNPJs no Brasil, por região e UF), IBGE Censo 2022 (religião), IBGE Estatísticas do Registro Civil (casamentos e divórcios), pesquisas nacionais com recorte de evangélicos (Datafolha, Ipec, Quaest), o instituto da pesquisa original (Lifeway, Barna, Pew) |
+| Igrejas e fé (Comunhão, recorte Brasil) | DataFé (datafe.com.br: evangélicos, templos e CNPJs no Brasil, por região e UF), IBGE Censo 2022 (religião), IBGE Estatísticas do Registro Civil (casamentos e divórcios), pesquisas nacionais com recorte de evangélicos (Datafolha, Ipec, Quaest), o instituto da pesquisa original (Lifeway, Barna, Pew) |
 
 ## 4. Antes de gravar (uma conferência por rodada)
 
