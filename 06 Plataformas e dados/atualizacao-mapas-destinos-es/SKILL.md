@@ -440,6 +440,8 @@ das mesmas tags.
 
 ## Passo 6 — Textos (prompts da casa)
 
+**Estilo:** antes de gerar ou revisar textos, carregue a skill `estilo-redacao-next` (partes 1, 4 e 5) e confira cada saída contra ela: tom de guia local, detalhe concreto mais serviço, nenhum clichê de turismo da lista 5.3, sem artigo no início de headline e subtítulo, segurança e acessibilidade só com evidência (decisão do Mário Fernando de 30/11/2026). Texto do prompt da casa que fuja do estilo é corrigido antes de entrar no plano.
+
 **Resumo de card de local** (restaurante, hospedagem, serviço, atração simples): uma frase
 escrita a partir do tipo, da localidade conferida pela coordenada e do que se repete nas
 avaliações do Google; sem nota, sem preço, sem comodidade inventada; tom neutro quando as
