@@ -86,6 +86,7 @@ Esta pasta é cópia de consulta e backup: editar um arquivo aqui não altera a 
 - **ponte-next** — Inventaria projetos corporativos, consulta o Manifesto Canônico da Ponte Next no Google Drive, consolida decisões e conclusões com fontes e prepara sincronização auditável entre Claude e ChatGPT. Use quando o usuário pedir Ponte Next, sincronização de projetos, memória compartilhada, estado atual, inventário, auditoria de conhecimentos, conferência de lacunas ou cadastro de projeto novo.
 - **busca-empresas-cnpj-next** — Busca de empresas pela API do CNPJ Aberto (CNPJ, razão social, situação, CNAE, endereço, contato, sócios, empresas por cidade) em tudo da Next. Diz onde fica a chave: na memória, nunca na skill.
 - **enriquecimento-next** — Enriquecimento de cadastros da Next: empresas (CNPJ Aberto, Receita, Nextor), locais do Destinos ES, agenda de Diversão e arte, autoridades e políticos, prospecção de pessoas no mundo corporativo (Apollo, Firecrawl, LinkedIn) e contatos do Nextor (Lemit e raspagem de rede social, só de quem já é cadastro).
+- **auditoria-mapas-destinos-es** — Auditoria contínua do mapas.nx.tv.br (Destinos ES), só no Mac antigo: começa pelas 50 principais atrações do ES e depois roda município a município, alternando regiões, com todo o sistema conferido em 30 dias.
 
 ## 99 Arquivadas
 

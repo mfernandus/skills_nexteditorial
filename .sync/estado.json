@@ -74,6 +74,14 @@
     "sha": "cd00edeca42d4dd9350f77ae85bad70913355db65ab636d8c351c973e9fac9aa",
     "updatedAt": "2026-12-02T19:41:22.330895Z"
   },
+  "auditoria-mapas-destinos-es": {
+    "arquivos": [
+      "SKILL.md"
+    ],
+    "pasta": "06 Plataformas e dados/auditoria-mapas-destinos-es",
+    "sha": "8b42505ae310a9049ce759cc2370212bf4405ba9de318139bf4edf33355cf7b3",
+    "updatedAt": "2026-12-01T17:28:51.759819Z"
+  },
   "busca-empresas-cnpj-next": {
     "arquivos": [
       "SKILL.md"
