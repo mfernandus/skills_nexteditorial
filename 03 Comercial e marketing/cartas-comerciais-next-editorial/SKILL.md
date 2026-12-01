@@ -1,9 +1,11 @@
 ---
 name: cartas-comerciais-next-editorial
-description: Gera cartas comerciais de propostas de veiculação no padrão Next Editorial — para ES Brasil, Comunhão, Destinos ES e Prócidade. Use esta skill sempre que o usuário pedir uma carta, proposta comercial, oferta publicitária, oferta de mídia, proposta de patrocínio, carta de prospecção, ou qualquer comunicação dirigida a um cliente/anunciante com proposta de presença editorial — mesmo quando ele não usar literalmente a palavra "carta". Também acione quando ele apenas der os insumos (destinatário + edição + investimento) sem explicitar o pedido. Esta é a skill canônica da casa para o padrão de cartas comerciais Next Editorial.
+description: "Gera cartas comerciais de propostas de veiculação no padrão Next Editorial — para ES Brasil, Comunhão, Destinos ES e PróCidade. Use esta skill sempre que o usuário pedir uma carta, proposta comercial, oferta publicitária, oferta de mídia, proposta de patrocínio, carta de prospecção, ou qualquer comunicação dirigida a um cliente/anunciante com proposta de presença editorial — mesmo quando ele não usar literalmente a palavra \"carta\". Também acione quando ele apenas der os insumos (destinatário + edição + investimento) sem explicitar o pedido. Esta é a skill canônica da casa para o padrão de cartas comerciais Next Editorial."
 ---
 
 # Cartas Comerciais — Next Editorial
+
+**Grafia das marcas** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): **PróCidade** e **DataFé**. Onde esta skill ainda escreve "Prócidade" ou "Datafé", use a grafia nova no texto da carta, no cabeçalho, nos quadros de investimento e na assinatura. Nomes de arquivo de logo, classes CSS e endereços (procidade.com, datafe.com.br) não mudam.
 
 Skill para gerar cartas comerciais de propostas de veiculação nas plataformas da Next Editorial, reproduzindo com fidelidade o padrão editorial, o tom institucional e a identidade visual da casa.
 
