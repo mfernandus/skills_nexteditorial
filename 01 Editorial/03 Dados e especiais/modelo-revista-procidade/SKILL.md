@@ -1,9 +1,11 @@
 ---
 name: "modelo-revista-procidade"
-description: "Modelo Revista ProCidade: cria revistas (Prócidade e outras marcas da Next) copiando a diagramação de uma edição-modelo em PDF, com boneca e versão para gráfica."
+description: "Modelo Revista PróCidade: cria revistas (PróCidade e outras marcas da Next) copiando a diagramação de uma edição-modelo em PDF, com boneca e versão para gráfica."
 ---
 
-# Modelo Revista ProCidade
+# Modelo Revista PróCidade
+
+**Grafia da marca** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): a marca se escreve **PróCidade**. Onde esta skill ainda escreve "Prócidade" ou "ProCidade", use "PróCidade" em capa, expediente, títulos, legendas, rodapés e textos da revista. Nomes de arquivo, pastas, slugs e endereços (procidade.com, ESB_VIANA_BONECA_V4.pdf etc.) não mudam.
 
 Skill para produzir uma revista nova (ex.: Prócidade de uma cidade) **copiando a estrutura de uma edição já diagramada** (ex.: boneca de Viana, ESB_VIANA_BONECA_V4.pdf). Nasceu da produção da Prócidade Conceição da Barra (jan/2027) e das regras da Retrospectiva 2026 (skill `retrospectiva-esbrasil`). As seções "Erros que não podem se repetir" e "Conferência" valem como lei: foram os erros cometidos na produção e corrigidos a pedido do Mário Fernando.
 
