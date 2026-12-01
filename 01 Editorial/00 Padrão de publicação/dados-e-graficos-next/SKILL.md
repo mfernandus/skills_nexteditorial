@@ -5,6 +5,8 @@ description: "Apoio da padrao-publicacao-next (seções 12 e 13): peça do NXtab
 
 # Gráficos no NXtab e dados na republicação — apoio do padrão Next
 
+**Grafia da marca** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): a marca se escreve **PróCidade**. Onde esta skill ainda escreve "Prócidade", vale a grafia nova; o campo técnico `"pro"` não muda.
+
 Estas são as seções 12 e 13 da skill `padrao-publicacao-next`, separadas em 17/11/2026 para economizar o plano (decisão do Mário Fernando): são carregadas sempre que a rotina identificar, sozinha, dados que pedem peça (gatilho na seção 12 do padrão, decisão de 23/11/2026), e sempre nas rotinas de republicação. Valem acima de qualquer rotina e de qualquer tarefa agendada, como se estivessem no padrão. Quando o texto abaixo cita "seção 4", "seção 5", "seção 9" ou "9.3", é da `padrao-publicacao-next`.
 
 ## 12. Gráficos, tabelas e infográficos: sempre no NXtab (decisão do Mário Fernando, 13/11/2026)
@@ -24,7 +26,7 @@ Estas são as seções 12 e 13 da skill `padrao-publicacao-next`, separadas em 1
    - três a seis números-chave: `c-faixa` (números grandes) ou `c-lista` (box "em números");
    - tabela: `t-indicadores` (indicador e resultado), `t-comparativo` (várias colunas numéricas), `t-panorama` (indicador e valor), `t-descritiva` (item e explicação), `t-tres` (três colunas) ou `t-abertura` (título em frase);
    - etapas ou lista ordenada: `v-numerada`.
-3. **Paleta do veículo.** Campo `marca`: `"esb"` na **ES Brasil** (portal 1: azul em degradê e destaque magenta) e `"com"` na Comunhão (portal 4: azul com o amarelo e o laranja da marca). Destinos ES usa `"des"` e Prócidade, `"pro"`. Matéria que vai aos dois portais leva uma peça para cada um, cada qual na sua marca. Nunca misture marcas numa peça.
+3. **Paleta do veículo.** Campo `marca`: `"esb"` na **ES Brasil** (portal 1: azul em degradê e destaque magenta) e `"com"` na Comunhão (portal 4: azul com o amarelo e o laranja da marca). Destinos ES usa `"des"` e PróCidade, `"pro"`. Matéria que vai aos dois portais leva uma peça para cada um, cada qual na sua marca. Nunca misture marcas numa peça.
 4. **Regras da peça** (o NXtab e o script já aplicam; decisões do Mário Fernando de 20 a 22/11/2026):
    - título de todo infográfico (gráfico, tabela, linha do tempo) em **caixa alta**, no azul da marca e no peso mais forte (Inter Black);
    - linha de apoio logo abaixo do título em **Arial Narrow Bold**, num corpo maior que o texto da lista e das células (15 px nas peças estreitas e 16 px nas largas, contra 14 px da lista), sem quebra quando couber numa linha (decisão do Mário Fernando, 22/11/2026, que substituiu a Myriad Condensed light; o NXtab publicado já aplica, com Roboto Condensed Bold de reserva onde a Arial Narrow não estiver instalada), com entrelinha aberta para respirar (cerca de 1,34 do corpo; 1,4 na web) e um respiro de cerca de 10 px antes do corpo da peça (pedido do Mário Fernando, 22/11/2026; o NXtab publicado já aplica); o detalhe dos marcos da linha do tempo sai em Roboto Condensed (correção do Mário Fernando, 23/11/2026: a fonte condensada da casa é a Roboto Condensed, nunca a Myriad; mesmo corpo e mesmo peso já definidos);
