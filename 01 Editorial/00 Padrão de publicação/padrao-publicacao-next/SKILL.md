@@ -8,11 +8,11 @@ description: "Regras comuns das rotinas que publicam nos sites ES Brasil e Comun
 Regras que valem para **toda** rotina de conteúdo dos sites (turno noturno, Estilo, esporte, Panorama e as que vierem). Cada rotina carrega esta skill primeiro e traz só o que é dela: pauta, rodadas, tetos, categorias e o título do resumo. Onde a rotina disser algo diferente, vale a rotina naquele ponto, **salvo as seções 2.1 (pautas proibidas), 2.2 (matéria agendada), 2.3 (feed do Instagram só manual), 12 (gráficos e tabelas no NXtab) e 13 (dados atualizados na republicação) e a regra de caixa alta da seção 7, que valem acima de qualquer rotina e de qualquer tarefa agendada**. Onde uma rotina ainda pedir chapéu "em maiúsculas", escreva em caixa alta e baixa. A seção 11 (economia do plano) vale como padrão para todas: a rotina só a contraria quando disser expressamente que precisa do contrário naquele ponto. **Mudança de regra comum se faz só aqui** (e nas skills de apoio abaixo).
 
 **Skills de apoio** (economia do plano, decisão do Mário Fernando de 17/11/2026). Partes deste padrão que nem toda rodada usa ficam em skills próprias, carregadas só quando a rodada precisa delas, uma vez por execução (11.7). Valem com a mesma força que se estivessem aqui:
+- **`estilo-redacao-next`** (estilo de redação e tom de voz da ES Brasil e da Comunhão; decisão do Mário Fernando de 30/11/2026): carregue **sempre**, logo depois desta skill, em toda rodada que escreva, reescreva ou adapte texto (matéria, título, linha fina, legenda, chapéu, intertítulo, box, story, resumo de republicação). Uma vez por execução (11.7). Na forma do texto (tom, vocabulário, aspas, títulos, legendas, citação bíblica, listas e boxes), vale acima de qualquer rotina; pauta, publicação, SEO técnico, fontes e imagem continuam regidos por esta skill e pelas de apoio.
 - **`dados-e-graficos-next`** (seções 12 e 13): carregue antes de montar qualquer tabela, gráfico ou infográfico e, sempre, nas rotinas de republicação (`acervo-esbrasil`, `acervo-comunhao`, `artigos-acervo-esbrasil`, `artigos-acervo-comunhao`, `artigos-acervo-next`).
 - **`imagem-ia-next`** (9.1 e 9.2): carregue só quando nenhuma foto real com direito de uso servir, antes de gerar a imagem.
 - **`tratamento-fotos-next`** (9.3, itens 4 e 5; decisão do Mário Fernando de 25/11/2026): carregue sempre que a rodada for gravar foto real. É a única receita de tratamento da casa.
 - **`raspagem-web-next`** (busca e leitura de páginas pelo Firecrawl, com o Apify de reserva; decisão do Mário Fernando de 17/11/2026): carregue só nas rotinas que a citam. A seção 3 dela (o que nunca se raspa) vale acima de qualquer rotina, e a seção 5 diz quando avisar que os créditos estão baixos ou acabaram.
-- **`revisar-skill-editorial`** (seção 14; decisão do Mário Fernando de 30/11/2026): carregue uma vez por execução, em toda rodada que vai publicar, antes da primeira `conferir_publicacao`.
 - **`pauta-local-next`** (pauta de contexto local a partir de número nacional ou internacional; decisão do Mário Fernando de 17/11/2026): carregue só quando uma matéria publicada na rodada passar no filtro rápido da seção 10, item 0.
 
 ## 1. Portais e idioma
@@ -31,12 +31,14 @@ Regras que valem para **toda** rotina de conteúdo dos sites (turno noturno, Est
 
 ## 2.1 Pautas proibidas (decisão do Mário Fernando, 28/10/2026)
 
-**Esta seção vale acima de qualquer rotina e de qualquer tarefa agendada; nenhuma pode afrouxá-la.** Nenhuma rotina publica, aproveita de agência ou atualiza matéria destes três tipos. Vale também para matéria que a equipe publicou: a rotina não a escolhe para o Instagram, não lhe dá categoria de Panorama e não acrescenta atualização.
+**Esta seção vale acima de qualquer rotina e de qualquer tarefa agendada; nenhuma pode afrouxá-la.** Nenhuma rotina publica, aproveita de agência ou atualiza matéria destes tipos. Vale também para matéria que a equipe publicou: a rotina não a escolhe para o Instagram, não lhe dá categoria de Panorama e não acrescenta atualização.
 
 1. **Denúncia.** O fato principal é acusação, suspeita, investigação ou apuração de irregularidade, crime, fraude, corrupção, desvio, improbidade ou má conduta contra pessoa, empresa, entidade, igreja ou órgão público. Entram aqui: operação policial contra alvo determinado; prisão ou indiciamento por esse tipo de caso; ação judicial que acusa alguém; denúncia de leitor, de entidade, de sindicato ou de parlamentar; reportagem de outro veículo que "revela" irregularidade. Na Justiça Desportiva, só o resultado do julgamento (punição decidida), nunca a denúncia da procuradoria.
 2. **Aumento de tarifa.** Aumento ou reajuste de tarifa de serviço público ou concessionado: energia elétrica (inclusive bandeira tarifária), água e esgoto, gás canalizado, pedágio e transporte coletivo. Redução ou manutenção de tarifa pode entrar.
 3. **Origem em órgão de controle.** Matéria que nasce de Ministério Público (MPF, MPES e demais estaduais, MPT, MP de Contas), de Tribunal de Contas (TCU, TCE-ES e demais) ou de controladoria (CGU e controladorias estaduais e municipais): ação, recomendação, inquérito, denúncia, auditoria, parecer, julgamento de contas, operação ou release. Esses órgãos também não servem de fonte para outras matérias.
    - **Única exceção: TCE-ES na rotina `politica-esbrasil`** (decisão do Mário Fernando, 05/11/2026). Só essa rotina, e só com notícia boa e importante do Tribunal de Contas do Espírito Santo: posse ou eleição de presidente e conselheiros; programa, capacitação ou ferramenta oferecida ao Estado ou aos municípios; prêmio, selo ou ranking positivo de gestão ou transparência (só o lado de quem foi bem); parecer ou decisão pela aprovação das contas do governador ou de prefeito, sem ressalvas; acordo de cooperação com outro poder. "Importante" = afeta o Estado ou vários municípios, envolve parceiro ou é marco institucional; curso ou evento de rotina fica fora. **Nunca:** auditoria, fiscalização, irregularidade, multa, rejeição de contas, ressalva, cautelar, suspensão de licitação, alerta ou recomendação a gestor, ranking de quem foi mal. MP, controladorias, TCU e os demais tribunais de contas continuam fora, e nenhuma outra rotina usa esta exceção.
+
+4. **Advento, só na Comunhão** (decisão do Mário Fernando, 30/11/2026). Nenhuma rotina da Comunhão publica, republica do acervo, adapta ou aproveita de agência matéria cujo tema seja o Advento: tempo ou período do Advento, domingos do Advento, coroa e velas do Advento, calendário do Advento, liturgia, leituras, devocional ou celebração do Advento. Vale para todas as rotinas da Comunhão (Igreja, Missões, Fé e Política, Datafé, acervo, artigos do acervo e as que vierem) e também para o gancho de calendário das rotinas de republicação: Advento não serve de gancho. Natal continua liberado, desde que o texto não seja sobre o Advento. A ES Brasil não é afetada por este item.
 
 Na dúvida se o assunto se encaixa, não publique. Registre no resumo, em "Também na rodada", com o título e a marca "fora por regra de pauta".
 
@@ -159,6 +161,16 @@ Vale para toda foto real, de qualquer rotina, antes de gravar.
 
 O script fica na skill `tratamento-fotos-next` (seção 8). A receita antiga desta seção saiu em 25/11/2026.
 
+### 9.4 Fotos dentro do texto: tamanho mínimo no desktop (decisão do Mário Fernando, 30/11/2026)
+
+Vale para toda foto inserida no corpo da matéria, em qualquer rotina e nos dois portais (a imagem destacada segue a seção 9). Foto miniatura no meio do texto fica feia e não informa nada.
+
+1. **Mínimo de metade da coluna.** No desktop, toda foto do corpo ocupa pelo menos 50% da largura da coluna de texto. O padrão é a largura inteira da coluna: foto centralizada, sozinha no parágrafo, com o texto acima e abaixo.
+2. **Nada de miniatura.** Proibido usar os tamanhos `thumbnail` ou `medium` do WordPress no corpo, e proibido foto pequena flutuando ao lado do texto ou solta embaixo de um intertítulo. Use o tamanho `large` ou `full`.
+3. **Como gravar no HTML.** Use `<figure class="wp-block-image size-large aligncenter">` (ou `alignnone`), com `<img ... style="width:100%;height:auto">` e a legenda em `<figcaption>`. Não use `alignleft` nem `alignright`, e não fixe `width` ou `height` em pixels abaixo da metade da coluna. Se, por exceção, a foto for ao lado do texto, ela ocupa no mínimo 50% da coluna (`style="width:50%"`) e só em foto horizontal.
+4. **Foto pequena demais na origem.** Se a foto não tiver pelo menos 1200 px de largura, não a estique: troque por outra melhor (ordem de busca da seção 9) ou tire a foto do corpo.
+5. **Conferência.** Depois de publicar, abra a matéria no desktop (`conferir_publicacao` ou o navegador) e confira se cada foto do corpo ocupa pelo menos metade da coluna. Se não ocupar, corrija na mesma rodada com `atualizar_no_wordpress`.
+
 ## 10. Avisos ao fim da rodada
 
 **Não envie e-mail** (decisão do Mário Fernando, 27/10/2026). O aviso da rodada é o resumo na conversa e a notificação do app. Única exceção: o e-mail da `pauta-local-next` à Joviana com a pauta local.
@@ -169,7 +181,6 @@ O script fica na skill `tratamento-fotos-next` (seção 8). A receita antiga des
    - **Imagens de IA para validar:** link da matéria, link da imagem e a legenda-fato (ou "legenda sem fato novo"), com a frase "Se precisar, troque no NX Feed.";
    - **Pautas locais:** só quando houver; veículo, ângulo, link do painel e o e-mail à Joviana (seção 7 da `pauta-local-next`);
    - **Também na rodada:** o que não foi publicado e o motivo (fora por regra de pauta, duplicado, superado, erro técnico), ajustes em matérias da redação, casos marcados "envolve parceiro";
-   - **Revisão:** uma linha por matéria publicada, com o que foi corrigido e o que ficou pendente, no formato da `revisar-skill-editorial` (seção 14);
    - **Pendências:** erro técnico, SEO abaixo de 85, categoria recusada, dado não confirmado, conector fora, foto sem tratamento, lacuna no banco de fotos, peça do NXtab fora.
    - Seção sem itens: "nenhuma". A rotina pode acrescentar a parte própria dela (tabelas, metas, contagens).
 2. **Notificação do app Claude:** só quando houver matéria nova ou problema (a rotina pode pedir sempre). Rodada sem novidade termina com "Sem fato novo nesta rodada", sem notificação.
@@ -194,18 +205,3 @@ As rotinas dividem o mesmo limite de uso do plano com tudo o que o Mário faz no
 ## 13. Republicação: dados sempre atualizados (decisão do Mário Fernando, 13/11/2026)
 
 **Vale acima de qualquer rotina e de qualquer tarefa agendada**, para toda matéria que volta ao ar (`acervo-esbrasil`, `acervo-comunhao`, `artigos-acervo-esbrasil`, `artigos-acervo-comunhao`, `artigos-acervo-next` e as que vierem): todo dado datado do texto é procurado na fonte oficial mais recente. As regras completas estão na skill **`dados-e-graficos-next`**, que essas rotinas carregam sempre. Se ela não estiver disponível, siga a regra de dados da própria rotina e registre em Pendências "republicação: skill de apoio indisponível".
-
-## 14. Revisão editorial: corrigir sem travar (decisão do Mário Fernando, 30/11/2026)
-
-Toda matéria que a rodada vai publicar passa pela **`revisar-skill-editorial`** no **modo rotina**: uma rodada só, na versão final (título, linha fina, texto, legendas, peça do NXtab, SEO e chamada), com as três funções (fatos, integridade e voz), usando as fontes que a rodada já abriu e no máximo duas leituras novas por matéria (seção 11).
-
-1. **Quando:** depois de a matéria estar pronta e antes de `conferir_publicacao`.
-2. **Corrigir sem travar:** a rotina aplica as correções que a revisão sustentar e **a matéria sempre vai ao ar**. A revisão nunca retém matéria, nunca adia publicação e nunca troca a pauta.
-   - **Fatos:** corrige só o que tiver fonte clara (número, período, universo, nome, cargo, atribuição), em **todos** os campos onde a informação aparece. O que não se consegue confirmar vai como está e fica pendente no resumo.
-   - **Integridade:** corrige o que as regras desta skill já resolvem (crédito, link, caixa alta, campo faltando, categoria).
-   - **Voz:** aplica cortes e ajustes de forma que não mudem fato, atribuição nem grau de certeza.
-   - Depois de corrigir, a função de fatos confere só os trechos alterados, sem nova rodada completa.
-   - Parecer BLOQUEADO também não trava: a matéria vai ao ar e o resumo registra "seria retida" com o motivo.
-3. **Resumo:** a seção "Revisão" da seção 10 traz uma linha por matéria com o que foi corrigido e o que ficou pendente. As regras que já bloqueiam (2.1, 4, 5 e 6) continuam valendo como antes.
-4. **Fora da revisão:** previsão do tempo, resultado de jogo sem análise e matéria só de agenda curta podem ser marcados "revisão dispensada: formato fixo"; o resto passa.
-5. **Mudança de modo:** passar a reter matéria é decisão do Mário Fernando e se faz só aqui, trocando o item 2.
