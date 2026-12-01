@@ -1,13 +1,13 @@
 ---
 name: "estilo-redacao-next"
-description: "Manual de estilo e tom de voz da ES Brasil, Prócidade e ES em Números (corporativo, capixaba), da Comunhão (evangélico, linguagem do meio) e do Destinos ES e da LIA (turismo). Use em toda matéria, título, legenda, ficha ou fala dessas marcas."
+description: "Manual de estilo e tom de voz da ES Brasil, PróCidade e ES em Números (corporativo, capixaba), da Comunhão (evangélico, linguagem do meio) e do Destinos ES e da LIA (turismo), com as convenções de português do Manual de Redação da Next. Use em toda matéria, título, legenda, ficha ou fala dessas marcas."
 ---
 
 # Estilo de redação da ES Brasil e da Comunhão
 
 Esta skill diz como os textos da casa soam. Ela foi calibrada em matérias publicadas nos dois sites (lista no fim). Regras de publicação, fontes, duplicidade, imagem e parte técnica de SEO continuam na padrao-publicacao-next; gráficos e tabelas, na dados-e-graficos-next. Quando uma rotina carregar a padrao-publicacao-next, carregue esta também antes de escrever.
 
-Primeiro passo: identifique o veículo. ES Brasil, Prócidade (revistas, cadernos e portais {Cidade} em Números) e ES em Números seguem a parte 2 (decisão do Mário Fernando de 30/11/2026); Comunhão segue a parte 3; Destinos ES e a LIA, guia de IA do site, seguem a parte 5 (decisão do Mário Fernando de 30/11/2026). As partes 1 e 4 valem para todos. O ESEDUCA fica fora desta skill.
+Primeiro passo: identifique o veículo. ES Brasil, PróCidade (revistas, cadernos e portais {Cidade} em Números) e ES em Números seguem a parte 2 (decisão do Mário Fernando de 30/11/2026); Comunhão segue a parte 3; Destinos ES e a LIA, guia de IA do site, seguem a parte 5 (decisão do Mário Fernando de 30/11/2026). As partes 1 e 4 valem para todos. A seção 1.6 traz as convenções de português do Manual de Redação da Next Editorial (ed. 1.0), incorporadas em 1º/12/2026. O ESEDUCA fica fora desta skill.
 
 ---
 
@@ -36,8 +36,12 @@ O leitor tem de achar que um repórter experiente escreveu. Para isso:
 
 ### 1.2 Padrões da casa
 
-- Datas: dia da semana com o dia entre parênteses: "nesta sexta-feira (27)", "na terça (1º)". Primeiro dia do mês com ordinal (1º).
-- Números: vírgula decimal sempre (6,91, nunca 6.91; misturar os dois no mesmo texto é erro). Milhares com ponto (6.400 habitantes). Valores: R$ 2 bilhões, R$ 7,3 bi só em título, US$ 10,9 milhões. Porcentagem com %: 52%. De zero a dez por extenso quando não for dado técnico.
+- Datas, por formato (decisão do Mário Fernando de 1º/12/2026):
+  - notícia do dia nos portais: dia da semana com o dia entre parênteses, "nesta sexta-feira (27)", "na terça (1º)";
+  - card, agenda, newsletter, story, revista e livro: data completa, "27 de novembro", "8 de maio de 2027". Nada de "amanhã", "hoje" ou "nesta sexta" em peça que pode ser encaminhada ou lida dias depois; se o horário for decisivo, acrescente-o;
+  - primeiro dia do mês com ordinal (1º de março); os demais com cardinal (2 de março). Dias da semana e meses em minúscula. Ano com quatro algarismos, sem ponto.
+  - Regras completas de datas, horas e intervalos na seção 1.6.
+- Números: vírgula decimal sempre (6,91, nunca 6.91; misturar os dois no mesmo texto é erro). Milhares com ponto (6.400 habitantes). Valores: R$ 2 bilhões, R$ 7,3 bi só em título, US$ 10,9 milhões. Porcentagem com %: 52%. De um a dez por extenso em narrativa simples; algarismos em medidas, horários, datas, preços e séries comparáveis (8 escolas públicas e 12 privadas). Detalhes na seção 1.6.
 - Siglas: nome por extenso na primeira menção e sigla entre parênteses: "Federação das Indústrias do Espírito Santo (Findes)". Siglas de até três letras em maiúsculas (ONU, IBGE); com quatro ou mais que se leem como palavra, só a inicial maiúscula (Findes, Seag, Incaper, Sinduscon-ES).
 - Cargo: minúsculo e antes do nome, com vírgula: "o presidente da Findes, Paulo Baraona"; "a economista-chefe do Observatório da Findes, Marília Silva". Na segunda menção, sobrenome ou cargo ("Baraona", "o secretário").
 - Citação: aspas curvas (“ ”), atribuição depois da fala (“…”, afirma Fulano). Verbos de atribuição neutros e variados: afirma, diz, explica, destaca, avalia, ressalta, comenta, observa, pontua, conta, conclui (só na última fala). Nada de "declarou enfaticamente", "disparou", "cravou".
@@ -50,15 +54,16 @@ O leitor tem de achar que um repórter experiente escreveu. Para isso:
 - Tempo verbal: presente para atribuição em matéria do dia (afirma, diz); passado em entrevista coletiva ou evento já encerrado (disse, explicou). Não misturar na mesma matéria sem motivo.
 - Link interno: em frase com sentido, nunca "clique aqui" ou "clicando aqui". Ex.: "o painel completo do IAN está no site da Findes".
 - Revisão final obrigatória de digitação e de nome próprio (erros reais já publicados: "Ambinete", "dashbords", "a Aprio" no lugar de "a Prio", nome da fonte repetido "Milton Milton").
-- Citação bíblica (vale para os dois veículos): trecho curto, versão NTLH, NVI ou NVT. Nunca texto longo de versículo; nunca ARC/ARA em matéria nova.
-  - Comunhão: toda citação ou simples menção a trecho bíblico leva a referência abreviada entre parênteses no fim da frase, antes do ponto: livro abreviado, espaço, capítulo, ponto, versículo. Ex.: “Se o Filho os libertar, vocês de fato serão livres” (Jo 8.36). / Jesus ensinou as bem-aventuranças no Sermão do Monte (Mt 5.1-12). / Paulo orienta os casais a cuidarem um do outro (1Co 7.3-5). Trecho contínuo com hífen (Mt 5.1-12); versículos soltos com vírgula (Sl 23.1,4); capítulos diferentes com ponto e vírgula (Mt 5.1; 6.9).
-  - ES Brasil: livro por extenso, mesmo formato. Ex.: “porém o maior destes é o amor” (1 Coríntios 13.13).
+- Citação bíblica (vale para todas as marcas; decisão do Mário Fernando de 1º/12/2026): trecho curto, versão NTLH, NVI ou NVT, sempre identificada na referência. Nunca texto longo de versículo; nunca ARC/ARA em matéria nova. Toda citação ou simples menção a trecho bíblico leva a referência entre parênteses no fim da frase, antes do ponto, com a versão depois da vírgula. Quando o texto recontar a passagem com outras palavras, deixe claro que é paráfrase.
+  - Comunhão: livro abreviado, espaço, capítulo, ponto, versículo, vírgula e versão. Ex.: “Se o Filho os libertar, vocês de fato serão livres” (Jo 8.36, NVI). / Jesus ensinou as bem-aventuranças no Sermão do Monte (Mt 5.1–12, NVI). / Paulo orienta os casais a cuidarem um do outro (1Co 7.3–5, NVT).
+  - Intervalo de versículos com travessão curto (Mt 5.1–12); versículos soltos com vírgula (Sl 23.1,4); capítulos diferentes com ponto e vírgula (Mt 5.1; 6.9). A versão vem uma vez, no fim: (Mt 5.1; 6.9, NVI).
+  - ES Brasil, PróCidade, ES em Números e Destinos ES: livro por extenso, mesmo formato. Ex.: “porém o maior destes é o amor” (1 Coríntios 13.13, NVI).
   - Abreviações (padrão NVI): Antigo Testamento — Gn, Êx, Lv, Nm, Dt, Js, Jz, Rt, 1Sm, 2Sm, 1Rs, 2Rs, 1Cr, 2Cr, Ed, Ne, Et, Jó, Sl, Pv, Ec, Ct, Is, Jr, Lm, Ez, Dn, Os, Jl, Am, Ob, Jn, Mq, Na, Hc, Sf, Ag, Zc, Ml. Novo Testamento — Mt, Mc, Lc, Jo, At, Rm, 1Co, 2Co, Gl, Ef, Fp, Cl, 1Ts, 2Ts, 1Tm, 2Tm, Tt, Fm, Hb, Tg, 1Pe, 2Pe, 1Jo, 2Jo, 3Jo, Jd, Ap.
-  - Locução e áudio: não ler a referência; no máximo mencióná-la de forma natural ("em Mateus").
+  - Locução e áudio: não ler a referência nem a versão; no máximo mencióná-la de forma natural ("em Mateus").
 
 ### 1.3 Título, linha fina e SEO editorial
 
-- Título: até 70 caracteres, palavra-chave nos primeiros 50, sem ponto final, sem caixa alta. Deve se sustentar sozinho no Google e no Discover.
+- Título: meta de 60 caracteres e teto de 70, usado só quando a informação decisiva exigir (decisão do Mário Fernando de 1º/12/2026). Palavra-chave nos primeiros 50, inicial maiúscula só na primeira palavra e nos nomes próprios, sem ponto final, sem caixa alta. Deve se sustentar sozinho no Google e no Discover. Releia o título sem a linha fina: sujeito e verbo concordam, e o que é previsão aparece como previsão ("Prefeitura prevê entregar a obra em 8 de maio", não "Obra será entregue amanhã").
 - Linha fina: uma frase de 100 a 150 caracteres que acrescenta um dado ou ângulo que o título não tem. Serve de meta descrição.
 - Título, linha fina e legenda formam um trio complementar: cada um traz uma informação nova tirada do texto. Nenhum repete palavra-chave, número ou nome que o outro já deu, salvo o termo de busca do título. Teste: lidos em sequência, os três contam mais do que qualquer um sozinho.
   - Errado: título "Rochas naturais geram US$ 10,9 milhões em negócios na Austrália" + legenda "Setor brasileiro de rochas naturais gera US$ 10,9 milhões na Austrália".
@@ -90,9 +95,82 @@ O leitor tem de achar que um repórter experiente escreveu. Para isso:
 - Lista com marcadores não entra no corpo da matéria: vira tabela ou caixa do NXtab (ex.: projetos de um programa, etapas, versículos de um box bíblico, dicas, critérios de inscrição).
 - Crédito de box, tabela e gráfico: "Fonte:" quando há uma fonte; "Fontes:" quando há mais de uma, separadas por ponto e vírgula (ex.: "Fontes: Centrorochas; Comex Stat").
 
+### 1.6 Ortografia e convenções (Manual de Redação da Next Editorial, ed. 1.0)
+
+Vale para todas as marcas, no impresso e no digital. Em dúvida de grafia, consultar o Vocabulário Ortográfico da Língua Portuguesa (VOLP), da ABL; para nomes próprios, a forma oficial da pessoa, da instituição ou do lugar.
+
+**Datas e períodos**
+- Texto corrido: "8 de maio de 2027". Em retrospectiva e livro, ano sempre que a ausência dificultar a leitura futura.
+- Tabela e agenda: "8/5/2027", no mesmo formato em toda a coluna; no corpo da matéria, mês por extenso. Campo de sistema mantém o formato técnico.
+- Intervalo: "de 3 a 7 de maio" ou "do dia 3 ao dia 7 de maio"; entre meses, "de 28 de abril a 3 de maio"; na virada do ano, os dois anos se houver ambiguidade.
+- Dia da semana: "terça-feira", "às terças-feiras", "aos sábados". Conferir se data e dia da semana batem antes de fechar a arte. "Natal" e "Páscoa" com maiúscula.
+- "década de 1990", "anos 1990", "século XXI"; em série histórica, ano completo quando "anos 20" puder confundir o século.
+
+**Horas, prazos e fusos**
+- "às 9h" para horário; "durante nove horas" para duração. Hora cheia sem zeros: 8h, 8h05, 14h30. Placar, cronômetro e campo de sistema mantêm o formato próprio.
+- Faixa: "das 8h às 17h" ou "de 8h a 17h", com a mesma construção nas duas pontas.
+- Crase: "à 1h", "às 14h", "ao meio-dia", "à meia-noite". "Daqui a duas horas" (futuro); "há duas horas" (passado).
+- Transmissão nacional, live ou prazo eletrônico: fuso confirmado pelo organizador ("às 19h, no horário de Brasília").
+- Prazo: "0h de 2 de maio" marca o início do dia; evitar "até meia-noite de sexta" quando houver leitura dupla; se o edital diz "23h59 de 1º de maio", reproduzir exatamente.
+- Agenda com abertura, início e fim de inscrições diferentes: informar cada um separado.
+- Locução: por extenso, como o apresentador vai falar ("às seis e meia da tarde").
+
+**Números, valores e percentuais**
+- Moeda com espaço: R$ 35, R$ 35,90, R$ 2 milhões; estrangeira identificada: US$ 2 milhões. Tabela financeira mantém as casas decimais quando fazem parte da comparação.
+- Faixa: "de R$ 2 milhões a R$ 3 milhões", repetindo a unidade quando a omissão permitir outra leitura.
+- Taxa de 20% para 25%: sobe 5 pontos percentuais (por extenso no texto); a alta relativa é de 25%.
+- Estimativa da fonte: "cerca de 2 mil pessoas", atribuída, e a condição de estimativa se mantém no título, no gráfico e na legenda.
+- Fonte em inglês: "1.5 billion" é 1,5 bilhão. Conversão de moeda: valor original, data e taxa de referência; dizer se é nominal ou corrigido quando isso mudar a comparação.
+- Anos, números de edição, códigos, placas e processos seguem a própria grafia e são conferidos na fonte.
+
+**Medidas e símbolos**
+- Número e símbolo separados por espaço e na mesma linha: 5 km, 80 m², 20 kg, 26 °C, 60 km/h; ângulo junto: 45°. Símbolo não tem plural nem ponto. Litro é L nas tabelas.
+- 1 km = 1.000 m; 1 ha = 10.000 m²; 1 t = 1.000 kg; 1 L = 1.000 mL.
+- Imóveis: dizer se a área é do terreno, construída ou privativa. Carga portuária: a unidade informada pela fonte.
+- MW é potência; MWh é energia (2 MW por 3 horas = 6 MWh). Conferir a grandeza antes de copiar o release.
+- Conversão não cria precisão: "cerca de 2 km" continua aproximado, nunca "2.000 metros exatos".
+
+**Grafia, acentos e hífen**
+- ideia, assembleia, heroico, voo, leem; herói, papéis, chapéu.
+- tem/têm, vem/vêm, pôde (passado)/pode (presente), pôr (verbo)/por (preposição).
+- micro-ondas, anti-inflamatório, contra-ataque; infraestrutura, autoescola, agroindustrial; coordenar, reeleição; antirracista, autorretrato, minissaia, ultrassom; inter-regional.
+- vice-prefeito, ex-governador, recém-eleito, mão de obra, dia a dia, fim de semana.
+- "ao vivo" para a transmissão; "link" quando for o termo claro. Termo técnico pouco familiar explicado na primeira ocorrência (calado, cabotagem). "Através de" vira "por" ou "por meio de" quando a ideia é instrumento.
+
+**Palavras parecidas e crase**
+- Teste da troca: "sessão" aceita "reunião"; "seção" aceita "parte". Sessão (Câmara, cinema), seção (parte da revista), cessão (de uso, de direitos).
+- Por que (pergunta e pergunta indireta), por quê (fim de frase), porque (explicação), o porquê (substantivo).
+- Há (tempo passado), a (distância e futuro: "daqui a dez dias"), à (crase).
+- Onde (lugar); aonde (com verbo que pede "a": "aonde a trilha leva"); para tempo, "em que".
+- A fim de (finalidade); afim (afinidade). Ao encontro de (concordância); de encontro a (oposição); na dúvida, "atende ao pedido" ou "contraria o pedido".
+- Crase: troque por masculino ("foi à secretaria" / "foi ao gabinete"). Sem crase: a partir de, a pé, a prazo, de segunda a sexta. Com artigo nas duas pontas: "da primeira à última sessão".
+
+**Concordância e regência**
+- Palavra no plural entre sujeito e verbo não muda o verbo: "o volume de cargas cresceu".
+- Haver (existir) e fazer (tempo) no singular: "houve mudanças", "deve haver vagas", "faz dois anos"; com existir, concorda: "existem vagas".
+- "Vendem-se ingressos"; "precisa-se de guias".
+- Sujeito composto no plural; total único no singular ("o total de investimentos cresceu").
+- Assistir ao debate; informar algo a alguém; preferir uma coisa a outra ("prefere ler a ouvir", nunca "mais do que"); responder à pergunta; referir-se a; dirigir-se a. Ao trocar o verbo do título, conferir a preposição.
+
+**Nomes, cargos, siglas, marcas e lugares**
+- Primeira menção: nome pelo qual a pessoa é conhecida e a função relevante; depois, sobrenome ou forma pública. Cargo conferido na data do fato.
+- "a secretária municipal de Educação" (cargo, minúscula) x "Secretaria Municipal de Educação" (órgão, nome oficial).
+- Sigla pouco conhecida aberta na primeira menção; se o nome aparecer uma vez só, sigla dispensável. Plural sem apóstrofo: ONGs.
+- Marcas da casa, sempre assim (decisão do Mário Fernando de 1º/12/2026): Next Editorial, ES Brasil, Comunhão, Destinos ES, PróCidade, DataFé, ES em Números ("a revista ES Brasil"). Siglas de produção só nas fichas internas.
+- Vitória é o município; Grande Vitória é a região (em indicador, dizer quais municípios a fonte reuniu). Localidade pouco conhecida situada na primeira menção. Diferenciar estado, município, distrito e bairro em mapa e legenda.
+- Topônimos com acento: Afonso Cláudio, Guaçuí, Piúma. Gentílicos em minúscula: capixaba, brasileiro.
+- Comunhão: Bíblia (livro), bíblico (adjetivo), igreja na referência genérica, nome oficial da denominação; títulos eclesiásticos e nome da comunidade confirmados com a fonte.
+
+**Aspas e pontuação**
+- Aspas duplas na fala literal; simples para citação dentro dela. Discurso indireto sem aspas. Pergunta que faz parte da fala fica dentro das aspas.
+- Fala de fonte oral conferida na gravação antes de ir para título, olho ou card.
+- Vírgula nunca separa sujeito e verbo; isola o aposto ("Vitória, capital do Espírito Santo, sedia o encontro"). Itens de lista da mesma natureza.
+
+Consultas: VOLP (academia.org.br); Manual de Comunicação do Senado (datas, hora, hífen, porquês); Sistema Internacional de Unidades (Inmetro); Cidades e Estados (IBGE).
+
 ---
 
-## Parte 2 — ES Brasil (vale também para Prócidade e ES em Números)
+## Parte 2 — ES Brasil (vale também para PróCidade e ES em Números)
 
 ### 2.1 Tom de voz
 
@@ -129,11 +207,11 @@ Tamanho: notícia de 300 a 500 palavras; reportagem de 600 a 1.000.
 - Evitar: "o mercado está aquecido" sem número; "grande" e "importante" sem medida; jargão em inglês quando houver termo em português (use "locação por temporada", explique "short stay" se usar).
 - Parceiro comercial da casa é tratado com o mesmo rigor jornalístico: fato, número, fonte. Nada de texto publicitário dentro de matéria.
 
-### 2.5 Prócidade e ES em Números
+### 2.5 PróCidade e ES em Números
 
 Mesmo tom da ES Brasil, com estes ajustes:
 
-- Prócidade: o sujeito é o município. O nome da cidade aparece no título ou no lide, e o texto fala de vocações, investimentos, serviços e indicadores locais. Fontes preferidas: prefeitura, IBGE, ES em Números, Governo do Estado e entidades do setor. Prefeitura parceira recebe o mesmo rigor: fato, número, fonte, sem texto de propaganda.
+- PróCidade: o sujeito é o município. O nome da cidade aparece no título ou no lide, e o texto fala de vocações, investimentos, serviços e indicadores locais. Fontes preferidas: prefeitura, IBGE, ES em Números, Governo do Estado e entidades do setor. Prefeitura parceira recebe o mesmo rigor: fato, número, fonte, sem texto de propaganda.
 - ES em Números: textos de indicador são curtos e informativos. Cada frase traz o número, a unidade, a data de referência e a fonte ("O PIB do Espírito Santo somou R$ … em 2024, segundo o IBGE"). Sem adjetivo de avaliação ("excelente", "preocupante"): a comparação com a série ou com o Brasil faz esse papel.
 - Nos dois, títulos de seção, cards e legendas seguem as regras 1.3 e 1.4 (sem artigo no início, sem caixa alta, sem repetir o título).
 
@@ -259,7 +337,7 @@ Um guia local que conhece o Espírito Santo e conta o que vale a pena, sem exage
 
 1. Abertura com a cena ou o contexto: uma ou duas frases com o que diferencia o lugar. Em destino ou município, a história curta vem antes das sugestões.
 2. O que fazer, na ordem prática do passeio.
-3. Serviço: como chegar, distância (dizendo de onde), horário, custo, acessibilidade, crianças e pets, só o que estiver confirmado. O resto vira "confirme antes de ir", dizendo o quê.
+3. Serviço: como chegar, distância (dizendo de onde e se é por estrada, por trilha ou em linha reta), horário, custo, acessibilidade, crianças e pets, só o que estiver confirmado. O resto vira "confirme antes de ir", dizendo o quê.
 4. Onde comer e onde ficar por perto, com a distância.
 5. Fecho com uma dica prática (melhor horário, o que levar, como evitar fila). Nunca frase de efeito.
 
@@ -286,13 +364,14 @@ Serviço e listas vão em caixa ou tabela do NXtab (1.5). Fotos mostram o que se
 ## Parte 4 — Checagem antes de entregar
 
 - [ ] Veículo certo e tom certo (ES Brasil corporativo; Comunhão evangélico do meio)?
-- [ ] Título até 70 caracteres, palavra-chave no começo, sem caixa alta e sem ponto final?
+- [ ] Título com cerca de 60 caracteres (70 no máximo, só se preciso), palavra-chave no começo, sem caixa alta e sem ponto final?
 - [ ] Linha fina acrescenta informação?
 - [ ] Lide traz o fato ou a cena em até duas frases?
 - [ ] Todo número tem fonte, data e vírgula decimal?
+- [ ] Datas no formato do meio (notícia do dia com "(27)"; card, agenda e revista com data completa), horas, valores, medidas, crase e concordância conferidos pela seção 1.6? Marcas grafadas Next Editorial, ES Brasil, Comunhão, Destinos ES, PróCidade, DataFé e ES em Números?
 - [ ] Siglas abertas na primeira menção? Cargos antes do nome, em minúsculas?
 - [ ] Nenhuma expressão da lista proibida (1.1) nem bordão de púlpito no texto do repórter (3.3)?
-- [ ] Na Comunhão: "membros" e não "fiéis"; fonte com igreja e cidade; base bíblica curta em NTLH/NVI/NVT, com referência abreviada no fim da frase (Mt 5.1) em toda citação ou menção bíblica; fecho de esperança em até duas frases?
+- [ ] Na Comunhão: "membros" e não "fiéis"; fonte com igreja e cidade; base bíblica curta em NTLH/NVI/NVT, com referência abreviada e versão no fim da frase (Mt 5.1, NVI) em toda citação ou menção bíblica; fecho de esperança em até duas frases?
 - [ ] Na ES Brasil: sem opinião do repórter; fecho com fala ou serviço?
 - [ ] No Destinos ES e na LIA: detalhe concreto e serviço na mesma peça; nenhum clichê da lista 5.3; segurança, acessibilidade e abrigo só com evidência; o que falta confirmar dito com clareza?
 - [ ] Toda fala está em parágrafo próprio, sem dois-pontos antes, complementando (e não repetindo) o parágrafo anterior?
