@@ -1,9 +1,11 @@
 ---
 name: "datafe-manchetes-semana"
-description: "Rotina de toda segunda (5h36) que troca as 4 a 6 manchetes de números que giram no topo da home do Datafé, a partir das matérias do Datafé publicadas na Comunhão, com números reconsultados no banco."
+description: "Rotina de toda segunda (5h36) que troca as 4 a 6 manchetes de números que giram no topo da home do DataFé, a partir das matérias do DataFé publicadas na Comunhão, com números reconsultados no banco."
 ---
 
-# Datafé · manchetes da semana
+# DataFé · manchetes da semana
+
+**Grafia da marca** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): a marca se escreve **DataFé**. Onde esta skill ainda escreve "Datafé", use "DataFé" nas manchetes e no resumo. Na busca e no filtro de chapéu, "Datafé" e "DataFé" são a mesma coisa (matérias antigas continuam valendo). Endereços e nomes técnicos (datafe.com.br, tabelas do banco) não mudam.
 
 Pedido de Mário Fernando em 17/11/2026: o topo da home do Datafé (datafe.com.br, da Revista Comunhão) gira entre manchetes de números, trocadas toda semana, para que cada visita mostre uma informação diferente, em loop. As manchetes saem das matérias do Datafé publicadas na Comunhão (ex.: "1.700 evangélicos por dia vindos da conversão").
 
