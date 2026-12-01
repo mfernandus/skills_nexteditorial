@@ -83,6 +83,8 @@ def revisar_texto(corpo: str, texto: str) -> list[str]:
             avisos.append(f'{tipo} começa com artigo: "{t[:70]}"')
     for m in re.finditer(r'([^.>]{0,70}):\s*(?:</p>\s*<p[^>]*>\s*)?(?:<span[^>]*>)?\s*[“"]', texto):
         avisos.append(f'dois-pontos antes de aspa: "...{limpa(m.group(1))[-60:]}:"')
+    if re.search(r'class="by[" ]', corpo):
+        avisos.append('assinatura de repórter (p.by) no começo da matéria: retire (orientação da Kamila, 30/11/2026)')
     if 'vaga-aspa' in texto or 'vaga-aspa' in corpo:
         avisos.append('sobrou vaga de aspa a colher (p.vaga-aspa): retire e reencaixe o texto')
     for m in re.findall(r'<p class="src[^"]*"[^>]*>\s*Fonte:\s*(.*?)</p>', corpo, re.S):
