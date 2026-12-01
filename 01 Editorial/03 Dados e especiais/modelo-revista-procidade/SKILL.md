@@ -9,6 +9,8 @@ Skill para produzir uma revista nova (ex.: Prócidade de uma cidade) **copiando 
 
 Regra-mãe: **o modelo manda**. Não se inventa layout, tamanho de fonte, fonte, cabimento de capa nem paginador. Tudo se mede no PDF do modelo e se replica.
 
+**Estilo do texto** (decisão do Mário Fernando de 30/11/2026): antes de redigir, carregue a skill `estilo-redacao-next`. Prócidade e ES Brasil seguem as partes 1, 2 e 4 (com a 2.5 para Prócidade); Comunhão, as partes 1, 3 e 4. Vale para títulos, linhas finas, olhos, legendas, intertítulos, aspas e boxes. Na diagramação o modelo continua mandando, inclusive em listas e boxes que o modelo já tenha.
+
 ## Etapa 0 · Perguntas (uma mensagem só, antes de pesquisar)
 
 1. Produto e paleta: Prócidade, ES Brasil, Comunhão, Destinos ES ou Next Editorial institucional.
