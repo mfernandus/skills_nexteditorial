@@ -9,6 +9,8 @@ Pedido de Mário Fernando em 17/11/2026: o topo da home do Datafé (datafe.com.b
 
 Responda sempre em português do Brasil. Nunca use caixa alta em rótulo, unidade ou frase.
 
+Antes de escrever as manchetes, carregue a skill `estilo-redacao-next` (partes 1, 3 e 4) e siga-a (decisão do Mário Fernando de 30/11/2026): manchete sem artigo no início, número no padrão da casa (vírgula decimal, ponto nos milhares), vocabulário evangélico do meio (membros, e não fiéis) e nada de linguagem de IA. O formato e o tamanho das manchetes continuam como esta skill manda.
+
 ## 1. Como a home funciona
 
 - A 1ª manchete é sempre a do Censo (47,3 milhões), com número vivo do banco. Ela não é desta rotina.
