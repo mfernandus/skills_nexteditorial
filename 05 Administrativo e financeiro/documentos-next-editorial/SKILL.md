@@ -1,9 +1,11 @@
 ---
 name: "documentos-next-editorial"
-description: "Gera documentos e relatórios no padrão visual da Next Editorial — Borderô (NX Fina), Espelho de paginação, Relatório de Metas (NextorCRM) e Next Performance Report — e documentos no Estilo Pessoal de Mário Fernando (verde-escuro, verde cítrico, navy e cinza). Use SEMPRE que o usuário pedir para criar, montar ou formatar relatório, borderô, espelho, plano de metas, relatório de performance ou comercial, ou qualquer documento interno da Next Editorial, ES Brasil, Comunhão, Destinos ES ou Prócidade, mesmo sem dizer \"no padrão\"; e quando pedir algo \"no meu estilo\", \"estilo pessoal\" ou \"estilo Mário Fernando\". Acione também quando ele der só os dados sem explicitar o formato. Aplica Inter, paletas por marca, logos oficiais, grade A4 e selos de proveniência."
+description: "Gera documentos e relatórios no padrão visual da Next Editorial — Borderô (NX Fina), Espelho de paginação, Relatório de Metas (NextorCRM), Next Performance Report, ofícios e cartas no timbrado Next — e documentos no Estilo Pessoal de Mário Fernando."
 ---
 
 # Documentos Next Editorial
+
+**Grafia das marcas** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): **PróCidade** e **DataFé**. Onde esta skill ainda escreve "Prócidade" ou "Datafé", use a grafia nova em títulos, cabeçalhos, tabelas, legendas e rodapés dos documentos. Nomes de arquivo de logo, chaves de paleta, classes CSS e endereços (procidade.com, datafe.com.br) não mudam.
 
 Gera documentos e relatórios no padrão do Next Editorial Brand System 2026. Toda saída é
 uma página **A4 retrato** em HTML autossuficiente, pronta para visualizar, imprimir ou
@@ -57,7 +59,9 @@ e rodapé já no padrão) e preencha com os dados do usuário. Os logos ficam em
 - Inter em tudo; números tabulares à direita; tracking −0,4px.
 - Escrever sempre "ES Brasil"; destacar "Café com Moqueca", "ES Brasil", "revista ES Brasil".
 - **Assinatura de Mário**: sempre que um documento levar o nome dele como assinatura ou
-  autoria, escrever **"Mário Fernando"** — nunca só "Mário", nunca "Mário Fernando Souza".
+  autoria, escrever **"Mário Fernando"** — nunca só "Mário". Em ofícios, cartas,
+  propostas e documentos formais no timbrado Next, a assinatura é **"Mário Fernando Souza"**,
+  com o cargo embaixo (decisão dele de 26/11/2026).
 - Uma paleta de marca por peça; nunca misturar marcas.
 - Ícones só Lucide (outline, 2px).
 - Sem emojis; sem cartão de borda-lateral colorida.
@@ -90,6 +94,31 @@ Cabeçalho "NEXT PERFORMANCE REPORT" (PERFORMANCE em vermelho). Caixa de aviso �
 tracejada ("Relatório com dados reais"). KPIs com régua superior colorida + selo por
 cartão. Tabela Presença Contratada × Comprovada (coluna Status com chips REAL/PARCIAL/
 PENDENTE). Bloco Resultado da Entrega Digital (impressões, CTR, visíveis).
+
+### 5. Ofício e carta no timbrado Next (desde 02/12/2026)
+Vale para todo ofício, carta, solicitação ou pedido de LAI que Mário pedir "no timbrado
+da Next". A referência é o template **#116 "Ofício avulso — Next Editorial (institucional)"**
+do Nextor: leia-o com `get_proposal_template` (template_id 116, mode=full) e copie o
+layout dele, sem inventar outro timbrado.
+- **Cabeçalho**: logo horizontal da Next do Nextor (o `<img>` do próprio template) a 34px,
+  com filete vermelho #B20B27 de 2px embaixo.
+- **Data** à direita: "Vitória (ES), 2 de dezembro de 2026." (por extenso, com ponto).
+- **Destinatário** em linhas: tratamento ("Ao Senhor", "A Sua Excelência o Senhor"), nome
+  em negrito navy #001C43, cargo, instituição.
+- **Assunto**: rótulo "Assunto:" em vermelho e o texto em negrito; depois a saudação.
+- **Corpo**: Inter 14px, entrelinha 1,7, **alinhado à esquerda** (não justificado);
+  listas numeradas ou com marcador quando o texto pedir.
+- **Fecho**: "Atenciosamente," e a **assinatura gráfica** de Mário, puxada do Nextor
+  (é o `ASSINATURA_URL` do staff 2: ao preencher o template, o Nextor devolve a URL da
+  imagem, que expira em 15 minutos; baixe na hora). Embaixo da imagem: **Mário Fernando
+  Souza**, **Diretor Executivo** e Next Editorial.
+- **Rodapé** centralizado com filete vermelho fino em cima: "**Next Editorial Ltda** ·
+  CNPJ 47.940.902/0001-71 · Vitória (ES) · nexteditorial.com.br", 10px, cinza #6E7A8A.
+- Uma página A4 por documento; saída em PDF (HTML renderizado no Chrome headless).
+  Campos que faltam ficam entre colchetes ([nome], [cargo]) e são listados no fim.
+- **ES Brasil** e **revista ES Brasil** sempre em negrito; sem caixa alta.
+- Para obter a assinatura, `fill_proposal_template` cria um rascunho no Nextor: avise
+  Mário do número do rascunho criado.
 
 ## Estilo Pessoal — Mário Fernando
 

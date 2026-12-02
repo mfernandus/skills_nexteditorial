@@ -73,7 +73,7 @@ Esta pasta é cópia de consulta e backup: editar um arquivo aqui não altera a 
 
 ## 05 Administrativo e financeiro
 
-- **documentos-next-editorial** — Gera documentos e relatórios no padrão visual da Next Editorial — Borderô (NX Fina), Espelho de paginação, Relatório de Metas (NextorCRM) e Next Performance Report — e documentos no Estilo Pessoal de Mário Fernando (verde-escuro, verde cítrico, navy e cinza). Use SEMPRE que o usuário pedir para criar, montar ou formatar relatório, borderô, espelho, plano de metas, relatório de performance ou comercial, ou qualquer documento interno da Next Editorial, **ES Brasil**, Comunhão, Destinos ES ou Prócidade, mesmo sem dizer \"no padrão\"; e quando pedir algo \"no meu estilo\", \"estilo pessoal\" ou \"estilo Mário Fernando\". Acione também quando ele der só os dados sem explicitar o formato. Aplica Inter, paletas por marca, logos oficiais, grade A4 e selos de proveniência.
+- **documentos-next-editorial** — Gera documentos e relatórios no padrão visual da Next Editorial — Borderô (NX Fina), Espelho de paginação, Relatório de Metas (NextorCRM), Next Performance Report, ofícios e cartas no timbrado Next — e documentos no Estilo Pessoal de Mário Fernando.
 
 ## 06 Plataformas e dados
 
