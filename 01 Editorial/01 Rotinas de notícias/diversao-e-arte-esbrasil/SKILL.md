@@ -1,6 +1,6 @@
 ---
 name: "diversao-e-arte-esbrasil"
-description: "Rotina diária de Diversão e Arte da ES Brasil: agenda cultural, estreias de cinema, shows, teatro, exposições e música capixaba, apuradas na base de fontes da editoria e publicadas direto. Use quando pedirem a rodada de Diversão e Arte."
+description: "Rotina diária de Diversão e Arte da ES Brasil: agenda cultural, estreias de cinema, shows, teatro, exposições e música capixaba, apuradas na base de fontes da editoria e publicadas direto, agora com raspagem e fotos de Instagram/Facebook oficiais liberadas. Use quando pedirem a rodada de Diversão e Arte."
 ---
 
 # Rotina diária de Diversão e Arte — ES Brasil
@@ -128,7 +128,7 @@ HZ / A Gazeta (agazeta.com.br/hz), Folha Vitória (folhavitoria.com.br/agenda-de
 
 ### 3.7 Leitura de Instagram e sites fechados
 
-Instagram, alguns sites de bilheteria e de prefeituras e o próprio esbrasil.com.br não abrem por WebFetch. Nesses casos, abra no navegador (Claude in Chrome, carregando antes a skill `chrome-browser`) só para LER; nunca curta, siga, comente nem preencha nada. Use o navegador para confirmar uma pauta ou um item de agenda já escolhido, não para varrer perfis e listas (skill-base, seção 11): cada tela custa muitas vezes uma leitura de página. Se nem assim abrir, troque a pauta.
+Instagram, alguns sites de bilheteria e de prefeituras e o próprio esbrasil.com.br não abrem por WebFetch. Nesses casos, abra no navegador (Claude in Chrome, carregando antes a skill `chrome-browser`) só para LER; nunca curta, siga, comente nem preencha nada. Use o navegador para confirmar uma pauta ou um item de agenda já escolhido, não para varrer perfis e listas (skill-base, seção 11): cada tela custa muitas vezes uma leitura de página. Para trazer várias fotos ou posts de um perfil institucional de uma vez (casa, espaço, festival, prefeitura), use a raspagem da 3.8 em vez do navegador. Se nem assim abrir, troque a pauta.
 
 ### 3.8 Raspagem com Firecrawl (17/11/2026; uma consulta por dia desde 26/11/2026)
 
@@ -138,7 +138,7 @@ Skill `raspagem-web-next`, **uma única consulta ao Firecrawl por dia** (decisã
 2. **Páginas que carregam por JavaScript:** `scrape` da lista da Sympla por cidade, das sessões no Ingresso.com e da página da Eventim por cidade, quando precisar delas.
 3. **Casas e bares (3.4) e artistas capixabas (3.5):** `search` com `--dias 7`, pelo nome da casa ou do artista e "programação", "show", "lançamento" ou "clipe". Resultado de agregador (TocaOnde, Vamos e afins), de imprensa e de Instagram é só pista: confirme na fonte oficial da base (3.1 a 3.4) ou na página oficial do evento, do artista ou da casa antes de escrever.
 
-**Nunca pela raspagem:** os sites que esta skill diz que não abrem por leitura automática (teatro.ufes.br, Folha Vitória, Le Billet, prefeituras de Guarapari, Cachoeiro e Linhares), o Instagram e o esbrasil.com.br. Continuam como na 3.7.
+**Raspagem liberada também para esses sites** (decisão de Mário Fernando, 02/12/2026, igual à `raspagem-web-next` seção 3): teatro.ufes.br, Folha Vitória, Le Billet, as prefeituras de Guarapari, Cachoeiro e Linhares, o Instagram e o esbrasil.com.br podem ser tentados por `scrape` ou `map`, não só pelo navegador da 3.7 — útil sobretudo para trazer várias fotos e posts de um perfil institucional (casa, espaço, festival, prefeitura) de uma vez, em vez de abrir tela por tela. Proteção ativa contra robô pode falhar mesmo liberado: aí sim siga pela 3.7 (navegador só leitura) ou troque de pauta, sem insistir em captcha ou login.
 
 ### 3.9 Enriquecimento (desde 29/11/2026)
 
@@ -236,7 +236,7 @@ Regra da skill-base, com esta ordem de busca:
 
 - **Agenda:** foto da atração principal do dia (divulgação oficial) ou foto de acervo do espaço.
 - **Estreias:** imagem oficial de divulgação do filme mais forte da semana, com crédito da distribuidora.
-- Foto de perfil de Instagram do próprio artista ou evento: **não use** (a skill-base proíbe Instagram de terceiros). Use a divulgação oficial do site, do release ou da bilheteria.
+- Foto do Instagram ou Facebook **oficial** do próprio espaço, casa, festival, artista ou evento (nunca de perfil de fã, agregador ou imprensa): pode usar, com crédito "Instagram/<nome do perfil>" ou "Facebook/<nome do perfil>" (decisão de Mário Fernando, 02/12/2026, igual à `atualizacao-mapas-destinos-es`). Sem foto boa ali, use a divulgação oficial do site, do release ou da bilheteria.
 
 ## 8. Criar e publicar
 

@@ -17,7 +17,7 @@ Esta pasta é cópia de consulta e backup: editar um arquivo aqui não altera a 
 
 ## 01 Editorial / 01 Rotinas de notícias
 
-- **diversao-e-arte-esbrasil** — Rotina diária de Diversão e Arte da **ES Brasil**: agenda cultural, estreias de cinema, shows, teatro, exposições e música capixaba, apuradas na base de fontes da editoria e publicadas direto. Use quando pedirem a rodada de Diversão e Arte.
+- **diversao-e-arte-esbrasil** — Rotina diária de Diversão e Arte da **ES Brasil**: agenda cultural, estreias de cinema, shows, teatro, exposições e música capixaba, apuradas na base de fontes da editoria e publicadas direto, agora com raspagem e fotos de Instagram/Facebook oficiais liberadas. Use quando pedirem a rodada de Diversão e Arte.
 - **esporte-noturno-next** — Esporte da **ES Brasil** e da Comunhão em 5 rodadas por dia (7h, 12h, 16h, 21h50, 23h50): resultados, notícias e resumo do Brasileirão, publicados direto. O noticiário geral fica na panorama-next.
 - **estilo-diario-esbrasil** — Rodada diária de Estilo da **ES Brasil**: 1 matéria por subcategoria (7 por dia), com apuração, SEO e imagem, publicada direto. Única rotina de Estilo; use quando pedirem a rodada.
 - **formula-1** — Fórmula 1 na **ES Brasil** em todo fim de semana de GP (sexta a domingo, 7h20, 13h20 e 19h20): ficha do GP refeita toda semana nas fontes oficiais, volume reduzido e fotos oficiais. Substitui a f1-gp-eua-2026.
