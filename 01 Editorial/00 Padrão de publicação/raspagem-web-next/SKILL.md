@@ -1,9 +1,11 @@
 ---
 name: "raspagem-web-next"
-description: "Raspagem na web pela API do Firecrawl, com as contas usadas em ordem até acabar o limite de cada uma (sem Apify desde 20/11/2026). Vale para tudo da Next que precise de raspagem: rotinas e skills da ES Brasil, da Comunhão, do Datafé, do Destinos ES e do Prócidade, e as conversas e buscas do Mário. Use sempre que uma página não abrir na leitura comum por ser feita em JavaScript, quando for preciso descobrir as páginas de um site ou trazer o texto de vários resultados de busca de uma vez. Diz onde ficam as chaves (na memória, nunca na skill) e traz o script raspar.py, os tetos de crédito, o que nunca se raspa e os avisos de crédito baixo ou esgotado."
+description: "Skill/sistema de raspagem com Firecrawl (script raspar.py: 4 contas na ordem certa, PDF cobrado por página, download direto de texto puro e de .zip sem gastar crédito, Power BI fora do alcance) com lembrete para usar o Nextor e o banco do Lovable antes de raspar, para todas as rotinas e conversas da Next."
 ---
 
 # Raspagem na web: Firecrawl, com as contas usadas em ordem
+
+**Grafia das marcas** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): **PróCidade** e **DataFé** em todo texto e aviso. Onde esta skill ainda escreve "Prócidade" ou "Datafé", vale a grafia nova. Endereços, nomes de variáveis e rótulos dentro do script (procidade.com, datafe.com.br) não mudam.
 
 Skill de apoio do `padrao-publicacao-next`, criada em 17/11/2026 a pedido de Mário Fernando e atualizada em 20/11/2026 (só Firecrawl, sem Apify; as contas do Firecrawl são usadas em ordem até acabar o limite de cada uma). Vale com a mesma força do padrão. Carregue uma vez por execução.
 
@@ -15,11 +17,13 @@ Skill de apoio do `padrao-publicacao-next`, criada em 17/11/2026 a pedido de Má
 3. uma busca precisa trazer o texto de vários resultados de uma vez (`search --conteudo`), quando isso economiza várias leituras;
 4. o Mário pede raspagem.
 
-Site que bloqueia leitura automática continua fora, em qualquer caso (seção 3).
+Site que antes bloqueava leitura automática pode ser tentado (seção 3, atualizada em 02/12/2026); só formulário, login, clique e página paga continuam fora, em qualquer caso.
 
 **Sem terminal** (conversa sem acesso a comandos, ou sem acesso à api.firecrawl.dev): use o conector Firecrawl do Claude, se estiver ligado, com as mesmas regras e tetos. Ele gasta da conta em que foi conectado, não das contas da seção 1: diga isso no fim da resposta.
 
-**Para que serve:** achar pauta e nome (de artista, bar, casa de show, político) com o texto das páginas na mesma chamada, descobrir as URLs de um site sem ler página por página e ler páginas que só carregam por JavaScript (Sympla por cidade, datafe.com.br). Não serve para abrir site que bloqueia leitura automática (seção 3).
+**Para que serve:** achar pauta e nome (de artista, bar, casa de show, político) com o texto das páginas na mesma chamada, descobrir as URLs de um site sem ler página por página e ler páginas que só carregam por JavaScript (Sympla por cidade, datafe.com.br). Não serve para abrir página com login, formulário, clique ou paga (seção 3).
+
+**Não serve para o que já tem conector direto** (revisão de Mário Fernando, 02/12/2026): números do DataFé e do ES em Números vêm do banco Lovable/Supabase pelo `mcp__Lovable__query_database` (só SELECT, do jeito que a `validacao-diaria-datafe` e a `verificacao-es-em-numeros` já leem) — a página é montada no navegador a partir desse banco, então raspá-la só serve para conferir como ela está mostrando algo, nunca para pegar o número certo. Pessoas e empresas com quem a Next já tem relação ou interesse comercial vêm primeiro do Nextor (`lookup_cnpj`, `enrich_cnpj`, `enrich_person`, `lookup_cpf`, `search_internal`), como a `enriquecimento-next` já manda; a raspagem entra só quando o Nextor não tem o dado.
 
 ## 1. Chaves e contas
 
@@ -33,7 +37,7 @@ No começo da execução:
 
    Se nenhum dos dois existir, não raspe: siga com WebFetch e WebSearch e registre em Pendências "raspagem: chaves não salvas na memória (raspagem-chaves.md)".
 2. Grave o texto do arquivo em `memoria_chaves.txt`, na pasta de trabalho, e rode `python3 raspar.py importar memoria_chaves.txt`. O script pega as chaves do Firecrawl (começam com `fc-`) na ordem em que aparecem no arquivo, grava `raspagem_chaves.json` e apaga o texto.
-3. **Ordem de uso (decisão do Mário Fernando, 20/11/2026):** a conta 1 até acabar o limite. Quando ela responde "sem créditos" (erro 402), o script passa sozinho para a conta 2 e depois para a 3. Chave recusada (erro 401 ou 403) também passa para a seguinte. Quando todas acabam, a raspagem para e a rotina segue com WebFetch e WebSearch (seção 5).
+3. **Ordem de uso (decisão do Mário Fernando de 20/11/2026, atualizada em 02/12/2026):** antes de gastar, o script confere o saldo de cada conta (grátis) e usa a primeira com saldo, na ordem 1→2→3→4. Conta sem saldo nem chega a ser tentada; chave recusada (erro 401 ou 403) passa para a seguinte. A conta 1 (mariofernandosouza@gmail.com) recebe aportes comprados por Mário Fernando fora da renovação mensal das outras três — por isso, se as quatro aparecerem zeradas, o script confere de novo a partir da conta 1 antes de desistir, porque ela pode ter sido reabastecida nesse meio-tempo. Só depois dessa segunda conferência a raspagem para e a rotina segue com WebFetch e WebSearch (seção 5).
 4. **Apify não se usa mais** (decisão do Mário Fernando, 20/11/2026). Chave do Apify que ainda estiver na memória é ignorada pelo script.
 
 - **Trocar ou somar conta:** Mário pede para atualizar o arquivo de chaves, de preferência numa conversa comum (fora de projeto), para que ele fique em `/areas/` e valha para todas as rotinas. Nada muda nas skills.
@@ -50,25 +54,34 @@ Grave `raspar.py` na mesma pasta (o código está no fim desta skill) e use:
 | `python3 raspar.py teto N` | Teto de créditos desta execução, somando as contas (seção 4) | grátis |
 | `python3 raspar.py search "consulta" --limite 5 --dias 7` | Busca na web, com título, resumo e URL | 2 a cada 10 resultados |
 | `... search ... --conteudo` | A busca já traz o texto de cada página | + 1 por resultado |
-| `python3 raspar.py scrape URL` | Lê uma página (inclusive JavaScript e PDF) em markdown | 1 por página |
+| `python3 raspar.py scrape URL` | Lê uma página (inclusive JavaScript) em markdown | 1 por página aberta |
+| `python3 raspar.py scrape URL.pdf --paginas N` | Lê um PDF até a página N | 1 crédito por página do PDF, não 1 fixo |
 | `python3 raspar.py map URL --busca termo` | Lista as URLs de um site que têm o termo | 1 |
+| `python3 raspar.py baixar URL` | Baixa um arquivo de texto puro (CSV, TXT, JSON) de um link direto, sem passar pelo Firecrawl | grátis |
+| `python3 raspar.py baixar_zip URL` | Baixa um `.zip` (microdados, bases grandes do governo) e extrai numa pasta, sem passar pelo Firecrawl | grátis |
 | `python3 raspar.py uso` | Créditos gastos nesta execução, no total e por conta | grátis |
 
 - A saída é JSON. `conta` diz qual conta respondeu; `aviso` aparece quando uma conta acabou e a seguinte assumiu ou quando a raspagem parou; `bloqueado: true` marca resultado de busca que é só pista (seção 3).
 - Prefira `search` sem `--conteudo` e depois `scrape` só das páginas que vão virar pauta. `--conteudo` só quando os resultados forem quase todos fontes da rotina.
 - Erro 429 (limite por minuto): o script espera 30 segundos e repete uma vez.
+- **Nunca raspe a mesma URL duas vezes na mesma execução.** Guarde o `markdown` que o `scrape` devolveu e reaproveite para qualquer segunda leitura ou conferência da própria rotina (ex.: a conferência reforçada da `dados-e-graficos-next`) em vez de rodar `scrape` de novo na mesma página — isso dobra o custo sem trazer dado novo.
+- **Descubra antes de raspar às cegas.** Quando for preciso ler várias páginas de um mesmo site (várias páginas de uma prefeitura, de um evento ou de um site de turismo), rode primeiro um `map --busca` (1 crédito) para achar as URLs certas, em vez de `scrape` página por página por tentativa; só vale pular essa etapa quando a URL já é conhecida.
+- **PDF custa por página, não 1 fixo.** Um relatório de 40 páginas (Iser, prefeitura, Geobases) custa até 40 créditos no `scrape`, não 1. Use `--paginas` para limitar a quantas páginas interessam, em vez de baixar o PDF inteiro sem necessidade; sem o limite, o script pode gastar bem mais do que o esperado.
+- **Arquivo de texto puro (CSV, TXT, JSON) com link direto: use `baixar`, não `scrape`.** O `scrape` converte tudo para markdown, o que pode embaralhar colunas e quebras de linha de um arquivo estruturado; `baixar` pega o arquivo como está, sem gastar crédito do Firecrawl.
+- **Microdados e base grande em `.zip` (Inep — Censo Escolar, Saeb —, IBGE, outras bases do governo): use `baixar_zip`, nunca `scrape` nem `baixar`.** `baixar` lê a resposta como texto e corrompe um arquivo binário como `.zip`; `scrape` tenta converter para markdown e falha ou devolve lixo. `baixar_zip` baixa o `.zip` como binário, extrai numa pasta da área de trabalho e devolve só a lista de arquivos e tamanhos — o conteúdo fica em disco, para ser lido com pandas/python (um CSV de microdados pode ter centenas de MB: ler com pandas em pedaços ou só as colunas que interessam, nunca tentar carregar o arquivo inteiro na conversa).
 
 ## 3. O que nunca se raspa
 
 **Esta seção vale acima de qualquer rotina**, como as seções 2.1 a 2.3 do padrão.
 
-1. **Site que bloqueia leitura automática não se abre pelo Firecrawl.** Vale a regra do padrão (seção 5: não use curl, Python, Firecrawl ou outro serviço de raspagem para burlar página bloqueada). O script recusa os conhecidos: Ales (al.es.gov.br), teatro.ufes.br, Folha Vitória, Le Billet, esbrasil.com.br, ES Hoje, Bandes, prefeituras de Guarapari, Cachoeiro, Linhares, Cariacica, Marataízes, Vila Velha, Domingos Martins e Anchieta e a página /biografia da Câmara. Esses continuam como cada rotina já manda (navegador só para ler, ou troca de pauta).
-2. **Domínio novo:** tente primeiro o WebFetch. Se ele abrir a página vazia porque ela carrega por JavaScript, pode raspar. Se ele recusar, der bloqueio, robots ou erro de acesso, **não raspe**: troque de fonte e acrescente o domínio à lista do script na próxima revisão desta skill.
-3. **Redes sociais nunca** (Instagram, Facebook, TikTok, X, LinkedIn, Threads, WhatsApp). Na busca, elas aparecem só como pista (título e resumo), marcadas `bloqueado`. A confirmação vem da fonte oficial; o perfil, quando precisar, pelo navegador e só para ler, como a rotina já manda.
+1. **Site que antes bloqueava leitura automática agora pode ser tentado pelo Firecrawl** (decisão de Mário Fernando, 02/12/2026: a casa precisa desses dados para prestar o serviço). Ales (al.es.gov.br), teatro.ufes.br, Folha Vitória, Le Billet, esbrasil.com.br, ES Hoje, Bandes, as prefeituras de Guarapari, Cachoeiro, Linhares, Cariacica, Marataízes, Vila Velha, Domingos Martins e Anchieta e a página /biografia da Câmara deixam de ser recusados de cara pelo script: tente `scrape` ou `map` normalmente. Muitos desses sites têm proteção ativa contra robô (captcha, firewall) e o Firecrawl pode falhar mesmo liberado — aí sim siga como cada rotina já manda (navegador só para ler, ou troca de pauta), sem insistir em burlar captcha ou formulário (item 4).
+2. **Domínio novo:** tente primeiro o WebFetch; se ele recusar ou bloquear, tente a raspagem antes de trocar de fonte (desde 02/12/2026 ela não é mais o último recurso). Só troque de fonte se a raspagem também falhar.
+3. **Redes sociais (Instagram, Facebook, TikTok, X, LinkedIn, Threads, WhatsApp) podem ser raspadas** (decisão de Mário Fernando, 02/12/2026). Risco a pesar antes de cada uso: raspagem automática é o motivo mais comum de uma rede suspender a conta usada para acessá-la — se for uma conta pessoal ou comercial de Mário (Instagram, Facebook, LinkedIn, WhatsApp Business), a suspensão atrapalha o que a casa já faz por ela (agenda, enriquecimento, atendimento, a própria API do WhatsApp). Prefira raspar sem login quando a rede permitir; quando precisar do perfil logado e a conta importar para o dia a dia da casa, continue pelo navegador (como a rotina já manda) e use a raspagem para o que ele não cobre, como varredura de vários perfis de uma vez.
 4. **Nada de formulário, login, clique ou página paga.** Não use as funções de interação nem de agente do Firecrawl.
 5. **Pessoas:** nomes só de artistas, produtores, donos de casa de show e agentes públicos, para a pauta. Não monte lista ou perfil de pessoa privada.
 6. **Fé de político:** a raspagem só acha a fonte. A confirmação segue a regra da rotina (fé pública e declarada numa das fontes aceitas, aberta e lida). Nunca deduza fé ou igreja por nome, partido, foto, evento ou parente.
 7. **Resultado de agregador** (TocaOnde, Vamos e afins) e de imprensa é pista, nunca fonte nem crédito (padrão, seção 5).
+8. **Power BI e painel em canvas/WebGL** (relatório "publicar na web", embed incorporado numa página): os números ficam desenhados em canvas, não em texto da página — o `scrape` abre a página e devolve markdown vazio ou só o título, gastando crédito à toa. Não tente raspar esses painéis. Alternativa: pedir a quem mantém o painel um export (CSV, Excel ou PDF, aí sim por `baixar` ou `scrape`) ou, se for "publicar na web" sem login, ler pelo Claude in Chrome e olhar a chamada de dados na aba de rede (`read_network_requests`).
 
 ## 4. Tetos de crédito
 
@@ -116,7 +129,7 @@ Quando Mário pedir trabalho de dados do Datafé (projeto do portal e banco no L
 
 1. **Selo de fé dos eleitos** (fase 8b): `search` pelo nome + "evangélico", "pastor", "igreja" ou a denominação, e `scrape` da fonte achada. Regra da fase 8b: selo só com pesquisa Iser/Pública, declaração do próprio, fonte oficial ou duas reportagens; igreja só com fonte forte ou duas reportagens que a nomeiem; uma reportagem só fica pendente; Wikipédia nunca aprova. Cada evidência sai com URL, trecho, tipo de fonte e data, para o painel de revisão.
 2. **Pesquisas novas com religião** (termômetro do /projecoes e /pesquisas): `search` dos últimos 30 dias por instituto ("Quaest religião evangélicos", "Datafolha evangélicos") e `scrape` do relatório (PDF conta 1 crédito por página). Só entra pesquisa que publica a fatia de evangélicos da amostra, pela regra do doc "pesquisas-religiao".
-3. **Ler o datafe.com.br:** as páginas são feitas em JavaScript, e o WebFetch só mostra o cabeçalho. Para conferir o que a página mostra, `scrape`.
+3. **Números do datafe.com.br vêm do banco, não da página.** As páginas são feitas em JavaScript e montadas no navegador a partir do banco Lovable/Supabase do projeto — leia os números direto de lá com `mcp__Lovable__query_database` (só SELECT), do jeito que a `validacao-diaria-datafe` já faz. `scrape` nessas páginas só serve para conferir como o site está mostrando algo (um bug visual, por exemplo), nunca para pegar o número certo.
 
 ## 8. Código do script (`raspar.py`)
 
@@ -127,8 +140,10 @@ Quando Mário pedir trabalho de dados do Datafé (projeto do portal e banco no L
 python3 raspar.py creditos
 python3 raspar.py teto 8                       # teto de créditos desta execução
 python3 raspar.py search "consulta" [--limite 5] [--dias 7] [--conteudo]
-python3 raspar.py scrape URL [--links] [--max 12000]
+python3 raspar.py scrape URL [--links] [--max 12000] [--paginas N]   # --paginas só para PDF: 1 crédito por página
 python3 raspar.py map URL [--busca termo] [--limite 50]
+python3 raspar.py baixar URL [--max 200000]    # baixa texto puro (CSV, TXT, JSON) direto por HTTP, sem Firecrawl
+python3 raspar.py baixar_zip URL [--arquivo nome.zip] [--pasta nome]  # baixa .zip binário e extrai (microdados)
 python3 raspar.py uso                          # créditos gastos nesta execução
 python3 raspar.py importar ARQUIVO             # tira as chaves do texto da memória e grava raspagem_chaves.json
 
@@ -145,7 +160,9 @@ USO = Path("raspagem_uso.json")
 FC = "https://api.firecrawl.dev/v2"
 BAIXO_FC = 0.20      # saldo somado das contas em 20% do plano somado, ou menos = baixo
 
-# Sites que bloqueiam leitura automática ou que as skills mandam não raspar.
+# Lembrete de sites com JavaScript pesado ou proteção contra robô e de redes sociais (podem
+# falhar mesmo liberados): a lista não bloqueia mais nada (decisão de Mário Fernando, 02/12/2026);
+# bloqueado() sempre devolve False.
 BLOQUEADOS = {
     "al.es.gov.br", "teatro.ufes.br", "folhavitoria.com.br", "lebillet.com.br",
     "esbrasil.com.br", "eshoje.com.br", "bandes.com.br",
@@ -170,14 +187,11 @@ def chaves():
 
 
 def bloqueado(url):
-    try:
-        h = urlparse(url).hostname or ""
-    except Exception:
-        return True
-    h = h.lower()
-    if any(h == d or h.endswith("." + d) for d in BLOQUEADOS):
-        return True
-    return any((h == d or h.endswith("." + d)) and p in urlparse(url).path for d, p in CAMINHOS_BLOQUEADOS)
+    """Lista de bloqueio desativada (decisão de Mário Fernando, 02/12/2026): redes sociais e os
+    sites antes recusados podem ser raspados. BLOQUEADOS e CAMINHOS_BLOQUEADOS ficam só como
+    lembrete de quais sites são difíceis (JavaScript pesado, proteção contra robô); scrape, map e
+    search tentam normalmente e devolvem o erro do próprio Firecrawl quando o site recusar."""
+    return False
 
 
 def http(metodo, url, token, corpo=None, timeout=120):
@@ -216,25 +230,43 @@ def checar_teto(previsto):
         saida({"erro": f"teto da execução atingido ({u['firecrawl']} de {u['teto']} créditos): siga com WebFetch e WebSearch"}, 3)
 
 
+def saldo_restante(k):
+    """Saldo (grátis) de uma conta. None quando a checagem falha (a conta ainda é tentada)."""
+    cod, d = http("GET", f"{FC}/team/credit-usage", k)
+    if cod != 200 or not isinstance(d, dict):
+        return None
+    return (d.get("data") or {}).get("remainingCredits")
+
+
 def via_firecrawl(caminho, corpo, previsto):
-    """Tenta as contas em ordem: 402 (sem créditos) ou 401/403 (chave recusada) passa para a seguinte.
-    Todas fora: a raspagem para (código 4)."""
+    """Confere o saldo de cada conta (grátis) antes de gastar, na ordem 1→2→3→4: conta com saldo
+    zerado nem chega a ser tentada. Chave recusada (401/403) ou sem créditos no próprio POST (402)
+    passa para a seguinte. Se as quatro aparecerem zeradas, confere tudo de novo a partir da conta 1
+    (decisão do Mário Fernando, 02/12/2026: a conta 1 recebe aportes comprados fora da renovação
+    mensal e pode ter sido reabastecida nesse meio-tempo) antes de parar (código 4)."""
     checar_teto(previsto)
     fcs = chaves()
     if not fcs:
         saida({"aviso": "sem_chave", "erro": "Raspagem: chaves não salvas na memória. Siga com WebFetch e WebSearch."}, 4)
     puladas = []
-    for i, k in enumerate(fcs):
-        cod, dado = http("POST", f"{FC}/{caminho}", k, corpo)
-        if cod == 402:
-            puladas.append(f"conta {i + 1} sem créditos"); continue
-        if cod in (401, 403):
-            puladas.append(f"conta {i + 1} com chave recusada (HTTP {cod})"); continue
-        av = (", ".join(puladas) + f": usando a conta {i + 1}") if puladas else None
-        if 200 <= cod < 300:
-            gastar(dado.get("creditsUsed", previsto) if isinstance(dado, dict) else previsto, i + 1)
-            return {"provedor": "firecrawl", "conta": i + 1, "aviso": av, "dado": dado}
-        saida({"provedor": "firecrawl", "conta": i + 1, "aviso": av, "erro": f"HTTP {cod}", "dado": dado}, 1)
+    for volta in (1, 2):
+        puladas = []
+        for i, k in enumerate(fcs):
+            saldo = saldo_restante(k)
+            if saldo is not None and saldo <= 0:
+                puladas.append(f"conta {i + 1} sem créditos"); continue
+            cod, dado = http("POST", f"{FC}/{caminho}", k, corpo)
+            if cod == 402:
+                puladas.append(f"conta {i + 1} sem créditos"); continue
+            if cod in (401, 403):
+                puladas.append(f"conta {i + 1} com chave recusada (HTTP {cod})"); continue
+            av = (", ".join(puladas) + f": usando a conta {i + 1}") if puladas else None
+            if volta == 2 and av:
+                av = "segunda conferência depois de esgotar as quatro contas: " + av
+            if 200 <= cod < 300:
+                gastar(dado.get("creditsUsed", previsto) if isinstance(dado, dict) else previsto, i + 1)
+                return {"provedor": "firecrawl", "conta": i + 1, "aviso": av, "dado": dado}
+            saida({"provedor": "firecrawl", "conta": i + 1, "aviso": av, "erro": f"HTTP {cod}", "dado": dado}, 1)
     saida({"aviso": "raspagem_parada", "contas": puladas, "erro": PARADA + " Siga com WebFetch e WebSearch e avise o Mário."}, 4)
 
 
@@ -311,15 +343,62 @@ def cmd_search(q):
 def cmd_scrape(url):
     if bloqueado(url):
         saida({"erro": f"{url} está na lista de sites que não se raspam (bloqueio de leitura automática ou rede social)."}, 5)
-    links = arg("--links", False, bool); maxc = arg("--max", 12000, int)
-    corpo = {"url": url, "formats": ["markdown"] + (["links"] if links else []), "onlyMainContent": True, "waitFor": 1500}
-    r = via_firecrawl("scrape", corpo, 1)
+    links = arg("--links", False, bool)
+    eh_pdf = url.lower().split("?")[0].endswith(".pdf")
+    paginas = arg("--paginas", 10 if eh_pdf else None, int)
+    maxc = arg("--max", 40000 if eh_pdf else 12000, int)
+    corpo = {"url": url, "formats": ["markdown"] + (["links"] if links else []), "onlyMainContent": True,
+             "waitFor": 1500, "parsers": ["pdf"]}
+    if eh_pdf and paginas:
+        corpo["pdfOptions"] = {"maxPages": paginas}
+    previsto = paginas if (eh_pdf and paginas) else 1
+    r = via_firecrawl("scrape", corpo, previsto)
     d = r.pop("dado").get("data", {})
     md = d.get("markdown") or ""
     meta = d.get("metadata", {})
     r.update({"url": meta.get("sourceURL") or url, "titulo": meta.get("title"), "status": meta.get("statusCode"),
               "markdown": md[:maxc], "cortado": len(md) > maxc, "links": d.get("links") if links else None})
     saida(r)
+
+
+def cmd_baixar(url):
+    """Baixa um arquivo de texto puro (CSV, TXT, JSON) direto por HTTP, sem passar pelo Firecrawl: não
+    gasta crédito e não corre o risco de o conversor para markdown embaralhar colunas e quebras de linha."""
+    if bloqueado(url):
+        saida({"erro": f"{url} está na lista de sites que não se raspam."}, 5)
+    maxc = arg("--max", 200000, int)
+    r = subprocess.run(["curl", "-sS", "-m", "60", "-L", url], capture_output=True, text=True)
+    txt = r.stdout
+    saida({"provedor": "download_direto", "url": url, "conteudo": txt[:maxc], "cortado": len(txt) > maxc,
+          "aviso": "sem custo de Firecrawl: baixado direto por HTTP, fora das contas da seção 1"})
+
+
+def cmd_baixar_zip(url):
+    """Baixa um .zip direto por HTTP, como binário (sem passar pelo Firecrawl e sem o risco de 'baixar'
+    corromper o arquivo ao lê-lo como texto), extrai numa pasta e devolve só a lista de arquivos: para
+    microdados e bases grandes do governo (Inep, IBGE e afins) que só vêm compactadas."""
+    if bloqueado(url):
+        saida({"erro": f"{url} está na lista de sites que não se raspam."}, 5)
+    import zipfile
+    nome_zip = arg("--arquivo", "baixado.zip")
+    pasta = arg("--pasta", Path(nome_zip).stem)
+    cod = subprocess.run(["curl", "-sS", "-m", "180", "-L", "-o", nome_zip, url]).returncode
+    caminho_zip = Path(nome_zip)
+    if cod != 0 or not caminho_zip.exists() or caminho_zip.stat().st_size == 0:
+        saida({"erro": f"download falhou (curl código {cod}) ou veio vazio: {url}"}, 1)
+    try:
+        with zipfile.ZipFile(caminho_zip) as z:
+            z.extractall(pasta)
+            nomes = z.namelist()
+    except zipfile.BadZipFile:
+        saida({"erro": f"{url} não é um .zip válido (pode ser página de erro, bloqueio ou redirecionamento)",
+              "tamanho_bytes": caminho_zip.stat().st_size}, 1)
+    arquivos = [{"arquivo": str(Path(pasta) / n), "bytes": (Path(pasta) / n).stat().st_size}
+                for n in nomes if (Path(pasta) / n).is_file()]
+    saida({"provedor": "download_direto_zip", "url": url, "pasta": pasta, "arquivos": arquivos,
+          "aviso": "extraído em disco, fora do JSON: leia cada arquivo com pandas/python na pasta de "
+                    "trabalho (arquivo de microdados pode ter centenas de MB — ler em pedaços ou só as "
+                    "colunas que interessam, nunca o arquivo inteiro na conversa); sem custo de Firecrawl"})
 
 
 def cmd_map(url):
@@ -357,6 +436,10 @@ if __name__ == "__main__":
         cmd_scrape(sys.argv[2])
     elif c == "map":
         cmd_map(sys.argv[2])
+    elif c == "baixar":
+        cmd_baixar(sys.argv[2])
+    elif c == "baixar_zip":
+        cmd_baixar_zip(sys.argv[2])
     else:
         saida({"erro": "comando desconhecido", "uso": __doc__}, 2)
 ```
