@@ -1,9 +1,11 @@
 ---
 name: "enriquecimento-next"
-description: "Enriquecimento de cadastros da Next: empresas (CNPJ Aberto, Receita, Nextor), locais do Destinos ES, agenda de Diversão e arte, autoridades e políticos, prospecção de pessoas no mundo corporativo (Apollo, Firecrawl, LinkedIn) e contatos do Nextor (Lemit pelo Nextor)."
+description: "Enriquecimento de cadastros da Next: empresas (CNPJ Aberto, Receita, Nextor), locais do Destinos ES, agenda de Diversão e arte, autoridades e políticos, prospecção de pessoas no mundo corporativo (Apollo, Firecrawl, LinkedIn) e contatos do Nextor (Lemit e raspagem de rede social, só de quem já é cadastro)."
 ---
 
 # Enriquecimento de cadastros da Next
+
+**Grafia da marca** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): a marca se escreve **PróCidade**. Onde esta skill ainda escreve "Prócidade", vale a grafia nova.
 
 Criada em 29/11/2026 a pedido de Mário Fernando e ampliada no mesmo dia (autoridades, prospecção
 corporativa, redes oficiais na agenda, aviso de falhas e monitor das APIs). É a skill que junta, numa ordem só, todas as fontes
@@ -74,8 +76,16 @@ Ordem das fontes:
 
 1. **Google (busca de lugares):** nome, endereço, telefone, site, horário, aberto agora, faixa de preço.
    No Destinos ES, pela API do Google do painel, como manda `atualizacao-mapas-destinos-es`.
+   Tudo que for do Destinos ES roda só no Mac antigo (deviceId `3d303eb2-37f7-4123-9f9c-41ed9726f567`),
+   regra do Mário de 01/12/2026; sem ele conectado, a tarefa é adiada, nunca levada a outro Chrome.
 2. **Site oficial do lugar:** cardápio, promoções, reservas, horários especiais. WebFetch; se abrir vazio
-   por JavaScript, `scrape` pela `raspagem-web-next`.
+   por JavaScript, `scrape` pela `raspagem-web-next`. **Raspagem liberada no Destinos ES** (decisão de
+   Mário Fernando, 02/12/2026): quando o site oficial não é conhecido, ou a página certa (cardápio,
+   promoções, horário) não aparece por WebFetch nem por busca comum, use também `search` (achar o site
+   ou a página) e `map --busca` (descobrir a página dentro do próprio site) da `raspagem-web-next`, não
+   só o `scrape` de reserva. Force a busca até achar o conteúdo pretendido, nesta ordem — WebFetch →
+   `search`/`map` → `scrape` — antes de marcar "não encontrado"; as páginas da seção 3 da
+   `raspagem-web-next` (o que nunca se raspa) continuam fora, mesmo liberada.
 3. **iFood e plataformas de reserva:** cardápio, faixa de preço, se está funcionando.
 4. **CNPJ:** casar o lugar com o CNPJ (telefone, e-mail ou nome + endereço), pela regra de casamento de
    `atualizacao-mapas-destinos-es`. "Ativa" na Receita não prova que o lugar funciona: o Google confirma.
@@ -119,7 +129,7 @@ oficial, fonte e data. Publicação segue `diversao-e-arte-esbrasil` e `padrao-p
 ## 4A. Modo autoridades e poder público
 
 Para quem ocupa cargo público: dados do cargo são públicos e vêm só de fonte oficial. Serve ao
-comercial (prefeituras, Governo, Ales), às skills `politica-esbrasil` e `politica-comunhao`, ao Prócidade e
+comercial (prefeituras, Governo, Ales), às skills `politica-esbrasil` e `politica-comunhao`, à PróCidade e
 ao Nextor.
 
 | O que buscar | Fonte oficial |
@@ -142,20 +152,26 @@ da `politica-comunhao` (só o que for público e declarado em fonte aceita).
 
 ## 4B. Modo prospecção corporativa (achar pessoas)
 
-Para achar decisores e profissionais no mundo corporativo e levar ao Nextor. **Nunca raspar o LinkedIn**
-(ele bloqueia a conta de Mário); usar as bases B2B licenciadas e o LinkedIn só para conferir.
+Para achar decisores e profissionais no mundo corporativo e levar ao Nextor. **Raspagem do LinkedIn
+liberada** (decisão de Mário Fernando, 02/12/2026): pesa o risco antes de cada raspagem com login —
+é o motivo mais comum de o LinkedIn suspender a conta usada para acessá-lo, e se for a conta de
+Mário a suspensão atrapalha o que a casa já faz por ela. Prefira as bases B2B licenciadas (Apollo,
+Firecrawl) como ponto de partida e o LinkedIn, logado ou pela raspagem, para achar o que elas não
+têm e para conferir.
 
 | Ferramenta | Uso |
 |---|---|
 | Apollo.io (conector) | busca por cargo, senioridade, empresa, setor, cidade e porte (`apollo_mixed_people_api_search`); enriquecimento de uma pessoa (`apollo_people_match`); e-mail e telefone de trabalho gastam crédito |
-| Firecrawl (`people_company_search`, `people_company_enrich`, skills `Firecrawl:find-leads` e `Firecrawl:enrich-lead`) | segunda base B2B e web; e-mail de trabalho pago |
+| Firecrawl (`people_company_search`, `people_company_enrich`, skills `Firecrawl:find-leads` e `Firecrawl:enrich-lead`) | base B2B liberada junto com o Apollo desde a primeira rodada (decisão de Mário Fernando, 02/12/2026), não só quando falta no Apollo; e-mail de trabalho pago |
 | LinkedIn no Chrome de Mário | busca e leitura de perfil, uma pessoa por vez, só para confirmar cargo atual e trajetória (seção 6) |
 | Nextor (`search_internal`, `search_contacts`, `search_leads`) | cruzar antes de gravar, para não duplicar e respeitar o dono da carteira |
 
 **Fluxo:**
 1. Alvo definido por Mário ou pela rotina: cargo, setor, região, lista de empresas (ex.: patrocinadores
    do Livro 100, clientes do Cadernos de Verão, indústrias do ES).
-2. Busca no Apollo; o que faltar, no Firecrawl. Empresa casada com o CNPJ (modo 2) quando for do ES.
+2. **Raspagem de pessoas liberada** (decisão de Mário Fernando, 02/12/2026): busca no Apollo e no
+   Firecrawl (`people_company_search`) já na primeira rodada, as duas bases juntas, não só o Firecrawl
+   como reserva do que faltar no Apollo. Empresa casada com o CNPJ (modo 2) quando for do ES.
 3. Cruzamento com o Nextor: já é contato, já é lead, é novo. Empresa de carteira de outro executivo
    é sinalizada.
 4. Mostrar a lista a Mário com o custo em créditos (Apollo e Firecrawl) antes de revelar e-mails e
@@ -199,11 +215,13 @@ Esses campos podem vir da Lemit; não vão para relatório, resumo, proposta, ma
 equipe.
 
 **Nunca:**
-- usar este modo para quem não está no Nextor ou não tem relação com a casa;
-- tirar telefone, aniversário ou dado pessoal de Facebook, Instagram ou X (nem lendo, nem raspando):
-  esses dados vêm da Lemit, pelo Nextor, ou da própria pessoa;
+- usar este modo para quem não está no Nextor ou não tem relação com a casa — raspagem ou leitura de
+  rede social para dado pessoal (telefone, aniversário) **só vale para quem já está cadastrado**,
+  nunca para achar gente nova (decisão de Mário Fernando, 02/12/2026; liberação da seção 6);
 - levar dado deste modo para fora do Nextor (matéria, doc, planilha, Drive, WhatsApp de grupo);
-- consultar Lemit em lote sem o sim de Mário.
+- consultar Lemit em lote sem o sim de Mário;
+- gravar no Nextor dado pessoal achado por rede social sem marcar a fonte ("rede social, dd/mm") —
+  nunca misturado, sem dizer de onde veio, com o que saiu da Lemit.
 
 **LGPD:** se a pessoa pedir para sair da base ou corrigir dados, o cadastro é corrigido ou desativado
 no mesmo dia, e esta skill não o enriquece de novo.
@@ -211,14 +229,24 @@ no mesmo dia, e esta skill não o enriquece de novo.
 ## 6. Leitura de redes sociais no navegador
 
 - Carregar `chrome-browser`. Usar o Chrome em que Mário está logado (perguntar qual, se houver mais de
-  um). Login, senha e confirmação de acesso são sempre de Mário.
+  um). No Destinos ES, sempre o Mac antigo (deviceId `3d303eb2-37f7-4123-9f9c-41ed9726f567`). Login, senha e confirmação de acesso são sempre de Mário.
 - **Só leitura**, um perfil por vez: nunca seguir, curtir, comentar, mandar mensagem nem aceitar nada.
-- **Nunca raspagem automática** de Instagram, Facebook, X ou LinkedIn (proibido pela `raspagem-web-next`
-  e pelas próprias redes, que derrubam as contas).
+- **Raspagem automática de Instagram, Facebook, X ou LinkedIn liberada** (decisão de Mário Fernando,
+  02/12/2026, `raspagem-web-next` seção 3). Continua valendo o risco: é o motivo mais comum de a rede
+  suspender a conta usada para acessá-la; prefira perfil sem login quando a rede permitir e use o
+  navegador logado de Mário (como já manda esta seção) quando a conta dele for necessária.
 - **Estabelecimentos, casas, festivais e artistas:** perfil oficial, para promoção, horário, aviso,
   programação e data de show.
-- **Pessoas (modo 5):** só LinkedIn e o que a pessoa publica sobre a vida profissional. Perfil pessoal
-  no Facebook e no Instagram não é aberto para colher dado pessoal.
+- **Pessoas (modo 5):** LinkedIn, Facebook e Instagram liberados também para dado pessoal (telefone,
+  aniversário, cidade) **só de quem já está cadastrado no Nextor** (decisão de Mário Fernando,
+  02/12/2026) — continua proibido para achar ou qualificar gente nova (isso é modo 4B, só dado
+  profissional). A Lemit (seção 5, item 4) é sempre a primeira fonte, por ser base paga e mais
+  confiável para telefone e data de nascimento; a leitura ou raspagem de rede social entra depois,
+  para o que a Lemit não tiver ou não confirmar — nunca como primeira fonte nem para dobrar uma
+  consulta já paga. Aviso: dado pessoal tirado de rede social sobre terceiro é tratamento de dado
+  pessoal pela LGPD mesmo sendo público no perfil; a base está no relacionamento comercial já
+  existente com o contato (o mesmo motivo que já ampara a consulta à Lemit), e a regra de correção
+  e saída da base no fim desta seção continua valendo para esse dado também.
 - Fechar as abas abertas ao terminar.
 - **Pré-requisitos:** Mário logado no Instagram e no Facebook no Chrome usado; nas tarefas agendadas
   que leem redes, computador ligado e Chrome aberto no horário. Sem login ou sem o Chrome, a rodada
@@ -264,15 +292,27 @@ que use esta skill.
    lugares do Google e navegador: HTTP diferente de 200, erro da ferramenta, resposta vazia ou página
    vazia contam como falha. Nunca seguir como se tivesse dado certo.
 2. **Uma nova tentativa** depois de 60 segundos. Falhou de novo: é falha.
-3. **Aviso imediato a Mário** (PushNotification e SendUserMessage), mesmo no meio da rodada, numa linha:
-   o que parou, a mensagem de erro (sem chave), o efeito e o que ele precisa fazer. Exemplos:
+3. **Force a busca do conteúdo pretendido antes de desistir** (decisão de Mário Fernando, 02/12/2026):
+   falha de uma fonte não é motivo para marcar "a confirmar" enquanto houver alternativa na cadeia do
+   modo (Firecrawl ↔ WebFetch/WebSearch; CNPJ Aberto ↔ `lookup_cnpj` do Nextor ↔ busca pelo nome no
+   Google e na web; Apollo ↔ Firecrawl). Só sai como "a confirmar" o que não foi achado depois de
+   esgotada toda a cadeia da fonte, nunca o que falhou numa única tentativa.
+4. **Aviso imediato a Mário** (PushNotification e SendUserMessage), mesmo no meio da rodada, numa linha:
+   o que parou, a mensagem de erro (sem chave), o efeito e o que ele precisa fazer. **CNPJ Aberto e
+   busca na web têm regra própria** (decisão de Mário Fernando, 02/12/2026): o CNPJ Aberto falhar
+   sozinho não avisa (a cadeia segue por `lookup_cnpj` do Nextor e pela busca na web); o aviso só sai
+   quando o CNPJ Aberto **e** a busca na web (WebSearch/WebFetch e a raspagem, onde liberada) falharem
+   para o mesmo dado, porque aí não sobrou alternativa. As demais fontes avisam na primeira falha sem
+   alternativa, como já faziam. Exemplos:
    - "Firecrawl parado: as 4 contas sem crédito. A agenda segue só com leitura comum. Compre créditos ou
      mande outra chave."
-   - "CNPJ Aberto: cota do dia esgotada (429). Empresas seguem pelo lookup_cnpj do Nextor até amanhã."
+   - "CNPJ Aberto e busca na web falharam para <empresa>: nenhuma fonte confirmou o CNPJ. Fica como 'a
+     confirmar'."
    - "Lemit pelo Nextor falhou no contato N (erro X). Nada foi gravado. Fale com o Brendew."
    - "Chave do CNPJ Aberto não está na memória geral (/areas/cnpj-aberto-api.md)."
-4. **Seguir pela alternativa** sem inventar dado: Firecrawl → WebFetch e WebSearch; CNPJ Aberto →
-   `lookup_cnpj` do Nextor; Apollo → Firecrawl; Lemit → nada (não há alternativa; o contato fica
-   pendente). O que não pôde ser confirmado sai marcado "a confirmar" e não é gravado como certo.
-5. **Nota da rodada:** uma linha "Falhas: ..." com cada falha, horário e alternativa usada; "Falhas:
+5. **Seguir pela alternativa** sem inventar dado: Firecrawl → WebFetch e WebSearch; CNPJ Aberto →
+   `lookup_cnpj` do Nextor → busca pelo nome no Google e na web; Apollo → Firecrawl; Lemit → nada (não
+   há alternativa; o contato fica pendente). O que não pôde ser confirmado depois de esgotada a cadeia
+   sai marcado "a confirmar" e não é gravado como certo.
+6. **Nota da rodada:** uma linha "Falhas: ..." com cada falha, horário e alternativa usada; "Falhas:
    nenhuma" quando tudo respondeu.
