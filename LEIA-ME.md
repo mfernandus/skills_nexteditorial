@@ -87,6 +87,7 @@ Esta pasta é cópia de consulta e backup: editar um arquivo aqui não altera a 
 - **busca-empresas-cnpj-next** — Busca de empresas pela API do CNPJ Aberto (CNPJ, razão social, situação, CNAE, endereço, contato, sócios, empresas por cidade) em tudo da Next. Diz onde fica a chave: na memória, nunca na skill.
 - **enriquecimento-next** — Enriquecimento de cadastros da Next: empresas (CNPJ Aberto, Receita, Nextor), locais do Destinos ES, agenda de Diversão e arte, autoridades e políticos, prospecção de pessoas no mundo corporativo (Apollo, Firecrawl, LinkedIn) e contatos do Nextor (Lemit e raspagem de rede social, só de quem já é cadastro).
 - **auditoria-mapas-destinos-es** — Auditoria contínua do mapas.nx.tv.br (Destinos ES), só no Mac antigo: começa pelas 50 principais atrações do ES e depois roda município a município, alternando regiões, com todo o sistema conferido em 30 dias.
+- **checagem-numeros-next** — Skill/sistema de checagem diária dos números de todo o ecossistema Next (ES em Números, PróCidade, DataFé, Nextor) contra a fonte oficial e o calendário de divulgação — avisa só quando algo está parado ou vencido.
 
 ## 99 Arquivadas
 
