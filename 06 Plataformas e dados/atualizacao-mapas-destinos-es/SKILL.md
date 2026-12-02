@@ -1,6 +1,6 @@
 ---
 name: "atualizacao-mapas-destinos-es"
-description: "Atualiza e enriquece locais do mapas.nx.tv.br (Destinos ES) em qualquer modelo de lote, no padrão único: fotos tratadas e creditadas, curadoria automática e aviso de checagem ao fim."
+description: "Atualiza e enriquece locais do mapas.nx.tv.br (Destinos ES) em qualquer modelo de lote, no padrão único: fotos tratadas e creditadas (agora também do site oficial do local), curadoria automática e aviso de checagem ao fim."
 ---
 
 # Atualização dos pontos turísticos — mapas.nx.tv.br (Destinos ES)
@@ -70,9 +70,16 @@ revisão** de estabelecimentos (lotes comida/hospedagem). A skill usa essas peç
   - base inteira para deduplicar: `GET /api/mapa?page=N` (100/pág.)
   - `/api/mapa/municipios`, `/api/mapa/regioes`, `/api/mapa/estatisticas-municipios`,
     `/api/categories`, `/api/tags?active=true`
+- **Só no Mac antigo (regra do Mário, 01/12/2026):** toda skill e toda rodada de atualização do
+  Destinos ES roda somente no Mac antigo: Claude in Chrome no navegador de deviceId
+  `3d303eb2-37f7-4123-9f9c-41ed9726f567` (o nome na lista muda: "Browser 1", "Browser 2", "Mac Air
+  2024"; vale o deviceId; confira no localStorage `KITB1` e `LOCK_MAPAS`). Mac antigo fora da lista
+  ou sem responder: não usar nenhum outro Chrome, nem para leitura; marcar a rodada como adiada,
+  avisar o Mário (Mac ligado, Chrome aberto) e parar. Caiu no meio: esperar o mesmo deviceId voltar e
+  retomar pelo localStorage.
 - **Escrita, busca no Google e prompts** exigem **sessão logada** (Sanctum, cookie): rodar pelo
-  **Claude in Chrome** numa aba de `https://mapas.nx.tv.br` com Mário logado. Checar com
-  `GET /api/me`: 401 → pedir para Mário entrar no painel no Chrome dele. **Nunca digitar senha.**
+  **Claude in Chrome** do Mac antigo numa aba de `https://mapas.nx.tv.br` com Mário logado. Checar com
+  `GET /api/me`: 401 → pedir para Mário entrar no painel no Mac antigo. **Nunca digitar senha.**
 - **Limite: 120 requisições/min.** Espaçar ~550 ms; em 429, esperar `Retry-After` (≈30 s).
   Varreduras longas: laço em segundo plano na página (`window.__job`) e consultar.
 - O retorno do javascript_tool é bloqueado se contiver `?`, `&` ou `=` (URLs, query strings):
@@ -277,13 +284,19 @@ O site mostra legenda e crédito em cada foto e promete imagens "sempre creditad
 
 Vale para **todo local e todo modelo de lote**, não só ponto turístico: restaurante, hospedagem,
 serviço ou atração sempre passa primeiro pelo NX Fotos. Origem, nesta ordem (decisão de Mário,
-19/11/2026): NX Fotos (Claude escolhe as melhores) → Google com autor → outros meios, quando os
-dois não bastam: Instagram do próprio local, parceiro com cessão por escrito (prefeitura, livro,
-programa) e guia cadastrado. Nunca busca de imagens da web nem imagem de IA em lugar real.
+19/11/2026, ampliada em 02/12/2026): NX Fotos (Claude escolhe as melhores) → Google com autor →
+outros meios, quando os dois não bastam: site oficial do estabelecimento ou da atração (raspagem
+liberada pela `raspagem-web-next`, seção 3), Instagram do próprio local, parceiro com cessão por
+escrito (prefeitura, livro, programa) e guia cadastrado. Nunca busca de imagens da web nem imagem
+de IA em lugar real.
+**Site oficial do local**: pelo `raspar.py scrape` (skill `raspagem-web-next`), só a página do
+próprio estabelecimento ou atração (nunca agregador tipo TocaOnde/Vamos, nunca imprensa); aceitar
+só foto que mostre claramente o lugar, com resolução boa; crédito "Site oficial / <nome do
+local>". Preferir quando o Instagram não tiver foto boa ou o local não tiver perfil ativo.
 **Instagram do local**: só fotos publicadas pelo perfil oficial do estabelecimento ou da
 atração, que mostrem o lugar (nada de repost de cliente ou de influenciador, nem foto de agência
 ou banco de imagem); crédito "@perfil / Instagram". Escolha pontual, perfil a perfil, no Chrome
-de Mário — sem varredura em massa, porque o Instagram bloqueia robôs. O instagram.com precisa
+do Mac antigo — sem varredura em massa, porque o Instagram bloqueia robôs. O instagram.com precisa
 estar liberado na extensão (em 14/11 o acesso foi barrado pela permissão da sessão).
 Toda foto que a rodada sobe passa pelo tratamento (item 7), ganha a marca no nome do arquivo
 (item 3) e fica com cópia local (item 2). Mínimo de 5 fotos em ponto turístico (máximo 12);
@@ -311,8 +324,9 @@ categoria que falta).
      (`source: upload`). Assim a foto fica tratada e com cópia local.
 3. Campos de cada foto nova: `alt_text` "<título> — <município> (ES)", `legenda` = descrição
    da foto, **`autoria` obrigatória** (NX Fotos: `author`; Google: nome do colaborador que vem
-   na própria foto, no formato "Nome / Google Maps"; Instagram do local: "@perfil / Instagram";
-   parceiro ou guia: "Nome / instituição"),
+   na própria foto, no formato "Nome / Google Maps"; site oficial do local: "Site oficial /
+   <nome do local>"; Instagram do local: "@perfil / Instagram"; parceiro ou guia: "Nome /
+   instituição"),
    `is_main: false` e `file_name` com a **marca de tratamento**:
    `{id}-{slug}-{origem}-{n}-t{k×10}.jpg` (origem nx, google, instagram, parceiro ou guia; ex.:
    `3206-praia-da-bugia-nx-1-t8.jpg`; `t0` = analisada e dispensada). É a marca que a curadoria
@@ -501,7 +515,7 @@ verificação → curadoria (Passo 9) → checagem de fechamento, aviso e regist
 
 **Retomada**: o progresso fica no localStorage da aba, numa chave por lote (`DET_<sigla>`), por
 place_id. Se o computador dormir ou a aba recarregar, recriar as funções e rodar de novo: o que
-já foi criado é pulado. Computador acordado, Chrome aberto e painel logado são pré-requisitos.
+já foi criado é pulado. Mac antigo acordado, Chrome aberto e painel logado são pré-requisitos (nunca outro computador).
 
 1. Novo local: `POST /api/mapa` com `title`, `address`, `latitude`, `longitude`,
    `municipio_id`, `categories` (com tipo), `pontoturistico:false`, `telefones`/`websites`/`emails`
@@ -694,7 +708,7 @@ deve olhar primeiro.
 
 Telefone, WhatsApp, horário, aberto ou fechado, cardápio e promoções de estabelecimento seguem também o
 modo estabelecimento (seção 3) da skill `enriquecimento-next`: Google → site oficial → iFood e
-reservas → CNPJ → Instagram e Facebook oficiais do lugar, lidos no Chrome logado de Mário (promoção só
+reservas → CNPJ → Instagram e Facebook oficiais do lugar, lidos no Chrome logado do Mac antigo (promoção só
 com validade, publicada pelo próprio lugar). Esta skill continua mandando em fotos, gravação e
 curadoria. Falha de API (Firecrawl, CNPJ Aberto, Google) segue a seção 10 da `enriquecimento-next`:
 nova tentativa e aviso imediato a Mário.
