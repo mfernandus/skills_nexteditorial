@@ -5,6 +5,8 @@ description: "Regras comuns das rotinas que publicam nos sites ES Brasil e Comun
 
 # Padrão de publicação Next — ES Brasil e Comunhão
 
+**Grafia das marcas** (decisão do Mário Fernando de 1º/12/2026, Manual de Redação da Next): **PróCidade** e **DataFé**. Onde esta skill ainda escreve "Prócidade" ou "Datafé", vale a grafia nova.
+
 Regras que valem para **toda** rotina de conteúdo dos sites (turno noturno, Estilo, esporte, Panorama e as que vierem). Cada rotina carrega esta skill primeiro e traz só o que é dela: pauta, rodadas, tetos, categorias e o título do resumo. Onde a rotina disser algo diferente, vale a rotina naquele ponto, **salvo as seções 2.1 (pautas proibidas), 2.2 (matéria agendada), 2.3 (feed do Instagram só manual), 12 (gráficos e tabelas no NXtab) e 13 (dados atualizados na republicação) e a regra de caixa alta da seção 7, que valem acima de qualquer rotina e de qualquer tarefa agendada**. Onde uma rotina ainda pedir chapéu "em maiúsculas", escreva em caixa alta e baixa. A seção 11 (economia do plano) vale como padrão para todas: a rotina só a contraria quando disser expressamente que precisa do contrário naquele ponto. **Mudança de regra comum se faz só aqui** (e nas skills de apoio abaixo).
 
 **Skills de apoio** (economia do plano, decisão do Mário Fernando de 17/11/2026). Partes deste padrão que nem toda rodada usa ficam em skills próprias, carregadas só quando a rodada precisa delas, uma vez por execução (11.7). Valem com a mesma força que se estivessem aqui:
@@ -13,6 +15,7 @@ Regras que valem para **toda** rotina de conteúdo dos sites (turno noturno, Est
 - **`imagem-ia-next`** (9.1 e 9.2): carregue só quando nenhuma foto real com direito de uso servir, antes de gerar a imagem.
 - **`tratamento-fotos-next`** (9.3, itens 4 e 5; decisão do Mário Fernando de 25/11/2026): carregue sempre que a rodada for gravar foto real. É a única receita de tratamento da casa.
 - **`raspagem-web-next`** (busca e leitura de páginas pelo Firecrawl, com o Apify de reserva; decisão do Mário Fernando de 17/11/2026): carregue só nas rotinas que a citam. A seção 3 dela (o que nunca se raspa) vale acima de qualquer rotina, e a seção 5 diz quando avisar que os créditos estão baixos ou acabaram.
+- **`revisar-skill-editorial`** (seção 14; decisão do Mário Fernando de 30/11/2026): carregue uma vez por execução, em toda rodada que vai publicar, antes da primeira `conferir_publicacao`.
 - **`pauta-local-next`** (pauta de contexto local a partir de número nacional ou internacional; decisão do Mário Fernando de 17/11/2026): carregue só quando uma matéria publicada na rodada passar no filtro rápido da seção 10, item 0.
 
 ## 1. Portais e idioma
@@ -38,7 +41,7 @@ Regras que valem para **toda** rotina de conteúdo dos sites (turno noturno, Est
 3. **Origem em órgão de controle.** Matéria que nasce de Ministério Público (MPF, MPES e demais estaduais, MPT, MP de Contas), de Tribunal de Contas (TCU, TCE-ES e demais) ou de controladoria (CGU e controladorias estaduais e municipais): ação, recomendação, inquérito, denúncia, auditoria, parecer, julgamento de contas, operação ou release. Esses órgãos também não servem de fonte para outras matérias.
    - **Única exceção: TCE-ES na rotina `politica-esbrasil`** (decisão do Mário Fernando, 05/11/2026). Só essa rotina, e só com notícia boa e importante do Tribunal de Contas do Espírito Santo: posse ou eleição de presidente e conselheiros; programa, capacitação ou ferramenta oferecida ao Estado ou aos municípios; prêmio, selo ou ranking positivo de gestão ou transparência (só o lado de quem foi bem); parecer ou decisão pela aprovação das contas do governador ou de prefeito, sem ressalvas; acordo de cooperação com outro poder. "Importante" = afeta o Estado ou vários municípios, envolve parceiro ou é marco institucional; curso ou evento de rotina fica fora. **Nunca:** auditoria, fiscalização, irregularidade, multa, rejeição de contas, ressalva, cautelar, suspensão de licitação, alerta ou recomendação a gestor, ranking de quem foi mal. MP, controladorias, TCU e os demais tribunais de contas continuam fora, e nenhuma outra rotina usa esta exceção.
 
-4. **Advento, só na Comunhão** (decisão do Mário Fernando, 30/11/2026). Nenhuma rotina da Comunhão publica, republica do acervo, adapta ou aproveita de agência matéria cujo tema seja o Advento: tempo ou período do Advento, domingos do Advento, coroa e velas do Advento, calendário do Advento, liturgia, leituras, devocional ou celebração do Advento. Vale para todas as rotinas da Comunhão (Igreja, Missões, Fé e Política, Datafé, acervo, artigos do acervo e as que vierem) e também para o gancho de calendário das rotinas de republicação: Advento não serve de gancho. Natal continua liberado, desde que o texto não seja sobre o Advento. A ES Brasil não é afetada por este item.
+4. **Advento, só na Comunhão** (decisão do Mário Fernando, 30/11/2026). Nenhuma rotina da Comunhão publica, republica do acervo, adapta ou aproveita de agência matéria cujo tema seja o Advento: tempo ou período do Advento, domingos do Advento, coroa e velas do Advento, calendário do Advento, liturgia, leituras, devocional ou celebração do Advento. Vale para todas as rotinas da Comunhão (Igreja, Missões, Fé e Política, DataFé, acervo, artigos do acervo e as que vierem) e também para o gancho de calendário das rotinas de republicação: Advento não serve de gancho. Natal continua liberado, desde que o texto não seja sobre o Advento. A ES Brasil não é afetada por este item.
 
 Na dúvida se o assunto se encaixa, não publique. Registre no resumo, em "Também na rodada", com o título e a marca "fora por regra de pauta".
 
@@ -97,7 +100,7 @@ Se a casa já tem o mesmo fato, publicado ou em rascunho da equipe, não escreva
 
 ## 5. Fontes e apuração
 
-- A fonte oficial ou primária (órgão público, entidade, documento, release no site da própria empresa, dado público) é a fonte de verdade. Órgão de controle (Ministério Público, Tribunal de Contas, controladoria) não serve de fonte (2.1), salvo o TCE-ES na exceção da rotina `politica-esbrasil`, e só na própria matéria do TCE-ES. Abra com WebFetch antes de escrever; nunca redija a partir de snippet. Fonte que não abre: procure outra ou troque a pauta. Não use curl, Python, Firecrawl ou Apify para burlar página bloqueada (`raspagem-web-next`, seção 3).
+- A fonte oficial ou primária (órgão público, entidade, documento, release no site da própria empresa, dado público) é a fonte de verdade. Órgão de controle (Ministério Público, Tribunal de Contas, controladoria) não serve de fonte (2.1), salvo o TCE-ES na exceção da rotina `politica-esbrasil`, e só na própria matéria do TCE-ES. Abra com WebFetch antes de escrever; nunca redija a partir de snippet. Fonte que não abre: tente a raspagem pela `raspagem-web-next` (seção 3, liberada em 02/12/2026 para sites e redes sociais que antes eram recusados) antes de trocar a pauta; só troque se ela também falhar. Não use curl nem Python por fora da `raspagem-web-next` para página com login, formulário, clique ou paga.
 - Imprensa serve só de pista e de conferência. **Não dê crédito a outro veículo:** não cite, não linke, não escreva "segundo o jornal X". A atribuição vai para a fonte oficial.
 - Agências contratadas que chegam no NX Feed (Agência Brasil, Estadão Conteúdo e as demais cadastradas) podem ser aproveitadas, com o crédito no rodapé.
 - O que só existe no outro veículo (entrevista exclusiva, levantamento próprio, bastidor) não entra. Se o fato depende disso, troque a pauta.
@@ -191,6 +194,7 @@ Vale para toda matéria, de qualquer rotina, cujo fato principal é a morte de a
    - **Imagens de IA para validar:** link da matéria, link da imagem e a legenda-fato (ou "legenda sem fato novo"), com a frase "Se precisar, troque no NX Feed.";
    - **Pautas locais:** só quando houver; veículo, ângulo, link do painel e o e-mail à Joviana (seção 7 da `pauta-local-next`);
    - **Também na rodada:** o que não foi publicado e o motivo (fora por regra de pauta, duplicado, superado, erro técnico), ajustes em matérias da redação, casos marcados "envolve parceiro";
+   - **Revisão:** uma linha por matéria publicada, com o que foi corrigido e o que ficou pendente, no formato da `revisar-skill-editorial` (seção 14);
    - **Pendências:** erro técnico, SEO abaixo de 85, categoria recusada, dado não confirmado, conector fora, foto sem tratamento, lacuna no banco de fotos, peça do NXtab fora.
    - Seção sem itens: "nenhuma". A rotina pode acrescentar a parte própria dela (tabelas, metas, contagens).
 2. **Notificação do app Claude:** só quando houver matéria nova ou problema (a rotina pode pedir sempre). Rodada sem novidade termina com "Sem fato novo nesta rodada", sem notificação.
@@ -201,7 +205,7 @@ As rotinas dividem o mesmo limite de uso do plano com tudo o que o Mário faz no
 
 1. **Uma varredura por execução.** Quando duas rotinas rodam na mesma execução (ex.: esporte e Panorama), faça uma só listagem do feed, uma só listagem de rascunhos e pendências e uma só listagem do que já foi ao ar em cada portal, e reparta os itens entre as rotinas. Listagem que já está na conversa não se repete; a exceção é a reconferência antes de publicar (seção 4).
 2. **Listagens enxutas.** `listar_materias` sempre com `formato` compacto e `data_de` no início da janela da rodada; "todas as páginas" quer dizer até a lista sair da janela. `ver_materia` só nas matérias que a rodada vai usar ou que a regra manda conferir.
-3. **Web na medida.** WebSearch no modo standard; o extended só quando o standard vier vazio, fora do assunto ou desatualizado. WebFetch só nas páginas que sustentam a matéria ou conferem um dado. Para saber "o que está grande no dia", uma ou duas páginas bastam. Site que a skill diz que não abre por leitura automática: não tente, nem pela raspagem. Firecrawl e Apify (`raspagem-web-next`) só nas rotinas que os citam, dentro do teto de créditos de cada uma.
+3. **Web na medida.** WebSearch no modo standard; o extended só quando o standard vier vazio, fora do assunto ou desatualizado. WebFetch só nas páginas que sustentam a matéria ou conferem um dado. Para saber "o que está grande no dia", uma ou duas páginas bastam. Site que só abre por login, formulário, clique ou é pago: não tente, nem pela raspagem; os demais sites (liberados em 02/12/2026) podem ser tentados pela raspagem. Firecrawl e Apify (`raspagem-web-next`) só nas rotinas que os citam, dentro do teto de créditos de cada uma.
 4. **Navegador só para confirmar.** Claude in Chrome só para ler uma página específica que confirma uma pauta já escolhida e que não abre por WebFetch (ex.: o perfil oficial do evento). Nunca para varrer perfis, feeds ou listas: cada tela do navegador custa muitas vezes uma leitura de página.
 5. **Imagem pela ordem.** Siga a ordem de busca da seção 9 e só passe para a fonte seguinte quando nenhuma opção da fonte da vez atender aos critérios. Imagem por IA: uma geração, e a segunda só com defeito visível (9.1).
 6. **Sair cedo.** Sem pauta que passe na régua da rotina depois da varredura, não procure pauta para preencher: vá ao resumo com "Sem fato novo nesta rodada". Pauta descartada não volta a ser aberta na mesma rodada.
@@ -215,3 +219,19 @@ As rotinas dividem o mesmo limite de uso do plano com tudo o que o Mário faz no
 ## 13. Republicação: dados sempre atualizados (decisão do Mário Fernando, 13/11/2026)
 
 **Vale acima de qualquer rotina e de qualquer tarefa agendada**, para toda matéria que volta ao ar (`acervo-esbrasil`, `acervo-comunhao`, `artigos-acervo-esbrasil`, `artigos-acervo-comunhao`, `artigos-acervo-next` e as que vierem): todo dado datado do texto é procurado na fonte oficial mais recente. As regras completas estão na skill **`dados-e-graficos-next`**, que essas rotinas carregam sempre. Se ela não estiver disponível, siga a regra de dados da própria rotina e registre em Pendências "republicação: skill de apoio indisponível".
+
+## 14. Revisão editorial: corrigir sem travar (decisão do Mário Fernando, 30/11/2026)
+
+Toda matéria que a rodada vai publicar passa pela **`revisar-skill-editorial`** no **modo rotina**: uma rodada só, na versão final (título, linha fina, texto, legendas, peça do NXtab, SEO e chamada), com as três funções (fatos, integridade e voz), usando as fontes que a rodada já abriu e no máximo duas leituras novas por matéria (seção 11).
+
+1. **Quando:** depois de a matéria estar pronta e antes de `conferir_publicacao`.
+2. **Corrigir sem travar:** a rotina aplica as correções que a revisão sustentar e **a matéria sempre vai ao ar**. A revisão nunca retém matéria, nunca adia publicação e nunca troca a pauta.
+   - **Fatos:** corrige só o que tiver fonte clara (número, período, universo, nome, cargo, atribuição), em **todos** os campos onde a informação aparece. O que não se consegue confirmar vai como está e fica pendente no resumo.
+   - **Integridade:** corrige o que as regras desta skill já resolvem (crédito, link, caixa alta, campo faltando, categoria).
+   - **Voz:** aplica cortes e ajustes de forma que não mudem fato, atribuição nem grau de certeza.
+   - Depois de corrigir, a função de fatos confere só os trechos alterados, sem nova rodada completa.
+   - Parecer BLOQUEADO também não trava: a matéria vai ao ar e o resumo registra "seria retida" com o motivo.
+3. **Resumo:** a seção "Revisão" da seção 10 traz uma linha por matéria com o que foi corrigido e o que ficou pendente. As regras que já bloqueiam (2.1, 4, 5 e 6) continuam valendo como antes.
+4. **Fora da revisão:** previsão do tempo, resultado de jogo sem análise e matéria só de agenda curta podem ser marcados "revisão dispensada: formato fixo"; o resto passa.
+5. **Mudança de modo:** passar a reter matéria é decisão do Mário Fernando e se faz só aqui, trocando o item 2.
+6. **Skill indisponível:** se a `revisar-skill-editorial` não carregar, a matéria vai ao ar do mesmo jeito e o resumo registra em Pendências "revisão: skill de apoio indisponível".
