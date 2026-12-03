@@ -171,6 +171,16 @@ Vale para toda foto inserida no corpo da matéria, em qualquer rotina e nos dois
 4. **Foto pequena demais na origem.** Se a foto não tiver pelo menos 1200 px de largura, não a estique: troque por outra melhor (ordem de busca da seção 9) ou tire a foto do corpo.
 5. **Conferência.** Depois de publicar, abra a matéria no desktop (`conferir_publicacao` ou o navegador) e confira se cada foto do corpo ocupa pelo menos metade da coluna. Se não ocupar, corrija na mesma rodada com `atualizar_no_wordpress`.
 
+### 9.5 Obituário padrão (pedido do Mário Fernando, 02/12/2026)
+
+Vale para toda matéria, de qualquer rotina, cujo fato principal é a morte de alguém — pessoa pública, autoridade, celebridade, atleta, empresário, religioso, articulista ou qualquer outra. Vale tanto para a matéria nova quanto para uma já no ar que ainda não segue esta regra.
+
+1. **Foto da pessoa, sempre.** A imagem destacada é um retrato dela — nunca uma foto genérica do assunto ao redor (empresa, produto, local do fato) e nunca uma imagem por IA, que aqui não serve de substituta: a 9.1 e a 9.2 ficam de fora deste caso. Busque pela ordem da seção 9 (NX Fotos → recomendadas → editoriais → divulgação oficial da pessoa ou da instituição a que ela pertencia).
+2. **Sem foto própria com direito de uso.** Isso é comum em figura estrangeira ou de fora do noticiário que a casa cobre todo dia: nenhuma foto no NX Fotos, nas recomendadas ou no banco editorial, e o que aparece no Google é majoritariamente de agência (Reuters, Getty, AP e afins, inclusive quando republicado por outro veículo ou banco de imagem), o que a seção 6 já proíbe. Nesse caso, **não grave a foto sozinho**: registre em Pendências "obituário sem foto com direito de uso — [nome]" e avise o Mário Fernando (fora de rotina, pergunte antes de publicar; em rotina automática, publique sem imagem e deixe a pendência clara no resumo). Ele decide se abre exceção para aquele caso.
+3. **Preto e branco.** Tendo foto com direito de uso, converta para preto e branco antes de gravar como destacada — é o padrão da casa para obituário, e vale mesmo que a foto original seja colorida. Trate primeiro pela `tratamento-fotos-next` (tipo "pessoas", como qualquer retrato) e, depois do tratamento, converta o resultado para tons de cinza (ex.: Pillow `Image.open(...).convert("L")`, salvando de volta como JPEG/WebP colorido em modo escala de cinza) antes de subir. A conversão para P&B é sempre o último passo, depois do tratamento de cor.
+4. **Crédito e legenda.** Fonte e autor da foto original (ex.: "Divulgação", "Agência Brasil", "Assessoria de imprensa"); a descrição traz o nome da pessoa e, quando couber, o cargo ou o motivo de ser conhecida (ex.: "Warren Buffett, presidente emérito da Berkshire Hathaway").
+5. **Matéria já publicada sem essa foto.** Encontrando, nesta rotina ou em qualquer outra, matéria de óbito já no ar com imagem diferente (genérica, por IA ou colorida), troque pela foto da pessoa em P&B pela mesma regra (ou siga o item 2, se não houver foto com direito de uso) e registre a correção no resumo da rodada; fora de rotina, avise o Mário Fernando antes de trocar.
+
 ## 10. Avisos ao fim da rodada
 
 **Não envie e-mail** (decisão do Mário Fernando, 27/10/2026). O aviso da rodada é o resumo na conversa e a notificação do app. Única exceção: o e-mail da `pauta-local-next` à Joviana com a pauta local.
