@@ -278,11 +278,19 @@ Pelo padrão (seção 8), com `prompt_do_nxfeed` (tipo seo) depois de `criar_mat
 Pelo padrão (seção 9): você escolhe e grava sozinho, olhando as fotos antes. Ordem de busca nesta rotina:
 
 1. Foto do acervo da casa da pessoa, do lugar ou do tema (`buscar_imagens` recomendadas, NX Fotos e imagem destacada de posts antigos do site que a NEIA traz em `featured_image`, quando o autor e a fonte forem da casa).
-2. História: foto histórica de acervo público com crédito (Arquivo Público do Estado, prefeitura, Iphan) ou divulgação oficial do lugar.
+2. História: foto histórica de acervo público com crédito (Arquivo Público do Estado, prefeitura, Iphan, acervos universitários como o Acervus/Ufes) ou divulgação oficial do lugar.
 3. Divulgação oficial com crédito.
 4. Imagem por IA (padrão 9.1), nunca de procedimento, remédio, rosto de personagem ou lugar reconhecível.
 
 **As fotos da revista impressa não se reaproveitam:** na SAMP e na **ES Brasil** muitas vêm de banco pago (Shutterstock e semelhantes), com licença só para a edição. Foto antiga da casa: "foto de arquivo" na descrição. Pessoa citada no título: foto dela, de preferência com 1.200 px ou mais; menor que isso é aceita, mas vai para as pendências. Imagem de post antigo sem fonte e autor conhecidos não entra.
+
+**Imagem sempre horizontal na destacada (correção de 03/12/2026):** antes de gravar com `definir_imagem_destacada`, confira o enquadramento da foto escolhida — a destacada é sempre deitada (idealmente 1.200 px ou mais de largura, seção SEO). Uma foto em pé do próprio acervo da casa não é descartada: recorte-a para um enquadramento horizontal que ainda mostre bem o assunto (ex.: cortar sobras de céu ou de chão de uma escadaria, uma fachada ou um monumento) em vez de gravá-la vertical ou espichada. Foi o que aconteceu na matéria "Maria Ortiz: a heroína que enfrentou os holandeses em 1625" (recapturada e corrigida em 03/12/2026, a pedido do Mário Fernando): a foto da Escadaria Maria Ortiz tinha sido gravada vertical (901×1600) e foi recortada para horizontal (1200×932, mantendo escadas, balaustrada e placa) antes de regravar.
+
+**Memória capixaba, lugares antigos e endereços com história (regra de 03/12/2026, a pedido do Mário Fernando):** para o tema "História capixaba" e para qualquer matéria sobre memória capixaba, lugar antigo ou endereço com história (ladeiras, prédios, bairros, ruas, monumentos), antes de fechar a imagem:
+
+- **Busque sempre uma foto antiga de acervo público** do próprio lugar ou episódio (item 2 da ordem acima), mesmo quando já exista uma foto atual boa do acervo da casa — Arquivo Público do Estado do ES, prefeituras, Iphan, acervos de universidades (ex.: Acervus/Ufes), Instituto Jones dos Santos Neves. Se achar uma imagem de época diretamente ligada ao fato (o mesmo local, o mesmo prédio, o mesmo episódio), use-a no corpo do texto como ilustração histórica, com crédito completo (coleção/acervo, instituição) — mesmo quando a destacada continuar sendo uma foto atual da casa.
+- **Confira a licença antes de usar:** acervo público costuma vir com uma licença Creative Commons (ex.: CC BY, CC BY-NC-ND). Registre a licença encontrada no resumo da rotina; se for "NC" (não comercial) ou "ND" (sem obras derivadas), publique a imagem sem recortar nem retocar (só redimensionar) e sinalize a licença no resumo para o Mário decidir se mantém.
+- **Produza um gráfico alusivo no NXtab** com a cronologia ou os principais fatos do tema (datas, nomes, números), mesmo quando a matéria não tiver "dados" no sentido de `dados-e-graficos-next` — para uma história com fatos ordenados no tempo, use o modelo `i-tempo-pictos` (ou `i-tempo-fotos` quando houver fotos de época para cada marco), vaga "larga", na paleta da ES Brasil, com fonte (Arquivo Público, historiador, instituição) e insira no corpo do texto (`trocar_trecho`), de preferência perto do início. Siga `dados-e-graficos-next` para gerar a peça.
 
 ## 9. Agendamento às 22h, com Destaques
 
