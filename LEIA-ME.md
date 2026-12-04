@@ -39,6 +39,7 @@ Esta pasta é cópia de consulta e backup: editar um arquivo aqui não altera a 
 - **artigos-acervo-esbrasil** — Rotina diária que republica às 8h, no site da **ES Brasil**, um texto autoral assinado do acervo (artigo, opinião ou gestão que não seja repercussão de factual), com in memoriam, data original, nota de contexto, regras de rejeição e story enviado para revisão da Joviana e do Mário.
 - **artigos-acervo-next** — Rotina diária das 8h que republica um artigo assinado da editoria Artigos (revistas e sites) da **ES Brasil** e da Comunhão, com in memoriam, data original, nota de contexto, regras de rejeição e story automático. Não vale para colunas.
 - **comunhao-na-esbrasil** — Rotina dos dias úteis que adapta para a **ES Brasil** matérias da Comunhão sobre família, casamento, filhos, saúde emocional ou dinheiro, sem linguagem religiosa, com aviso à Joviana pelo WhatsApp.
+- **articulista-acervo-next** — Dados do articulista do acervo: checa cargo, atualiza celular e e-mail no Nextor (automático e manual, com validação do time) e envia o link por e-mail e WhatsApp depois que o artigo vai ao ar.
 
 ## 01 Editorial / 03 Dados e especiais
 

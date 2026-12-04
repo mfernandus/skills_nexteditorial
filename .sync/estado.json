@@ -26,6 +26,14 @@
     "sha": "0a0164c8bb8174ba505e3ff136f321ccb20c3ad01c6d7ed027ffdb12e9f9b1ff",
     "updatedAt": "2026-08-14T15:38:06.649891Z"
   },
+  "articulista-acervo-next": {
+    "arquivos": [
+      "SKILL.md"
+    ],
+    "pasta": "01 Editorial/02 Acervo e republicação/articulista-acervo-next",
+    "sha": "42c8db4e1d215094f5d152bffc7f0bf7934bea62c4731179596c101d85c2a16f",
+    "updatedAt": "2026-12-04T10:56:46.738902Z"
+  },
   "artigos-acervo-comunhao": {
     "arquivos": [
       "SKILL.md"
