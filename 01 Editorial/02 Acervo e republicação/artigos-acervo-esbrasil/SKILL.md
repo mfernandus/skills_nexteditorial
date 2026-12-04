@@ -17,7 +17,7 @@ Responda sempre em português do Brasil. Execução agendada: não faça pergunt
 - **Título original mantido** (seção 8). (30/10/2026)
 - **Rodapé próprio** (in memoriam, minibio, origem e aviso de republicação) no lugar do "Com informações de". (30/10/2026)
 - **Story só com revisão:** a rotina deixa o story em "Para revisar" e não aprova, não agenda e não publica story. A Joviana e o Mário revisam e decidem quando sai (seção 10). (02/11/2026)
-- **Articulista vivo não é avisado** antes da republicação. (02/11/2026)
+- **Articulista vivo não é avisado antes** da republicação. Depois que o texto vai ao ar, ele recebe o link por e-mail e, havendo celular móvel, por WhatsApp, pela skill `articulista-acervo-next` (tarefa das 8h10). Os dados dele (cargo, celular e e-mail) são checados e atualizados, automática e manualmente, com validação do time, pela mesma skill. (02/11/2026; aviso e dados em 04/12/2026)
 
 ## 1. Roteiro da execução
 
@@ -169,7 +169,7 @@ Todo texto descartado vai para o resumo com o motivo: **não entra** (coluna, le
 
 - Confira na web no dia (WebSearch e WebFetch). Morte só com **duas fontes independentes** (cobertura da própria **ES Brasil** no site vale como uma).
 - **Falecido:** "In memoriam" no rodapé, antes do nome (seção 8), com o mês e o ano da morte.
-- **Vivo:** minibio com o cargo e a função **atuais**, conferidos na fonte oficial (instituição, empresa, currículo). Não deu para confirmar o cargo atual: minibio só com o que não muda ("economista", "foi diretor do Sebrae/ES") e registro no resumo. **Não avise o articulista** antes de republicar.
+- **Vivo:** minibio com o cargo e a função **atuais**, conferidos na fonte oficial (instituição, empresa, currículo). Não deu para confirmar o cargo atual: minibio só com o que não muda ("economista", "foi diretor do Sebrae/ES") e registro no resumo. **Não avise o articulista** antes de republicar. Carregue a skill `articulista-acervo-next` e faça a checagem dos dados dele (parte A): cargo e instituição conferidos em fonte oficial; divergência ou dúvida vira proposta de atualização com validação do time (parte B), nunca gravação direta no cadastro.
 - **Sem rastro recente** (nem obituário, nem atividade): minibio neutra, que vale nos dois casos: "[Nome] assinou artigos na revista ES Brasil entre [ano] e [ano]." Registre "status não confirmado" no resumo.
 - Pessoa citada no texto que mudou de cargo ou morreu: o texto do autor fica; a Nota de contexto avisa quando muda o sentido.
 
@@ -1032,6 +1032,7 @@ Como decidir:
 - **Rejeitados no dia:** título, articulista, edição e motivo (não entra, contexto, dados ou outro), uma linha cada.
 - **Para tirar do ar:** versões antigas no site, quando houver.
 - **Imagens de IA para validar**, quando houver.
+- **Dados do articulista** (parte A da `articulista-acervo-next`): confere, divergiu (antigo → novo, fonte) ou inconclusivo; propostas de contato abertas para validação, sem número nem endereço.
 - **Pendências:** cargo não confirmado, data deduzida, grafia em dúvida, articulista novo para a lista, story que falhou ou saiu sem revisão, cabeça maior que o padrão, foto fora do padrão.
 
 Notificação do app Claude ao terminar.
