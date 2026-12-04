@@ -66,6 +66,7 @@ Esta pasta é cópia de consulta e backup: editar um arquivo aqui não altera a 
 ## 03 Comercial e marketing
 
 - **cartas-comerciais-next-editorial** — Gera cartas comerciais de propostas de veiculação no padrão Next Editorial — para **ES Brasil**, Comunhão, Destinos ES e Prócidade. Use esta skill sempre que o usuário pedir uma carta, proposta comercial, oferta publicitária, oferta de mídia, proposta de patrocínio, carta de prospecção, ou qualquer comunicação dirigida a um cliente/anunciante com proposta de presença editorial — mesmo quando ele não usar literalmente a palavra "carta". Também acione quando ele apenas der os insumos (destinatário + edição + investimento) sem explicitar o pedido. Esta é a skill canônica da casa para o padrão de cartas comerciais Next Editorial.
+- **comprovacao-veiculacao-banners** — Rotina diária de comprovação de veiculação de banners publicitários do Nextor: tira print da página pública de cada campanha ativa, salva no Drive organizado por cliente/mês e registra tarefa no Nextor. Use ao pedir comprovação de veiculação, print de banners ou rodar a captura fora do horário agendado.
 
 ## 04 Controle
 
