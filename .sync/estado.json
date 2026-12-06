@@ -401,6 +401,14 @@
     "sha": "b162638115bd95050fc76e20fcef7ceb7c899c56f581173fa854a72db6490cdc",
     "updatedAt": "2026-12-01T19:36:41.521796Z"
   },
+  "sincronizacao-lake-procidade": {
+    "arquivos": [
+      "SKILL.md"
+    ],
+    "pasta": "06 Plataformas e dados/sincronizacao-lake-procidade",
+    "sha": "51089907f257290b18a2dd305acf5047dc6d233e3618054e510dba7873e6401a",
+    "updatedAt": "2026-12-06T18:33:47.171162Z"
+  },
   "sincronizar-projetos-drive": {
     "arquivos": [
       "SKILL.md"
