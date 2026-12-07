@@ -1,11 +1,11 @@
 ---
 name: "diversao-e-arte-esbrasil"
-description: "Rotina diária de Diversão e Arte da ES Brasil: agenda cultural, estreias de cinema, shows, teatro, exposições e música capixaba, apuradas na base de fontes da editoria e publicadas direto, agora com raspagem e fotos de Instagram/Facebook oficiais liberadas. Use quando pedirem a rodada de Diversão e Arte."
+description: "Rotina diária de Diversão e Arte da ES Brasil: agenda cultural, resumão \"O que fazer hoje na Grande Vitória\" às 12h, estreias de cinema, shows, teatro, exposições e música capixaba, apuradas na base de fontes da editoria e publicadas direto, com raspagem e fotos de Instagram/Facebook oficiais liberadas. Use quando pedirem a rodada de Diversão e Arte."
 ---
 
 # Rotina diária de Diversão e Arte — ES Brasil
 
-> Ativada em 02/11/2026 com as decisões do Mário Fernando (celebridades, prioridade das agendas da Thamiris, horários, fontes e Comunhão). Ajustada em 04/11/2026 para economizar o plano sem mudar a régua editorial (seções 2, 3, 3.5, 3.7 e 8). Fontes ampliadas em 26/11/2026 com o levantamento da equipe (seções 3.1 a 3.6), e o Firecrawl passou a uma única consulta por dia (seção 3.8). A partir de segunda-feira, 30/11/2026, a agenda cultural diária é só da rotina, e a Thamiris confere depois de publicada (seções 1, 2 e 9).
+> Ativada em 02/11/2026 com as decisões do Mário Fernando (celebridades, prioridade das agendas da Thamiris, horários, fontes e Comunhão). Ajustada em 04/11/2026 para economizar o plano sem mudar a régua editorial (seções 2, 3, 3.5, 3.7 e 8). Fontes ampliadas em 26/11/2026 com o levantamento da equipe (seções 3.1 a 3.6), e o Firecrawl passou a uma única consulta por dia (seção 3.8). A partir de segunda-feira, 30/11/2026, a agenda cultural diária é só da rotina, e a Thamiris confere depois de publicada (seções 1, 2 e 9). Em 06/12/2026 entraram a lista ampliada de artistas capixabas (seção 3.5) e o resumão diário "O que fazer hoje na Grande Vitória", publicado às 12h a partir de segunda-feira, 07/12/2026 (seções 1, 2, 4.6, 8 e 9).
 
 Objetivo: manter a editoria **Diversão e arte** do site da **ES Brasil** (esbrasil.com.br, portal 1 no NX Feed) viva todos os dias: a agenda cultural do dia seguinte, a programação semanal dos cinemas, os anúncios de shows, teatro, exposições e festivais, e a música feita no Espírito Santo. A meta da editoria é **5 matérias por dia, 7 dias por semana**.
 
@@ -21,10 +21,10 @@ Descubra a rodada pela hora atual.
 
 | Rodada | O que faz | Teto |
 |---|---|---|
-| **8h** (manhã) | Anúncios novos: shows e espetáculos que abriram venda, line-ups de festivais, exposições que abrem na semana, lançamentos de artistas capixabas. **Às quintas**, também a matéria de estreias da semana nos cinemas (seção 4.2). | 3 |
+| **8h** (manhã) | **Primeiro, o resumão "O que fazer hoje na Grande Vitória" (seção 4.6), agendado para as 12h do mesmo dia, todos os dias.** Depois, anúncios novos: shows e espetáculos que abriram venda, line-ups de festivais, exposições que abrem na semana, lançamentos de artistas capixabas. **Às quintas**, também a matéria de estreias da semana nos cinemas (seção 4.2). | 4 |
 | **14h** (tarde) | Agenda cultural de amanhã (seção 4.1; a partir de 30/11/2026 é só da rotina, todos os dias), agendada para as 6h do dia seguinte. **Às sextas**, as agendas de sábado e de domingo. Mais 1 matéria de serviço (teatro, exposição, festival do interior, gastronomia) para completar a meta do dia. | 4 |
 
-- Meta do dia: 5 matérias somando as duas rodadas, incluindo a agenda. Teto do dia: 7. Mais vale uma matéria forte que duas fracas.
+- Meta do dia: 6 matérias somando as duas rodadas, incluindo a agenda e o resumão das 12h. Teto do dia: 8. Mais vale uma matéria forte que duas fracas.
 - Domingo à tarde: agenda de segunda só se houver programação relevante; senão, registre "segunda sem agenda".
 - Se a execução cair fora desses horários, use a janela "desde a última matéria da casa em Diversão e arte".
 - Horários confirmados em 02/11/2026: rodadas das **8h** e das **14h**. A editoria é só desta rotina: o turno noturno (`noticias-noturnas-esbrasil`) não produz mais Diversão e arte.
@@ -39,10 +39,11 @@ A trava é a da skill-base (seção 4), com estas janelas. Os itens 1 e 2 são f
 
 Regras próprias:
 - **Agenda:** antes de escrever a agenda de amanhã, procure no NX Feed por "agenda" (criadas hoje e ontem, todos os estados). Se a equipe já fez ou agendou, não faça outra: use a vaga em matéria individual. A partir de segunda-feira, 30/11/2026 (decisão do Mário Fernando, 26/11/2026), a Thamiris não faz mais agenda: a rotina faz a agenda cultural todos os dias, e a Thamiris confere depois de publicada. A busca por "agenda" continua só como trava contra duplicidade, caso alguém da equipe ainda faça uma. Agenda que não sair (menos de 6 itens confirmados) vai em destaque no resumo, para a equipe saber que o dia ficou sem agenda.
+- **Resumão das 12h:** antes de escrever, procure no NX Feed por "o que fazer hoje" (criadas hoje e ontem, todos os estados). Se o do dia já existe (feito pela equipe, por outra rodada ou à mão), não faça outro. O resumão pode repetir itens da agenda cultural das 6h: são formatos diferentes, e a repetição é esperada.
 - **Evento já citado em agenda da casa** pode ganhar matéria própria, desde que traga o que a agenda não trouxe (entrevista publicada pela produção, repertório, história do artista, serviço novo como lote extra ou sessão extra).
 - Mesmo evento, uma matéria própria por semana. Exceção: fato novo real (data extra, cancelamento confirmado, mudança de local, ingressos esgotados).
 
-## 3. Base de fontes (validada em 30/10/2026, ampliada em 26/11/2026)
+## 3. Base de fontes (validada em 30/10/2026, ampliada em 26/11/2026 e em 06/12/2026)
 
 A base abaixo vem da planilha **Fontes_Diversao_e_Arte_ES_Brasil** (132 fontes, 115 validadas com evidência de atividade em 2025–2026, 4 descartadas e 13 a confirmar). **Siga-a rigorosamente, na ordem de relevância** (decisão de 02/11/2026):
 
@@ -65,8 +66,8 @@ Varra nessa ordem e, entre duas pautas de mesmo peso, fica a da fonte mais relev
 
 | Fonte | Onde olhar | O que buscar |
 |---|---|---|
-| Centro Cultural Sesc Glória (Teatro Glória, Teatro Virgínia Tamanini, Cinema Sesc Glória) | sesc-es.com.br/programacao/ · lets.events/organizer/sescgloria · @sesc.es.oficial | Grandes Espetáculos, Cena Local, Palco Giratório, cinema gratuito (qua a sáb), oficinas |
-| Unidades do Sesc no interior (Guarapari, Cachoeiro, São Mateus e outras) | sesc-es.com.br/programacao/ | shows, cinema e exposições |
+| Centro Cultural Sesc Glória (Teatro Glória, Teatro Virgínia Tamanini, Cinema Sesc Glória) | sesc-es.com.br/programacao/ · lets.events/organizer/sescgloria · @sesc.es.oficial · @sesc_es | Grandes Espetáculos, Cena Local, Palco Giratório, cinema gratuito (qua a sáb), oficinas |
+| Teatro Sesc Vila Velha e unidades do Sesc no interior (Guarapari, Cachoeiro, São Mateus e outras) | sesc-es.com.br/programacao/ · @sesc_es | shows, teatro, cinema e exposições |
 | Theatro Carlos Gomes (Secult; reaberto em nov/2025) | @theatrocarlosgomes.es · secult.es.gov.br/noticias | temporada e espetáculos; ingressos pela Sympla |
 | Teatro Universitário (Teatro da Ufes) | teatro.ufes.br (não abre por leitura automática) · Meu Bilhete | stand-up, musicais, infantis, shows nacionais |
 | Teatro e Centro Cultural Sesi (Jardim da Penha) | site / Instagram | espetáculos, shows, exposições |
@@ -108,8 +109,7 @@ Varra nessa ordem e, entre duas pautas de mesmo peso, fica a da fonte mais relev
 
 ### 3.4 Casas de show, palcos e festivais
 
-- **Casas e bares com programação:** Espaço Patrick Ribeiro (Goiabeiras), Café de La Musique (Vila Velha), Pub 426 (Praia do Canto, Vitória, @pub.426), Brizz (Vitória), Gran Park Itapuã (Vila Velha), Garden (Praia da Costa), Arena Evo (Curva da Jurema), P12 (Guarapari), Brava Beach Club, Caza Brava (antigo Embrazado), Correria Music Bar, Wanted Pub, Tetto Rooftop, Na Vista, Casa de Bamba, A Oca, Motor Rockers Pub, Barlavento, Épico e Repique. Os que vieram no levantamento de 26/11/2026 divulgam sobretudo pelo Instagram: o perfil oficial da casa confirma data, horário e atração de uma pauta já achada (3.7); preço e venda se confirmam na bilheteria (3.2).
-- **A confirmar:** Lagum (veio na lista de casas, mas é também o nome de uma banda; só entra depois que a equipe disser qual é o perfil e onde fica).
+- **Casas e bares com programação:** Espaço Patrick Ribeiro (Goiabeiras), Café de La Musique (Vila Velha), Pub 426 (Praia do Canto, Vitória, @pub.426), Brizz (Vitória), Gran Park Itapuã (Vila Velha), Garden (Praia da Costa), Arena Evo (Curva da Jurema), P12 (Guarapari), Brava Beach Club, Caza Brava (antigo Embrazado), Correria Music Bar, Wanted Pub, Tetto Rooftop, Na Vista, Casa de Bamba, A Oca, Motor Rockers Pub, Barlavento, Épico, Repique, Lagun Vitória (@lagunvix) e Matrix Shows (Cariacica, @matrixshows). Os que vieram no levantamento de 26/11/2026 divulgam sobretudo pelo Instagram: o perfil oficial da casa confirma data, horário e atração de uma pauta já achada (3.7); preço e venda se confirmam na bilheteria (3.2).
 - **Fechadas, não usar:** Privilège (fechou em fev/2024), Ilha Shows, Teatro Galpão (demolido em 2021). Teatro Municipal Rubem Braga (Cachoeiro): fechou com a enchente de 2020 e não há prova de reabertura; só use com confirmação da prefeitura.
 - **Grandes palcos:** Praça do Papa, Parque da Prainha, Estádio Kleber Andrade, Sambão do Povo.
 - **Shoppings (programação de Natal, férias, shows e exposições gratuitas):** Shopping Vitória, Shopping Vila Velha, Shopping Praia da Costa, Boulevard Shopping Vila Velha, Shopping Mestre Álvaro, Shopping Montserrat, Shopping Moxuara, Shopping Jardins e Masterplace Mall. Fonte: o site oficial ou o release do shopping; o Instagram só confirma (3.7). Ação de venda ou promoção de loja não é pauta.
@@ -118,7 +118,23 @@ Varra nessa ordem e, entre duas pautas de mesmo peso, fica a da fonte mais relev
 
 ### 3.5 Música capixaba (perfis a monitorar)
 
-Ativos em 2025–2026: Roberto Carlos, Silva, Dead Fish, Budah, Cesar MC (@cesarmc027), Luiza Dutra, Dan Abranches, Dudu MC, Afronta MC, André Prando, Amaro Lima (Manimal), Maré Tardia, Sandrera, Ada Koffi, DJ Gegeo, Casaca (@bandacasaca), Pele Morena (@pelemorenaoficial), Edson Papo Furado (@edsonpapofurado) e Thaysa Pizzolato (@thaysa_pizzolato). A confirmar: Modão das Patroas. Os @ e as páginas de Spotify estão na planilha. Vale: lançamento de música ou álbum, clipe, turnê, show no ES, prêmio, festival nacional com artista capixaba.
+**Principais (todo dia):** Roberto Carlos, Silva, Dead Fish, Budah, Cesar MC (@cesarmc027), Luiza Dutra, Dan Abranches, Dudu MC, Afronta MC, André Prando, Amaro Lima (Manimal), Maré Tardia, Sandrera, Ada Koffi, DJ Gegeo, Casaca (@bandacasaca), Pele Morena (@pelemorenaoficial), Edson Papo Furado (@edsonpapofurado) e Thaysa Pizzolato (@thaysa_pizzolato). A confirmar: Modão das Patroas. Os @ e as páginas de Spotify estão na planilha.
+
+**Lista ampliada (levantamento da equipe, 06/12/2026; @ do Instagram):**
+
+- **Rock e blues:** Dead Fish (@deadfishoficial), Mukeka di Rato (@mukekadirato_oficial), Supercombo (@supercombooficial), Casaca (@bandacasaca), Ubando (@ubando_oficial), Maré Tardia (@maretardia), Pé do Lixo (@pedolixo), Amaro Lima (@realamarolima), Saulo Simonassi (@saulosimonassi), Kardüm (@oficialkardum), Not I (@_not__i), Edax (@edax_oficial), Atrox (@atroxbanda), Skydiving From Hell (@skydivingfromhellband), Julia e as Choronas (@juliaeaschoronas), Lordose pra Leão (@lordose), Marcos Tadeu (@marcostadeumusic), Kessy Borges (@kessyborges), Dona Fran (@dona_fran), Macucos (@macucosoficial), Bujiu (@_bujiu_), UruBlues (@urublues.se), Big Bat Blues Band (@bigbatbluesband), The Hollywood Club (@thehollywoodcluboficial), Beat Locks (@beatlocksoficial), Calibre de Rosas (@calibrederosasbrazil), Pink Flaming (@bandapinkflaming), Fixer (@bandafixer), Morning Glory (@morninggloryoasiscover), Clube Big Beatles (@clubebigbeatlesoficial), Toca Barão (@tocabarao), Ligação Direta (@ligacaodireta), Mundo & Cia (@bandamundoecia), Like a Boss Blues and Rock (@likeabossbluesandrock), Gastação Infinita (@gastacaoinfinita), Limbo7 (@limbo7official), Quarto D (@quartdod_oficial), Noise Door (@noise_door), Minduim (@bandaminduim), Sheep & Parafina (@sheep_parafina) e Kinho Sucupira (@kinho_sucupira).
+- **Axé, swingueira e pagodão:** Fernanda Pádua (@fernanda_padua), Flávia Mendonça (@flavinhamendonca), Pedro Costa (@soupedrocosta), Beto Kauê (@betokaue), Glauco! (@glaucomesmo), Banda 10 (@banda10oficial) e Praktum (@bandapraktum).
+- **Samba e pagode:** Elaine Augusta (@elaineaugustaoficial), Juana Zanchetta (@sambajuoficial), Grupo Mais Astral (@maisastraloficial), Pele Morena (@pelemorenaoficial), Sambasoul (@sambasoul), SambAdm (@sambadm), Já Gamei (@grupojagamei), Regional da Nair (@regionaldanair), Sol Pessoa (@solpessoa63oficial), Samba K'Gente (@sambakgente_es), Dorkas Nunes (@nunesdorkas), Monique Rocha (@moniquerocha.oficial), Samba Jr. (@sambajroficial), Projeto Feijoada (@projetofeijoada), Grupo Primeira Classe (@grupoprimeiraclasse._), Leq Samba (@leqsambaoficial), Samba Crioulo (@gruposambacrioulo), Projeto Samba de Quintal (@projetosambadequintal), Blacksete (@blackseteoficial), Grupo Pagode e Cia (@pagodeeciaoficial), D'Moleque (@dmolequeoficial), Grupo Curtição (@grupocurticaooficial), Deixa Fluir (@gpdeixafluir), Sem Medida (@gruposemmedida), Grupo Pagolife (@grupopagolife_oficial), Grupo Segredo Nosso (@gruposegredonosso), Pedala Samba (@pedalasamba), Clube do Samba (@clubedosamba.vix), Pura Raiz (@grupopuraraiz) e Chopp Samba (@choppsamba).
+- **MPB, R&B e música independente:** Ada Koffi (@adakoffi_).
+- **Funk:** WC no Beat (@wcnobeat), Matexx (@matexxofc), BeLeite (@beleitedj), DJ 2L de Vila Velha (@2ldevvdj), DJ KN de Vila Velha (@kndevilavelhadj), Bero Costa (@berocostadj), Jefinho Faraó (@jefinhofaraoficial), DJ JV de Vila Velha (@jvdevv), Gustavo O Brabo (@djgustavobrabo), DJ Koreia (@djkoreiaoficial), DJ Lukão (@lukaodj) e Libardi (@libardi.art).
+- **Sertanejo:** Bruno Rosa (@brunorosacantor), Daniel Caon (@danielcaonoficial), Breno & Bernardo (@brenoebernardo.oficial), Luiza Andrade (@luizaandradecantora), Filipe Fantin (@filipefantinoficial), Carlinhos Rocha (@carlinhosrocha), Elias Wagner (@eliaswagnercantor), Larah Mendes (@larahmendescantora), Juliano Couto (@julianocouto_), Michele Freire (@michelefreireoficial), JG Cantor (@jgcantoroficiall), Gabriel Gava (@gabrielgava), Thiago Meirelles (@thiagomeirellescantor), João Pedro & Miguel (@joaopedroemigueloficial) e Tati Azevedo (@tatiazevedooficial).
+- **Forró:** Alemão do Forró (@alemaodoforrooficial).
+
+Banda cover ou tributo (Calibre de Rosas, Morning Glory, Clube Big Beatles, Pink Flaming e afins) entra só como atração de show, da agenda ou do resumão das 12h, nunca como "lançamento". Perfil que não abrir ou não existir mais: anote no resumo do dia para a equipe corrigir e siga sem ele.
+
+**Rodízio da lista ampliada (para caber na economia do plano):** os principais são varridos todo dia; a lista ampliada, um bloco por dia, para que toda ela passe pela rodada das 8h uma vez por semana: segunda, a primeira metade do rock e blues; terça, a segunda metade; quarta, samba e pagode; quinta, axé, swingueira, pagodão e MPB; sexta, sertanejo e forró (pensando no fim de semana); sábado, funk; domingo, só os principais. Achou show de alguém da lista, o item vai para o resumão do dia (4.6) ou para a agenda (4.1).
+
+Vale: lançamento de música ou álbum, clipe, turnê, show no ES, prêmio, festival nacional com artista capixaba.
 
 **Como monitorar (economia do plano, 04/11/2026; raspagem limitada em 26/11/2026):** na rodada das 8h, primeiro por WebSearch no modo standard (juntando 4 ou 5 nomes por consulta com "lançamento", "clipe" ou "show", com o mês e o ano) e pelas páginas oficiais que abrem por leitura automática (site, YouTube, release). Abra o perfil no navegador quando a busca trouxer pista de lançamento, ou para confirmar a data e o crédito de um lançamento já achado (3.7).
 
@@ -205,6 +221,40 @@ Abra pauta 30 dias antes e cubra lançamento de line-up, abertura de venda e sem
 | Novembro | Somos Rock (Shopping Vila Velha); fim da ES Restaurant Week |
 | Dezembro | Boom Rap Festival (Kleber Andrade; 12/dez em 2026) |
 
+### 4.6 O que fazer hoje na Grande Vitória (todo dia, às 12h)
+
+Resumão curto, para o leitor bater o olho na hora do almoço e decidir a tarde e a noite. Decisão do Mário Fernando, 06/12/2026, valendo a partir de segunda-feira, 07/12/2026.
+
+- **Quando:** feito na rodada das 8h e agendado para as **12h do mesmo dia**, todos os dias, inclusive fins de semana e feriados.
+- **Área:** Grande Vitória (Vitória, Vila Velha, Serra, Cariacica, Viana, Guarapari e Fundão). Interior não entra.
+- **Recorte:** só o que acontece da tarde (a partir das 12h) até a noite do dia. Exposição e cinema entram pelo horário de funcionamento ou de sessão.
+- **Chapéu (decisão do Mário Fernando, 06/12/2026):** um convite curto que nomeia o programa principal do dia e o dia da semana, no formato "<programa> na <dia>": "Tango na segunda", "Show na terça", "Samba na quarta", "Cinema na quinta", "Teatro na sexta", "Natal no sábado". O programa é o destaque mais forte do resumo (o que abre a linha fina e a abertura). O chapéu nunca repete o título nem a expressão "o que fazer hoje"; tem de soar como chamada para sair de casa. Sem caixa alta e sem ponto. Na dúvida entre dois programas, vale o que tem data só naquele dia (show, concerto, estreia) sobre o que está em cartaz a semana toda. **Categorias:** 17028, 108.
+- **Palavra-chave:** "o que fazer hoje na Grande Vitória", no início do título, no slug, no 1º parágrafo e em um intertítulo.
+- **Título:** até 60 caracteres, com o dia da semana. Ex.: "O que fazer hoje na Grande Vitória nesta terça (8)".
+- **Abertura** de 25 a 50 palavras com o tom do dia (o destaque mais forte, se é dia de folga ou de semana).
+- **Blocos**, nesta ordem, só os que tiverem itens, com intertítulo `<h4>`: Cinema · Música ao vivo · Teatro e espetáculos · Exposições · Para jantar · Para as crianças.
+- **Cada item em um parágrafo curto** (nunca lista com marcadores, regra da estilo-redacao-next): nome em `<strong>`, travessão, o que é, horário, local com bairro e cidade, preço ou "gratuito". O serviço da seção 5 vale, só que enxuto; o resumão não traz matéria longa de cada item.
+- **Cinema:** filmes em cartaz que vale a pena ver (3 a 5, com o gênero e a classificação), as redes e os shoppings onde passam e as sessões gratuitas do dia (Cinema Sesc Glória, cineclubes). Sem tabela de horários: "os horários estão no site de cada rede".
+- **Música ao vivo:** casas e bares da 3.4 e artistas da 3.5 com show confirmado no perfil oficial ou na bilheteria para aquele dia. É aqui que a lista ampliada de artistas e as casas do Instagram mais rendem.
+- **Para jantar:** 2 a 4 opções com algo específico naquele dia (música ao vivo, menu ou festival gastronômico, noite temática, rodízio do dia), confirmado no site ou no perfil oficial do restaurante, do bar ou do festival (Abrasel-ES e Instituto Panela de Barro também servem). Clientes e parceiros da Next primeiro, com a mesma régua. Restaurante sem nada de especial no dia não entra, e preço só se a casa publicou.
+- **Tabela do NXtab com a programação do dia (decisão do Mário Fernando, 06/12/2026):** todo resumão leva uma peça do NXtab (skill dados-e-graficos-next) com as principais programações, inclusive itens que não ganharam parágrafo no texto.
+  - Modelo `t-retro`, vaga "site", marca "esb", colunas `Horário;Programação;Onde;Entrada` (larguras 3, 6, 6, 4), em ordem de horário; exposição e vila de Natal entram pela faixa de funcionamento ("18h às 22h"). Entrada: "Gratuita", o preço publicado ou "Ingresso" quando a casa vende sem preço divulgado.
+  - Título "Agenda da <dia>", subtítulo com a data e "na Grande Vitória", fonte com as fontes oficiais usadas. Id `o-que-fazer-gv-AAAA-MM-DD`.
+  - Fundo: foto do NX Fotos do destaque do dia (uma busca, regra 4.1.1 da dados-e-graficos-next), diferente da destacada. `"publicar": true`, para sair a versão animada em nxtab.nxte.com.br/esbrasil/.
+  - Conferência do item 5 da dados-e-graficos-next, com `conferencia.json` chaveado pela coluna Programação; horário repetido não é erro.
+  - Entra no texto logo depois da abertura, como iframe em `<figure class="nxtab">`, com altura = `altura_na_pagina` + 10 px.
+  - Miniatura com foto de cada programação: os modelos de tabela do NXtab não têm célula de imagem (só a linha do tempo `i-tempo-fotos` leva foto por marco). Até existir um modelo de tabela com foto, as fotos dos destaques vão no corpo, na largura da coluna, como manda o item de imagens abaixo.
+  - Se a peça falhar, o resumão vai ao ar sem ela, e o resumo registra "peça do NXtab fora: [motivo]".
+- **Mínimo de 6 itens**, com pelo menos 1 de cinema, 1 exposição e 1 gratuito. Dia fraco (segunda, sobretudo) fecha com cinema, exposições em cartaz e jantar. Com menos de 6 itens confirmados, não publique: registre no resumo.
+- **Exposições:** só as que estão abertas naquele dia da semana (confira o dia de folga do museu, em geral segunda) e ainda em cartaz.
+- **Raspagem:** o resumão pode usar a consulta do Firecrawl do dia (3.8) quando ela render mais para ele do que para a agenda de amanhã; nunca faça uma segunda consulta.
+- **Imagem destacada:** foto do destaque mais forte do dia (divulgação oficial ou perfil oficial, seção 7) ou foto de acervo de um ponto da Grande Vitória à noite.
+- **Imagens dentro do post (decisão do Mário Fernando, 06/12/2026):** duas ou três peças no corpo, diferentes da destacada, sempre na largura inteira da coluna (padrão 9.4 da skill-base):
+  1. **Trailer, de preferência:** o trailer oficial de um dos filmes mais importantes em cartaz, incorporado do YouTube no bloco Cinema, logo depois do item do filme. Só canal oficial da distribuidora (Paris Filmes, Warner, Disney, Sony, Universal, Imagem e afins) ou do próprio filme; nunca canal de fã, de agregador ou de imprensa. Formato: `<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">URL do vídeo</div><figcaption>Trailer oficial de "<filme>" – Vídeo: <distribuidora></figcaption></figure>`. Varie o filme de um dia para o outro.
+  2. **Uma ou duas fotos** dos outros destaques (o espaço do show, a vila de Natal, a exposição), na ordem de busca da seção 7, cada uma logo depois do item que ilustra, em `<figure class="wp-block-image size-large aligncenter">` com `<img ... style="width:100%;height:auto">` e legenda em `<figcaption>` com o crédito. Foto de acervo leva "(foto de arquivo)" na legenda.
+  - Sem trailer oficial achado, entram duas ou três fotos. Nunca miniatura, nunca a mesma foto da destacada, nunca foto com menos de 1200 px de largura.
+- 8 a 10 tags, incluindo "o que fazer hoje", "Grande Vitória", "agenda cultural" e as cidades citadas.
+
 ## 5. Serviço (obrigatório em todo evento)
 
 - **Data** com o dia da semana conferido no calendário ("nesta sexta-feira (30)").
@@ -243,7 +293,7 @@ Regra da skill-base, com esta ordem de busca:
 1. Reconferência leve de duplicidade imediatamente antes de publicar (skill-base, seção 4): `listar_publicacoes` do portal 1 desde a primeira conferência e `listar_materias` com `busca` pelo evento, artista ou espaço (todos os estados). Na agenda, repita também a busca por "agenda" (criadas hoje, todos os estados), porque a equipe costuma agendar a dela. As listagens dos itens 1 e 2 da seção 2 e o WebSearch não se repetem.
 2. `prompt_do_nxfeed` e depois `criar_materia` com todos os campos (título, linha fina, chapéu, autor "Redação", texto, palavra-chave, título SEO, meta, slug, tags, categorias da seção 4 e imagem). Nunca Destaques.
 3. Nota SEO pela skill-base (meta 85).
-4. Publique direto no portal ES Brasil, uma de cada vez. Matérias da rodada: a primeira "agora" e as seguintes de 15 em 15 minutos. **Agenda:** agendada para as 6h do dia a que se refere (campo `quando`, horário de Brasília).
+4. Publique direto no portal ES Brasil, uma de cada vez. Matérias da rodada: a primeira "agora" e as seguintes de 15 em 15 minutos. **Agenda:** agendada para as 6h do dia a que se refere (campo `quando`, horário de Brasília). **Resumão "O que fazer hoje":** agendado para as 12h do mesmo dia; se a rodada das 8h atrasar e passar das 12h, publique na hora.
 
 ## 9. Resumo
 
@@ -251,7 +301,8 @@ Avisos da skill-base. Título do resumo: **"Diversão e Arte ES Brasil · DD/MM 
 
 Parte própria do resumo:
 - publicadas: tipo (agenda, estreias, anúncio, música capixaba), título, cidade, fonte oficial, parceiro (sim/não), nota SEO, imagem (real / divulgação / IA / sem imagem), horário e link no ar (ou agendado);
-- meta do dia (na rodada das 14h): quantas das 5 saíram e o motivo do que faltou;
+- meta do dia (na rodada das 14h): quantas das 6 saíram e o motivo do que faltou;
+- resumão "O que fazer hoje" (rodada das 8h): título, número de itens por bloco e horário agendado, ou "não feito" com o motivo (em destaque);
 - agenda: feita pela rotina (dia a que se refere, título, número de itens e horário em que vai ao ar, para a conferência da Thamiris), feita pela equipe ou não feita (menos de 6 itens, em destaque);
 - eventos achados só em pista, sem confirmação oficial;
 - fontes da base que não abriram ou parecem desativadas (para a equipe atualizar a planilha);
