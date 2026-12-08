@@ -1,6 +1,6 @@
 ---
 name: "diversao-e-arte-esbrasil"
-description: "Rotina diária de Diversão e Arte da ES Brasil: agenda cultural, resumão \"O que fazer hoje na Grande Vitória\" às 12h, estreias de cinema, shows, teatro, exposições e música capixaba, apuradas na base de fontes da editoria e publicadas direto, com raspagem e fotos de Instagram/Facebook oficiais liberadas. Use quando pedirem a rodada de Diversão e Arte."
+description: "Rotina diária de Diversão e Arte da ES Brasil: agenda cultural, resumão às 12h, estreias, shows e música capixaba, com tratamento obrigatório de toda foto real."
 ---
 
 # Rotina diária de Diversão e Arte — ES Brasil
@@ -21,7 +21,7 @@ Descubra a rodada pela hora atual.
 
 | Rodada | O que faz | Teto |
 |---|---|---|
-| **8h** (manhã) | **Primeiro, o resumão "O que fazer hoje na Grande Vitória" (seção 4.6), agendado para as 12h do mesmo dia, todos os dias.** Depois, anúncios novos: shows e espetáculos que abriram venda, line-ups de festivais, exposições que abrem na semana, lançamentos de artistas capixabas. **Às quintas**, também a matéria de estreias da semana nos cinemas (seção 4.2). | 4 |
+| **8h** (manhã) | **Primeiro, tirar da home o resumão do dia anterior (retirar a categoria 17028 e manter a 108, seção 4.6). Em seguida, o resumão "O que fazer hoje na Grande Vitória" (seção 4.6) do dia, agendado para as 12h do mesmo dia, todos os dias.** Depois, anúncios novos: shows e espetáculos que abriram venda, line-ups de festivais, exposições que abrem na semana, lançamentos de artistas capixabas. **Às quintas**, também a matéria de estreias da semana nos cinemas (seção 4.2). | 4 |
 | **14h** (tarde) | Agenda cultural de amanhã (seção 4.1; a partir de 30/11/2026 é só da rotina, todos os dias), agendada para as 6h do dia seguinte. **Às sextas**, as agendas de sábado e de domingo. Mais 1 matéria de serviço (teatro, exposição, festival do interior, gastronomia) para completar a meta do dia. | 4 |
 
 - Meta do dia: 6 matérias somando as duas rodadas, incluindo a agenda e o resumão das 12h. Teto do dia: 8. Mais vale uma matéria forte que duas fracas.
@@ -225,12 +225,21 @@ Abra pauta 30 dias antes e cubra lançamento de line-up, abertura de venda e sem
 
 Resumão curto, para o leitor bater o olho na hora do almoço e decidir a tarde e a noite. Decisão do Mário Fernando, 06/12/2026, valendo a partir de segunda-feira, 07/12/2026.
 
-- **Quando:** feito na rodada das 8h e agendado para as **12h do mesmo dia**, todos os dias, inclusive fins de semana e feriados.
+- **Quando:** feito na rodada das 8h **do próprio dia** (nunca antes, nem em domingo para a segunda) e agendado para as **12h do mesmo dia**, todos os dias, inclusive fins de semana e feriados.
+- **Saída da home (decisão do Mário Fernando, 08/12/2026, testada na edição de 07/12):** o bloco "Diversão e arte" da home puxa as 3 matérias mais recentes da categoria 17028. Para o resumão não envelhecer na home, **a primeira ação da rodada das 8h é tirar a categoria 17028 do resumão do dia anterior, mantendo a 108 (Agenda)**: `editar_materia` com `categorias` só com 108, depois `conferir_publicacao` e `atualizar_no_wordpress` (confirmação dupla), sem post nas redes. A matéria continua no ar, na Agenda e na busca. Se a edição do dia anterior não tiver saído, não mexa. Depois de enviar, confira na home que o bloco não mostra mais o dia anterior (a home pode demorar alguns minutos para refletir). **Página fixa de SEO (decisão de 08/12/2026):** existe um post fixo "O que fazer hoje na Grande Vitória: agenda atualizada todo dia" (NX Feed 285218, WordPress post 426527, endereço /o-que-fazer-grande-vitoria/, categorias 17028 e 108, agendado para 09/12/2026 às 07h). Depois de criar o resumão do dia, atualize esse post fixo com o mesmo conteúdo do dia (`editar_materia` com `versao`, `conferir_publicacao` tipo atualizar e `atualizar_no_wordpress`, confirmação dupla, sem post nas redes) e linke-o no fim do resumão do dia. Não retire a 17028 do post fixo; só do resumão diário, como descrito acima.
 - **Área:** Grande Vitória (Vitória, Vila Velha, Serra, Cariacica, Viana, Guarapari e Fundão). Interior não entra.
 - **Recorte:** só o que acontece da tarde (a partir das 12h) até a noite do dia. Exposição e cinema entram pelo horário de funcionamento ou de sessão.
 - **Chapéu (decisão do Mário Fernando, 06/12/2026):** um convite curto que nomeia o programa principal do dia e o dia da semana, no formato "<programa> na <dia>": "Tango na segunda", "Show na terça", "Samba na quarta", "Cinema na quinta", "Teatro na sexta", "Natal no sábado". O programa é o destaque mais forte do resumo (o que abre a linha fina e a abertura). O chapéu nunca repete o título nem a expressão "o que fazer hoje"; tem de soar como chamada para sair de casa. Sem caixa alta e sem ponto. Na dúvida entre dois programas, vale o que tem data só naquele dia (show, concerto, estreia) sobre o que está em cartaz a semana toda. **Categorias:** 17028, 108.
-- **Palavra-chave:** "o que fazer hoje na Grande Vitória", no início do título, no slug, no 1º parágrafo e em um intertítulo.
-- **Título:** até 60 caracteres, com o dia da semana. Ex.: "O que fazer hoje na Grande Vitória nesta terça (8)".
+- **Palavra-chave:** "o que fazer hoje" (SEO, slug, 1º parágrafo e um intertítulo). Ela fica só no SEO e no texto, nunca no título da matéria.
+- **Título (decisão do Mário Fernando, 08/12/2026):** o título do resumão não pode ser repetitivo nem "chato". Até 60 caracteres, sem a palavra "hoje", sem caixa alta, sempre com o dia da semana e o número do dia ("segunda (7)") e o destaque mais forte do dia. Gire a fórmula entre estas, sem repetir a mesma duas edições seguidas:
+  - **Pergunta:** "Terça (8) sem plano? Jon Secada, cinema e vilas de Natal".
+  - **Ordem (CTA):** "Reserve a quarta (9): jazz de Natal, cinema grátis e vilas".
+  - **Destaque com o dia:** "Sábado (12): Natal na Prainha, samba grátis e feira".
+  - **Gratuidade:** "De graça na sexta (11): cinema, concerto e vilas de Natal".
+  - **Urgência, só quando for verdade** (último dia, noite única): "Última noite: Jon Secada canta em Goiabeiras na terça (8)".
+  O clickbait é agressivo na curiosidade e na chamada, mas honesto: o título só promete o que o texto entrega (nome do show, grátis só se for grátis). Nunca "você não vai acreditar" nem promessa vaga.
+- **Linha fina:** o resumo dos destaques seguido de uma chamada para ação curta depois de dois-pontos: "…: veja horários e escolha o seu", "…: veja horários e reserve a noite", "…: veja o que cabe no seu roteiro". Varie a chamada.
+- **SEO do resumão:** título SEO começa por "O que fazer hoje em Vitória (dd/mm): <dois destaques>", com a data entre parênteses, para o "hoje" não ficar errado no dia seguinte (o verificador do NX Feed avisa do "hoje", é a troca aceita pela busca da palavra-chave; sem ela a nota cai de 91 para 83). Descrição começa por "O que fazer hoje na Grande Vitória, <dia> (dd/mm):" e termina com "Veja horários.". Slug com o dia, como "o-que-fazer-hoje-grande-vitoria-terca-8".
 - **Abertura** de 25 a 50 palavras com o tom do dia (o destaque mais forte, se é dia de folga ou de semana).
 - **Blocos**, nesta ordem, só os que tiverem itens, com intertítulo `<h4>`: Cinema · Música ao vivo · Teatro e espetáculos · Exposições · Para jantar · Para as crianças.
 - **Cada item em um parágrafo curto** (nunca lista com marcadores, regra da estilo-redacao-next): nome em `<strong>`, travessão, o que é, horário, local com bairro e cidade, preço ou "gratuito". O serviço da seção 5 vale, só que enxuto; o resumão não traz matéria longa de cada item.
@@ -253,6 +262,7 @@ Resumão curto, para o leitor bater o olho na hora do almoço e decidir a tarde 
   1. **Trailer, de preferência:** o trailer oficial de um dos filmes mais importantes em cartaz, incorporado do YouTube no bloco Cinema, logo depois do item do filme. Só canal oficial da distribuidora (Paris Filmes, Warner, Disney, Sony, Universal, Imagem e afins) ou do próprio filme; nunca canal de fã, de agregador ou de imprensa. Formato: `<figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">URL do vídeo</div><figcaption>Trailer oficial de "<filme>" – Vídeo: <distribuidora></figcaption></figure>`. Varie o filme de um dia para o outro.
   2. **Uma ou duas fotos** dos outros destaques (o espaço do show, a vila de Natal, a exposição), na ordem de busca da seção 7, cada uma logo depois do item que ilustra, em `<figure class="wp-block-image size-large aligncenter">` com `<img ... style="width:100%;height:auto">` e legenda em `<figcaption>` com o crédito. Foto de acervo leva "(foto de arquivo)" na legenda.
   - Sem trailer oficial achado, entram duas ou três fotos. Nunca miniatura, nunca a mesma foto da destacada, nunca foto com menos de 1200 px de largura.
+  - **Toda foto do corpo passa pelo tratamento (correção de 07/12/2026, decisão do Mário Fernando).** Carregue a `tratamento-fotos-next` e siga a 9.3 da skill-base para cada foto real do texto, não só para a destacada. Passo a passo: pegue o id `pt...` no `buscar` do NX Fotos (colar o ULID do endereço do CDN em `q` devolve o item), baixe o original com `link_do_original`, trate com `--marca esbrasil --origem nxfotos --palavras <tags da foto> --largura 2400 --sufixo`, suba com `pedir_link_de_envio` (`tratamento="nao"`) + `curl -T` e use a URL do Studio no `<img>`. É proibido deixar no HTML o endereço `cdn.nxfotos.com.br/...@w1600.webp`: é a versão reduzida e crua do banco. Foto de prefeitura, de agência ou do Studio que já veio tratada segue a seção 5 da `tratamento-fotos-next` (marca ou `--origem`), nunca é pulada sem registro.
 - 8 a 10 tags, incluindo "o que fazer hoje", "Grande Vitória", "agenda cultural" e as cidades citadas.
 
 ## 5. Serviço (obrigatório em todo evento)
@@ -284,6 +294,7 @@ Regra da skill-base, com esta ordem de busca:
 4. divulgação oficial com crédito: site do evento, do espaço, da produtora, da distribuidora do filme ou release do artista ("Divulgação/<dono>");
 5. imagem por IA, só com cena genérica (palco com luzes, plateia de costas, sala de cinema vazia, mesa posta), nunca o artista.
 
+- **Tratamento (toda foto real, destacada e do corpo; correção de 07/12/2026):** nenhuma foto real vai ao ar crua. A imagem destacada também segue o passo a passo da 9.3 da skill-base com `tratamento="nao"` depois de tratada: enquanto o NX Feed estiver em "modo observação" (o histórico da matéria mostra "trataria a imagem, mas publicou a original"), `tratamento="auto"` NÃO trata nada. Antes de atualizar ou agendar, confira com `ver_materia` que `imagens_no_texto` não traz `cdn.nxfotos.com.br` e que a destacada tem sufixo `-nxt1`/`-nxm1` (ou foi tratada no script).
 - **Agenda:** foto da atração principal do dia (divulgação oficial) ou foto de acervo do espaço.
 - **Estreias:** imagem oficial de divulgação do filme mais forte da semana, com crédito da distribuidora.
 - Foto do Instagram ou Facebook **oficial** do próprio espaço, casa, festival, artista ou evento (nunca de perfil de fã, agregador ou imprensa): pode usar, com crédito "Instagram/<nome do perfil>" ou "Facebook/<nome do perfil>" (decisão de Mário Fernando, 02/12/2026, igual à `atualizacao-mapas-destinos-es`). Sem foto boa ali, use a divulgação oficial do site, do release ou da bilheteria.
@@ -302,10 +313,11 @@ Avisos da skill-base. Título do resumo: **"Diversão e Arte ES Brasil · DD/MM 
 Parte própria do resumo:
 - publicadas: tipo (agenda, estreias, anúncio, música capixaba), título, cidade, fonte oficial, parceiro (sim/não), nota SEO, imagem (real / divulgação / IA / sem imagem), horário e link no ar (ou agendado);
 - meta do dia (na rodada das 14h): quantas das 6 saíram e o motivo do que faltou;
-- resumão "O que fazer hoje" (rodada das 8h): título, número de itens por bloco e horário agendado, ou "não feito" com o motivo (em destaque);
+- resumão "O que fazer hoje" (rodada das 8h): título, número de itens por bloco e horário agendado, ou "não feito" com o motivo (em destaque); e a saída da home do resumão do dia anterior (feita, ou "não havia edição anterior no ar", ou o motivo de não ter saído);
 - agenda: feita pela rotina (dia a que se refere, título, número de itens e horário em que vai ao ar, para a conferência da Thamiris), feita pela equipe ou não feita (menos de 6 itens, em destaque);
 - eventos achados só em pista, sem confirmação oficial;
 - fontes da base que não abriram ou parecem desativadas (para a equipe atualizar a planilha);
+- fotos: para cada foto real (destacada e do corpo), "tratada (tipo e ajustes)", "mantida (motivo)" ou "sem tratamento (motivo)" em Pendências; nunca omitir;
 - raspagem (só na rodada das 14h): qual foi a consulta do dia, créditos gastos e saldo, pela seção 6 da `raspagem-web-next` (crédito esgotado: aviso da seção 5 dela). Na rodada das 8h: "sem raspagem".
 
 Rodada sem novidade termina com "Sem fato novo nesta rodada", sem notificação.
