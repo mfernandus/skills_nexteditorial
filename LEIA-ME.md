@@ -33,7 +33,7 @@ Esta pasta é cópia de consulta e backup: editar um arquivo aqui não altera a 
 
 ## 01 Editorial / 02 Acervo e republicação
 
-- **acervo-comunhao** — Uma vez por dia, adapta uma matéria do acervo da Comunhão (NEIA, de 1997 até 4 meses atrás), atualiza pessoas, cargos, dados e fatos datados e agenda para as 22h, nos Destaques até as 12h.
+- **acervo-comunhao** — Uma vez por dia, adapta uma matéria do acervo da Comunhão, atualiza dados e agenda para as 22h, nos Destaques até as 12h.
 - **acervo-esbrasil** — Uma vez por dia, adapta uma matéria atemporal do acervo da **ES Brasil**, da Revista SAMP e do site esbrasil.com.br, atualiza dados e agenda para as 22h.
 - **artigos-acervo-comunhao** — Rotina diária que republica às 8h, no site da Comunhão, um texto autoral assinado do acervo (artigo, opinião ou gestão que não seja repercussão de factual), com in memoriam, data original, nota de contexto, regras de rejeição e story enviado para revisão da Joviana e do Mário.
 - **artigos-acervo-esbrasil** — Rotina diária que republica às 8h, no site da **ES Brasil**, um texto autoral assinado do acervo (artigo, opinião ou gestão que não seja repercussão de factual), com in memoriam, data original, nota de contexto, regras de rejeição e story enviado para revisão da Joviana e do Mário.

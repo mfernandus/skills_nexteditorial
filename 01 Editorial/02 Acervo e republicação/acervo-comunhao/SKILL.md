@@ -1,6 +1,6 @@
 ---
 name: "acervo-comunhao"
-description: "Uma vez por dia, adapta uma matéria do acervo da Comunhão (NEIA, de 1997 até 4 meses atrás), atualiza pessoas, cargos, dados e fatos datados e agenda para as 22h, nos Destaques até as 12h."
+description: "Uma vez por dia, adapta uma matéria do acervo da Comunhão, atualiza dados e agenda para as 22h, nos Destaques até as 12h."
 ---
 
 # Acervo Comunhão — matérias do acervo atualizadas
@@ -153,8 +153,9 @@ Toda citação bíblica no texto do repórter sai **sempre na NTLH** (Nova Tradu
 
 - **Título:** o original, mantido. Só corrija caixa alta e erro de digitação. O título SEO (até 60 caracteres) pode ser diferente. Exceção: em entrevista cujo título impresso é só o nome do entrevistado, use o nome seguido de dois-pontos e de uma frase dita por ele na própria entrevista, entre aspas (ex.: Ronaldo Lidório: "A Palavra de Deus é supracultural"); registre no resumo.
 - **Linha fina:** a original (a primeira frase, se ela tiver mais de uma; a segunda pode abrir o texto); se não houver, uma frase de até 25 palavras.
-- **Chapéu:** a editoria ou a chave da editoria, em maiúsculas, até duas palavras. Use o nome da subeditoria quando ele for mais preciso que o da editoria. Exemplos: VIDA CRISTÃ, ORAÇÃO, FAMÍLIA, CASAIS, FILHOS, MISSÕES, IGREJA PERSEGUIDA, IGREJA, LIDERANÇA, ESPECIAL, ENTREVISTA, COMPORTAMENTO, EDUCAÇÃO.
-- **Abertura:** o primeiro parágrafo retoma o assunto do título (é o trecho que o Google e o Discover mais leem). Pode ajustar a primeira frase do original para isso, sem mudar o sentido.
+- **Chapéu:** fixo, "Acervo Comunhão" (sem caixa alta), em todas as matérias da rotina, no lugar da editoria. A editoria fica nas categorias e nas tags (decisão de 08/12/2026, que substitui a de 28/10/2026 de usar a editoria como chapéu). Não existe categoria própria de acervo: nunca crie nem use categoria ou subcategoria de acervo; a categoria e o SEO são sempre os da editoria do assunto da matéria (decisão do Mário Fernando, 08/12/2026). A marcação do acervo fica só no chapéu fixo, no aviso no topo, na frase de republicação e na tag "Acervo Comunhão". Não existe categoria própria de acervo: a categoria e o SEO seguem sempre a editoria do assunto, e o acervo se marca só pelo chapéu, pelo aviso no topo, pela frase de republicação e pela tag (decisão de 08/12/2026). O título original continua mantido.
+- **Aviso no topo:** uma linha em itálico (`<p><em>`), antes do lide: "Matéria publicada na edição nº [X] da Revista Comunhão, em [mês] de [ano], com dados atualizados ao fim do texto." Site: "Matéria publicada em comunhao.com.br em [dia] de [mês] de [ano], com dados atualizados ao fim do texto." Só mês e ano na revista (decisão de 08/12/2026).
+- **Abertura:** o primeiro parágrafo do texto, logo depois do aviso, retoma o assunto do título (é o trecho que o Google e o Discover mais leem). Pode ajustar a primeira frase do original para isso, sem mudar o sentido.
 - **Estrutura:** a do original. Entrevista continua pergunta e resposta (pergunta em negrito). Reportagem mantém a ordem dos argumentos. Intertítulos em `<h4>`, **no máximo a cada 300 palavras**: se o original tiver trechos maiores sem intertítulo, crie intertítulos curtos tirados do próprio texto, e use a palavra-chave em pelo menos um deles.
 - **Tamanho:** o do original, até cerca de 1.800 palavras no corpo. Acima disso, condense repetições, exemplos redundantes e citações longas (com [...]) sem perder argumento, fala ou dado. Registre o corte no resumo. **Nunca divida a matéria em partes nem use "continua no próximo post"** (decisão de 02/11/2026).
 - **Assinatura no NX Feed:** "Redação". O nome do autor original vai no crédito do bloco final.
