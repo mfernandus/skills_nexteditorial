@@ -1,6 +1,6 @@
 ---
 name: "acervo-esbrasil"
-description: "Uma vez por dia, adapta uma matéria atemporal do acervo da ES Brasil, da Revista SAMP e do site esbrasil.com.br (NEIA, até 4 meses atrás), atualiza pessoas, cargos, dados e fatos datados e agenda para as 22h, nos Destaques até as 12h."
+description: "Uma vez por dia, adapta uma matéria atemporal do acervo da ES Brasil, da Revista SAMP e do site esbrasil.com.br, atualiza dados e agenda para as 22h."
 ---
 
 # Acervo ES Brasil — matérias do acervo atualizadas
@@ -16,7 +16,7 @@ Responda sempre em português do Brasil. Execução automática: não faça perg
 **Carregue antes a skill `padrao-publicacao-next`.** Ela traz as regras comuns da casa: pautas proibidas (2.1, vale acima de tudo), matéria agendada (2.2, vale acima de tudo), cuidados com o NX Feed (3), duplicidade (4), fontes (5), direitos autorais (6), SEO (8), imagem destacada (9) e avisos (10). Onde as duas divergirem, vale esta skill nestes pontos, decididos pelo Mário Fernando:
 
 - **Agendada para as 22h, com Destaques até as 12h** do dia seguinte, e depois só na categoria dela (seção 9; decisão de 02/11/2026 para as matérias do acervo).
-- **Título original mantido** (seção 6).
+- **Título e linha fina sem marca de presente quando o conteúdo é da época; título original mantido só quando vale hoje** (seção 7; decisão de 08/12/2026, que muda a regra anterior de manter sempre o título original).
 - **Crédito ao jornalista original, aviso de republicação e rodapé de origem** no lugar do "Com informações de" (seção 6).
 - **Até três links externos**, todos na Nota da Redação, para as fontes dos dados atualizados.
 - **Despublicação das versões antigas duplicadas** (seção 10).
@@ -114,6 +114,7 @@ Imigração italiana no ES (21/2) · Dia Mundial da Saúde (7/4) · Dia das Mãe
 - Tema sensível que pede tratamento atual e revisão humana: suicídio, automutilação, transtornos alimentares, abuso, aborto, gravidez na adolescência, violência.
 - Matéria cujo fato principal foi superado (evento com data, campanha de um ano, lançamento, inauguração, ranking anual, resultado).
 - Matéria presa a um contexto que passou (pandemia, eleição, Copa, crise de um ano) sem argumento que se sustente fora dele.
+- **Comportamento e Gestão (geração, consumo, tecnologia, trabalho):** só entra se a conclusão se sustenta com dado atual (6.3). Se o centro do texto é pesquisa, geração ou retrato da época, a matéria vira "como era": ano no título e na linha fina, e a Nota da Redação diz o que mudou (e o que a pesquisa da época já não mede). Se nem assim se sustenta, fica de fora (decisão de 08/12/2026).
 - Retrospectiva, balanço do ano e matéria comemorativa da própria revista.
 - Original com mais de 3.000 palavras que não dá para condensar sem perder argumento: escolha outra (a matéria nunca é dividida em partes).
 - Obituário e cobertura de enterro.
@@ -133,11 +134,11 @@ Candidatas achadas na varredura inicial, ainda não lidas a fundo (a não ser qu
 
 ## 4. Duplicidade
 
-As matérias da rotina se reconhecem por três marcas: o título original mantido, a tag "Acervo ES Brasil" e a frase de republicação no pé do texto ("É uma republicação do acervo ES Brasil." ou "É uma republicação do acervo da Next Editorial.").
+As matérias da rotina se reconhecem por quatro marcas: o chapéu "Acervo ES Brasil", o aviso em itálico no topo, a tag "Acervo ES Brasil" e a frase de republicação no pé do texto ("É uma republicação do acervo ES Brasil." ou "É uma republicação do acervo da Next Editorial.").
 
 Antes de escrever e de novo antes de agendar:
 
-1. **Rotina e NX Feed:** `listar_materias` com `busca` pelo título original (e por uma palavra forte dele), todos os estados, últimos 365 dias, formato compacto; rascunhos sem filtro de portal. Para ver as matérias recentes da rotina: `listar_materias` com `portal` 1, `estado` agendado e depois publicado, `autor` "Redação", últimos 30 dias, formato compacto, e confira com `ver_materia` as que têm a tag e a frase de republicação. A mesma matéria original nunca é adaptada duas vezes. Confira também a tag "Acervo de Artigos" (rotina `artigos-acervo-esbrasil`): o mesmo texto não vai para as duas.
+1. **Rotina e NX Feed:** `listar_materias` com `busca` pelo título original (e por uma palavra forte dele), todos os estados, últimos 365 dias, formato compacto; rascunhos sem filtro de portal. Para ver as matérias recentes da rotina: `listar_materias` com `portal` 1, `estado` agendado e depois publicado, `autor` "Redação", últimos 30 dias, formato compacto, e confira com `ver_materia` as que têm a tag e a frase de republicação. A mesma matéria original nunca é adaptada duas vezes. O título publicado pode ser diferente do original (seção 7): para reconhecer a matéria, use a tag, o chapéu e a linha "Título original" do bloco final. Confira também a tag "Acervo de Artigos" (rotina `artigos-acervo-esbrasil`): o mesmo texto não vai para as duas.
 2. **Site, na NEIA:** `search-content` na fonte do portal pelo título original e pelo tema central, com a pessoa principal quando houver.
 3. **Site, na web:** WebSearch `site:esbrasil.com.br "<título original>"` e `site:esbrasil.com.br <tema> <pessoa>`.
 
@@ -204,10 +205,11 @@ Toda orientação de saúde é conferida antes de ir ao ar. **Na dúvida, troque
 
 ## 7. Formato da matéria
 
-- **Título:** o original, mantido. Só corrija caixa alta e erro de digitação. O título SEO (até 60 caracteres) pode ser diferente. Exceção: em entrevista cujo título impresso é só o nome do entrevistado, use o nome seguido de dois-pontos e de uma frase dita por ele na própria entrevista, entre aspas; registre no resumo.
-- **Linha fina:** a original (a primeira frase, se ela tiver mais de uma); se não houver, uma frase de até 25 palavras.
-- **Chapéu:** a chave do tema, em maiúsculas, até duas palavras. Exemplos: GESTÃO, CARREIRA, LIDERANÇA, EMPRESA FAMILIAR, SAÚDE, SONO, SAÚDE MENTAL, FAMÍLIA, FILHOS, HISTÓRIA CAPIXABA, IMIGRAÇÃO, IDENTIDADE CAPIXABA, HISTÓRIA, BELEZA, PELE, CABELOS, ALIMENTAÇÃO, NUTRIÇÃO, COMPORTAMENTO.
-- **Abertura:** o primeiro parágrafo retoma o assunto do título (é o trecho que o Google e o Discover mais leem). Pode ajustar a primeira frase do original para isso, sem mudar o sentido.
+- **Título:** o do original quando ele vale hoje (história, orientação de saúde conferida, conceito que não envelhece). Só corrija caixa alta e erro de digitação. **Teste de presente (decisão de 08/12/2026):** o título ou a linha fina dizem "hoje", "de hoje", "atual", "agora", "os jovens de...", ou apresentam pesquisa, geração, tendência, dado ou ranking da época como retrato do presente? Se sim, reescreva no passado e com o ano, fiel ao texto e sem exagero (ex.: "Carreira do jovem de hoje é experimentar a vida" vira "Em 2018, jovens já trocavam bens por experiências"). O título original vai sempre registrado no bloco final. O título SEO (até 60 caracteres) pode ser diferente. Exceção: em entrevista cujo título impresso é só o nome do entrevistado, use o nome seguido de dois-pontos e de uma frase dita por ele na própria entrevista, entre aspas; registre no resumo.
+- **Linha fina:** a original (a primeira frase, se ela tiver mais de uma); se não houver, uma frase de até 25 palavras. Quando o título passou pelo teste de presente, a linha fina também sai do presente: verbos no passado e o ano da publicação original (ex.: "Em 2018, o objetivo de pessoas entre 18 e 34 anos era...").
+- **Chapéu:** fixo, "Acervo ES Brasil" (sem caixa alta), em todas as matérias da rotina, no lugar do tema. O tema fica nas categorias e nas tags (decisão de 08/12/2026). Não existe categoria própria de acervo: nunca crie nem use categoria ou subcategoria de acervo; a categoria e o SEO são sempre os da editoria do assunto da matéria (decisão do Mário Fernando, 08/12/2026). A marcação do acervo fica só no chapéu fixo, no aviso no topo, na frase de republicação e na tag "Acervo ES Brasil". Não existe categoria própria de acervo: a categoria e o SEO seguem sempre a editoria do assunto, e o acervo se marca só pelo chapéu, pelo aviso no topo, pela frase de republicação e pela tag (decisão de 08/12/2026).
+- **Aviso no topo:** uma linha em itálico (`<p><em>`), antes do lide, com **ES Brasil** em negrito: "Reportagem publicada na edição nº [X] da <strong>ES Brasil</strong>, em [mês] de [ano], com dados atualizados ao fim do texto." Entrevista: "Entrevista publicada...". SAMP: "...na edição nº [X] da Revista SAMP, do acervo da Next Editorial, em...". Site: "...no site da <strong>ES Brasil</strong> em [dia] de [mês] de [ano]...". Só mês e ano na revista (seção 2) (decisão de 08/12/2026).
+- **Abertura:** o primeiro parágrafo do texto, logo depois do aviso, retoma o assunto do título (é o trecho que o Google e o Discover mais leem). Pode ajustar a primeira frase do original para isso, sem mudar o sentido.
 - **Estrutura:** a do original. Entrevista continua pergunta e resposta (pergunta em negrito). Reportagem mantém a ordem dos argumentos. Intertítulos em `<h4>`, **no máximo a cada 300 palavras**: se o original tiver trechos maiores sem intertítulo, crie intertítulos curtos tirados do próprio texto, com a palavra-chave em pelo menos um deles. Listas em `<ul>`.
 - Depois do 2º parágrafo: `[sc name="leia_mais" categoria="<slug da categoria mais específica gravada>" num_posts="2" ][/sc]` (a filha, se houver; se só a mãe foi gravada, o slug da mãe, por exemplo `cotidiano`).
 - **Tamanho:** o do original, até cerca de 1.800 palavras no corpo. Acima disso, condense repetições, exemplos redundantes e citações longas (com [...]) sem perder argumento, fala ou dado. Registre o corte no resumo. **Nunca divida a matéria em partes nem use "continua no próximo post".**
@@ -223,6 +225,7 @@ Toda orientação de saúde é conferida antes de ir ao ar. **Na dúvida, troque
    - Revista **ES Brasil** → "Conteúdo adaptado da edição nº [X] da Revista ES Brasil. Publicação original: [mês] de [ano]."
    - Revista SAMP → "Conteúdo adaptado da edição nº [X] da Revista SAMP, do acervo da Next Editorial. Publicação original: [mês] de [ano]."
    - Site → "Conteúdo adaptado de esbrasil.com.br (post nº [N]). Publicação original: [dia] de [mês] de [ano]."
+   - Título reescrito pelo teste de presente (seção 7): acrescente ao fim da origem "Título original: [título impresso]."
 
 "ES Brasil" vai em negrito (`<strong>`) no bloco final.
 
@@ -278,19 +281,11 @@ Pelo padrão (seção 8), com `prompt_do_nxfeed` (tipo seo) depois de `criar_mat
 Pelo padrão (seção 9): você escolhe e grava sozinho, olhando as fotos antes. Ordem de busca nesta rotina:
 
 1. Foto do acervo da casa da pessoa, do lugar ou do tema (`buscar_imagens` recomendadas, NX Fotos e imagem destacada de posts antigos do site que a NEIA traz em `featured_image`, quando o autor e a fonte forem da casa).
-2. História: foto histórica de acervo público com crédito (Arquivo Público do Estado, prefeitura, Iphan, acervos universitários como o Acervus/Ufes) ou divulgação oficial do lugar.
+2. História: foto histórica de acervo público com crédito (Arquivo Público do Estado, prefeitura, Iphan) ou divulgação oficial do lugar.
 3. Divulgação oficial com crédito.
 4. Imagem por IA (padrão 9.1), nunca de procedimento, remédio, rosto de personagem ou lugar reconhecível.
 
 **As fotos da revista impressa não se reaproveitam:** na SAMP e na **ES Brasil** muitas vêm de banco pago (Shutterstock e semelhantes), com licença só para a edição. Foto antiga da casa: "foto de arquivo" na descrição. Pessoa citada no título: foto dela, de preferência com 1.200 px ou mais; menor que isso é aceita, mas vai para as pendências. Imagem de post antigo sem fonte e autor conhecidos não entra.
-
-**Imagem sempre horizontal na destacada (correção de 03/12/2026):** antes de gravar com `definir_imagem_destacada`, confira o enquadramento da foto escolhida — a destacada é sempre deitada (idealmente 1.200 px ou mais de largura, seção SEO). Uma foto em pé do próprio acervo da casa não é descartada: recorte-a para um enquadramento horizontal que ainda mostre bem o assunto (ex.: cortar sobras de céu ou de chão de uma escadaria, uma fachada ou um monumento) em vez de gravá-la vertical ou espichada. Foi o que aconteceu na matéria "Maria Ortiz: a heroína que enfrentou os holandeses em 1625" (recapturada e corrigida em 03/12/2026, a pedido do Mário Fernando): a foto da Escadaria Maria Ortiz tinha sido gravada vertical (901×1600) e foi recortada para horizontal (1200×932, mantendo escadas, balaustrada e placa) antes de regravar.
-
-**Memória capixaba, lugares antigos e endereços com história (regra de 03/12/2026, a pedido do Mário Fernando):** para o tema "História capixaba" e para qualquer matéria sobre memória capixaba, lugar antigo ou endereço com história (ladeiras, prédios, bairros, ruas, monumentos), antes de fechar a imagem:
-
-- **Busque sempre uma foto antiga de acervo público** do próprio lugar ou episódio (item 2 da ordem acima), mesmo quando já exista uma foto atual boa do acervo da casa — Arquivo Público do Estado do ES, prefeituras, Iphan, acervos de universidades (ex.: Acervus/Ufes), Instituto Jones dos Santos Neves. Se achar uma imagem de época diretamente ligada ao fato (o mesmo local, o mesmo prédio, o mesmo episódio), use-a no corpo do texto como ilustração histórica, com crédito completo (coleção/acervo, instituição) — mesmo quando a destacada continuar sendo uma foto atual da casa.
-- **Confira a licença antes de usar:** acervo público costuma vir com uma licença Creative Commons (ex.: CC BY, CC BY-NC-ND). Registre a licença encontrada no resumo da rotina; se for "NC" (não comercial) ou "ND" (sem obras derivadas), publique a imagem sem recortar nem retocar (só redimensionar) e sinalize a licença no resumo para o Mário decidir se mantém.
-- **Produza um gráfico alusivo no NXtab** com a cronologia ou os principais fatos do tema (datas, nomes, números), mesmo quando a matéria não tiver "dados" no sentido de `dados-e-graficos-next` — para uma história com fatos ordenados no tempo, use o modelo `i-tempo-pictos` (ou `i-tempo-fotos` quando houver fotos de época para cada marco), vaga "larga", na paleta da ES Brasil, com fonte (Arquivo Público, historiador, instituição) e insira no corpo do texto (`trocar_trecho`), de preferência perto do início. Siga `dados-e-graficos-next` para gerar a peça.
 
 ## 9. Agendamento às 22h, com Destaques
 
