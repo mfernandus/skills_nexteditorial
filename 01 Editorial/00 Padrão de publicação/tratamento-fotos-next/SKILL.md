@@ -93,6 +93,7 @@ Na prática, use sempre `--origem` quando souber de onde a foto veio (`nxfotos`,
 4. **Olhar:** confira a foto tratada antes de gravar. Se o tipo saiu errado, rode de novo com `--tipo`. Se ficou forte demais, use `--forca 0.7`.
 5. **Gravar:**
    - **Sites (NX Feed):** `pedir_link_de_envio` com `tratamento="nao"` + `curl -T` e depois `definir_imagem_destacada` com `tratamento="nao"`. A foto já vai tratada, e o NX Feed não deve tratar de novo. O link de envio é de uso único: não mostre nem guarde.
+   - **Fotos dentro do texto (correção de 07/12/2026, decisão do Mário Fernando):** valem as mesmas regras da destacada. Nunca deixe no HTML a versão reduzida do CDN (`cdn.nxfotos.com.br/...@w1600.webp`): baixe o original com `link_do_original`, trate, suba no Studio com `tratamento="nao"` e troque o endereço no corpo com `editar_materia`. Foto que já está no Studio com a marca `-nxt1` ou `-nxm1` não é tratada de novo. Enquanto o NX Feed estiver em modo observação, `tratamento="auto"` apenas registra e publica a original: não conte com ele.
    - **Retrospectiva e livro:** trate primeiro e recorte depois, com as ferramentas da skill de origem.
    - **Mapas do Destinos ES:** o sufixo `-nxt1` ou `-nxm1` substitui a marca antiga `t{k}` no nome do arquivo. Fotos antigas com `t{k}` continuam valendo como tratadas.
 6. **Resumo da rodada:** registre "foto tratada (tipo e principais ajustes)" ou "foto mantida" (com o motivo, se for tratamento prévio). Se não der para tratar, por erro ou falta de memória, grave a original e registre "foto sem tratamento" em Pendências.
@@ -107,7 +108,7 @@ Na prática, use sempre `--origem` quando souber de onde a foto veio (`nxfotos`,
 ## 8. Onde esta skill entra
 
 Decisão do Mário Fernando de 25/11/2026: todas as skills que usam foto real passam por esta antes de gravar.
-- **`padrao-publicacao-next`, seção 9.3:** vale para todas as rotinas dos sites **ES Brasil** e Comunhão (noturnas, Estilo, esporte, Panorama, política, Igreja, Missões, Diversão e arte, acervo, artigos, Datafé, Fórmula 1 e as que vierem).
+- **`padrao-publicacao-next`, seção 9.3:** vale para todas as rotinas dos sites **ES Brasil** e Comunhão, na destacada e nas fotos do corpo da matéria (9.4) (noturnas, Estilo, esporte, Panorama, política, Igreja, Missões, Diversão e arte, acervo, artigos, Datafé, Fórmula 1 e as que vierem).
 - **`retrospectiva-esbrasil`, etapa 7, e `artigos-retrospectiva-2026`:** tratamento em resolução cheia, antes do recorte do kit.
 - **`atualizacao-mapas-destinos-es`, item 7:** sempre `--marca destinos`, com o sufixo no nome no lugar de `t{k}`.
 - **`artigos-acervo-esbrasil`, `artigos-acervo-comunhao` e `artigos-acervo-next`:** o retrato do articulista é tratado aqui (tipo pessoas) e entra no `padronizar_retrato.py` com `--sem-tratamento`. O recorte, a troca de fundo e o tamanho da cabeça continuam como estão.
