@@ -9,6 +9,8 @@ Pedido do Mário Fernando (06/12/2026): uma rodada por dia que, de forma bilater
 
 Decisões de 06/12/2026: valores atualizados entram direto nos portais; tabelas e blocos novos ficam em prévia até o ok do Mário; a rodada roda às 7h (America/Sao_Paulo), depois do ciclo automático do banco; arquivos muito grandes (microdados) são processados no Mac antigo e entregues direto no banco.
 
+Decisões de 08/12/2026 (Mário Fernando): o job diário `lake-site-sincronizar` (jobid 13) foi religado; a etapa de plataforma foi aprovada e aplicada (migrações 0036 a 0039); a regra antiga de que dado de prefeitura nunca é compartilhado foi substituída (seção 5); os títulos com ano real foram liberados; a primeira promoção ao lake foi autorizada e executada (11 fatos).
+
 Responder e registrar sempre em pt-BR. Marca escrita PróCidade em todo texto do portal. Nunca caixa alta.
 
 ## 0. Antes de começar
@@ -28,19 +30,20 @@ Responder e registrar sempre em pt-BR. Marca escrita PróCidade em todo texto do
   - `lake.site_mapa`: liga indicador do lake ao cartão do site (`lake_slug`, `site_slug`, `tema`, `titulo`, `unidade`, `fonte`, `modo` = `valor`, `pct_cor` ou `rank_desc`, `ano_fixo`).
   - Site: `public.cidades` (slug, ibge, ativo), `public.indicadores` (cartões; `selo`, `aprovacao`), `public.series` (`cidade`, `indicador_slug`, `periodo`, `valor`, `selo`), `public.projecoes`, `public.lake_execucoes`.
   - Visão `public.lake_para_esn`: o que volta ao ES em Números (hoje só `coletor:%` com `vai_para_esn = true`).
-- **Ciclo automático já existente (pg_cron, horários em UTC):** `lake.pedir_esn` 07:51 e `lake.processar_esn` 08:03 (fatos novos do ES em Números desde a última sincronia); `lake.pedir_espelho` 09:09 e `lake.processar_espelho` 09:26 (espelho completo, municipal e contexto); `lake.sincronizar_site` 09:41 (cartões ligados no `site_mapa`); coletores do site `sync-ibge` diário, `sync-noticias` de hora em hora, `sync-siconfi` a cada 2 meses. Em horário de Brasília o ciclo termina às 6h41; por isso esta rodada roda às 7h.
+- **Objetos criados em 08/12/2026:** `lake.site_mapa` ganhou `titulo_modelo`, `titulo_liberado`, `lake_slug_base`, `casas` e `sentido` (`lake_para_site` ou `site_para_lake`), com modos novos `pct_es` e `pct_de`; `lake.site_mapa_pendencias` guarda cada cartão não ligado com o motivo; `lake.indicadores` ganhou `fonte_oficial`; `lake.promover_site(_dry_run, _cidade)` sobe ao lake cartões e séries aprovados; `public.lake_contexto_serie(_cidade)` entrega a série de ES e Brasil dos indicadores ligados; `public.lake_para_esn` aceita origens `coletor:%`, `skill:%` e `prefeitura:%`, de indicador com `vai_para_esn` e `fonte_oficial`, e devolve `source_reference = 'procidade-lake'`.
+- **Ciclo automático já existente (pg_cron, horários em UTC):** `lake.pedir_esn` 07:51 e `lake.processar_esn` 08:03 (fatos novos do ES em Números desde a última sincronia); `lake.pedir_espelho` 09:09 e `lake.processar_espelho` 09:26 (espelho completo, municipal e contexto); `lake.sincronizar_site` 09:41 (cartões e séries ligados no `site_mapa`; job 13 ativo desde 08/12/2026); coletores do site `sync-ibge` diário, `sync-noticias` de hora em hora, `sync-siconfi` a cada 2 meses. Em horário de Brasília o ciclo termina às 6h41; por isso esta rodada roda às 7h.
 
-## 2. Etapa de plataforma (uma vez, depois só conferir)
+## 2. Etapa de plataforma (aplicada em 08/12/2026; agora só conferir)
 
-Em 06/12/2026 o ciclo rodava sem erro, mas com três travas. Na primeira rodada, conferir se continuam e, se continuarem, preparar a correção com o agente do Lovable (`plan_mode=true`, mudança de esquema só por ele, `get_diff` arquivo por arquivo) e pedir o ok do Mário antes de publicar, porque mexe em todas as cidades no ar:
+Plano em `.lovable/plan.md` do projeto PróCidade. Estado:
 
-1. **Cartões fora do mapa:** só 23 slugs estão no `site_mapa`; cada cidade tem de 53 a 94 cartões e cerca de 210 indicadores no lake. Ligar no `site_mapa` todo cartão que tenha correspondente no lake (mesma definição, unidade e fonte), em vez de gravar valor à mão no portal. Cartão com selo `prefeitura` nunca é sobrescrito (regra já existente).
-2. **Anos fixos:** linhas do `site_mapa` com `ano_fixo` (2024, 2025) envelhecem. Trocar por "último ano" e "ano anterior", com o título do cartão saindo com o ano real.
-3. **Séries dos gráficos:** `lake.sincronizar_site` não toca em `public.series`. Estender a sincronização para as séries ligadas no mapa (cidade e ES na mesma ordem, como o app lê), sem apagar ponto que tenha vindo de outra fonte.
-4. **Volta ao lake:** `public.lake_para_esn` está vazia (só aceita `coletor:%`). Incluir os fatos levantados pelas skills das cidades e pelas prefeituras aprovadas, com `vai_para_esn = true` e fonte oficial, e criar o envio ao ES em Números gravando `source_reference = 'procidade-lake'` (o `pedir_esn` já ignora essa origem, o que evita eco). Dado que só faz sentido para a cidade fica com `vai_para_esn = false` e `motivo_esn` preenchido. Demandas dos municípios nunca vão (só usuário logado).
-5. **Lista fixa no ES em Números:** a visão `lake_para_procidade` só deixava passar dados `esn` de uma lista fixa (APS, vacinação, homicídios e leitos ficaram de fora). Abrir para todo indicador municipal ativo; a correção é no projeto do ES em Números, com o Renzo ou o agente daquele workspace.
+1. **Cartões fora do mapa:** feito. O mapa foi de 277 para 294 linhas (17 cartões novos, todos conferidos contra valor e ano atuais, tolerância de 0,5%). O resto está em `lake.site_mapa_pendencias`, com motivo. Revisitar as pendências quando o lake ganhar indicador novo.
+2. **Anos fixos:** feito. As linhas usam `ano_relativo` e `titulo_modelo`; títulos com ano real foram liberados (`titulo_liberado = true`) e gravados em 08/12. Linha nova com modelo nasce com `titulo_liberado = false` e só vai ao ar depois do ok do Mário.
+3. **Séries:** a sincronização grava a série da cidade em `public.series` (origem `lake`, sem apagar ponto de outra origem). A série do ES e do Brasil é lida pela função `public.lake_contexto_serie`; nenhuma tela a usa ainda. Vinte indicadores ligados como série continuam sem série estadual no lake, o que depende do ES em Números.
+4. **Volta ao lake:** feita a parte do PróCidade (catálogo, `promover_site`, visão ampliada). Falta a migração 0040 (conferência de recebimento e agendamento), que depende do ES em Números.
+5. **ES em Números:** pendente do responsável pelo projeto. Precisa criar a visão `lake_para_procidade` (lista fixa de colunas: `codigo_ibge, indicator_slug, indicator_name, unit, source, source_url, frequency, category, ano, mes, valor, valor_texto, fonte, source_reference, is_preliminary, updated_at, id`; só municípios do ES, só publicado, sem `procidade-lake`; leitura pública, índice em `updated_at`), publicar série de ES e Brasil para os 20 indicadores sem contexto, e criar a rotina que lê `public.lake_para_esn` por `coletado_em` e grava em `fatos_municipais` com `source_reference = 'procidade-lake'` e `ativo_no_site = false` até revisão, sem sobrescrever linha de outra origem.
 
-Enquanto a etapa não estiver no ar, a rodada diária faz por SQL o que as funções ainda não fazem (seções 4 e 5) e registra isso.
+Na rodada diária, conferir só que nada regrediu: job 13 ativo, ensaio da sincronização em zero ou com mudanças esperadas, `public.lake_para_esn` sem linha estranha.
 
 ## 3. Calendário de divulgação
 
@@ -68,11 +71,15 @@ Para cada cidade de `public.cidades` (ativas e inativas em prévia):
 5. **Projeções:** dado-base novo de indicador com linha em `public.projecoes` dispara o recálculo pelo `projecoes.py` da `cidade-em-numeros-procidade`, com as mesmas regras (8 pontos, MAPE até 15%, selo Estimativa). Cartão que deixar de passar no teste sai da grade de "Para onde vai" e vira nota de tendência.
 6. **Destinos ES:** indicador com fonte Destinos ES nunca vira número na página.
 
-## 5. Volta: portais → lake
+## 5. Volta: portais → lake → ES em Números
 
-- Fato novo levantado para uma cidade (pelas skills, pelos coletores do site ou enviado pela prefeitura e aprovado pela Next) com fonte oficial e definição estadual volta ao ES em Números. Antes de mandar, conferir se o lake já não tem o mesmo indicador com outro nome (mesma fonte, mesma unidade): se tiver, ligar ao existente.
-- Vai sempre com `ativo_no_site = false` no ES em Números: quem decide exibir lá é a rotina do ES em Números.
-- Dado que só faz sentido para a cidade (curadoria editorial, recorte local sem par nos outros municípios) não volta.
+Regra de 08/12/2026 (substitui a regra de que dado de prefeitura nunca é compartilhado): dado levantado por skill de cidade ou enviado por prefeitura e aprovado pela Next pode seguir ao ES em Números, desde que o indicador esteja marcado com `vai_para_esn = true` e `fonte_oficial = true`, o valor tenha fonte oficial conferida e o período seja anual.
+
+- **Promover ao lake:** rodar `lake.promover_site(true)` e conferir o ensaio; só rodar com `false` se o Mário autorizou aquela leva. A função lê somente `public.indicadores` e `public.series` aprovados, nunca demandas de munícipes, e nunca sobrescreve fato de origem `esn` ou `espelho`. Origem gravada: `skill:{cidade}` ou `prefeitura:{cidade}`. Cidade inativa fica de fora.
+- **Marcar para envio:** antes de marcar `vai_para_esn = true` e `fonte_oficial = true`, conferir cada valor na fonte oficial. As APIs respondem da nuvem: SIDRA em `apisidra.ibge.gov.br` (ex.: tabela 6449, variável 707, ano 2021, classificação CNAE por seção) e Comex Stat por POST em `api-comexstat.mdic.gov.br/cities`. Valor que não bate não é marcado. Conferido, limpar `motivo_esn` e preencher `fonte_url`. Conferência feita em 08/12/2026: 11 fatos de 7 indicadores (`pc-exportacoes` e `pc-ocupados-*`), todos batendo.
+- **Só da cidade:** dado sem par nos outros municípios (guia Destinos ES, curadoria local) fica com `vai_para_esn = false` e `motivo_esn` preenchido. Destinos ES nunca vira número oficial.
+- **Antes de enviar:** ver se o lake já tem o mesmo indicador com outro nome (mesma fonte, mesma unidade); se tiver, ligar ao existente.
+- **Recebimento:** o ES em Números lê `public.lake_para_esn` e grava com `source_reference = 'procidade-lake'` e `ativo_no_site = false`; quem decide exibir lá é a rotina dele. Enquanto o recebimento não existir lá, marcar indicadores só deixa o dado disponível na visão.
 - Nunca mandar dado pessoal, demanda de munícipe ou valor sem fonte.
 
 ## 6. Tabelas e blocos novos (em prévia)
@@ -98,7 +105,7 @@ Toda conta (variação, média, posição) é feita no código, nunca de cabeça
 
 ## 8. Conferência
 
-- Rodar `lake.sincronizar_site()` (ou a versão estendida) e comparar antes e depois: quantos cartões e séries mudaram, por cidade.
+- Rodar `lake.sincronizar_site(true)` (ensaio) e, se houver mudança esperada, `lake.sincronizar_site(false)`; comparar antes e depois: quantos cartões e séries mudaram, por cidade.
 - Conferir de novo na fonte uma amostra de pelo menos 3 valores por cidade, e todos os que mudaram muito.
 - Abrir no ar `procidade.com/{slug}` de cada cidade ativa e ver se a página responde (200) e se os cartões alterados mostram o valor novo. Cidade inativa não é aberta no endereço público.
 - Nada de outra cidade mudou por engano.
@@ -113,6 +120,8 @@ Toda conta (variação, média, posição) é feita no código, nunca de cabeça
 ## 10. O que a rodada nunca faz
 
 - Publicar código ou layout novo sem o "pode publicar".
+- Promover fatos ao lake com `promover_site(false)` sem autorização do Mário para aquela leva, ou marcar indicador para envio sem conferir a fonte oficial.
+- Liberar `titulo_liberado` de linha nova sem o ok do Mário.
 - Ativar cidade inativa.
 - Copiar dado de uma cidade para outra ou inventar número.
 - Apagar fato do lake ou série do site: corrige com nova linha ou registra a divergência.
