@@ -96,7 +96,7 @@ Matérias de agência de fontes gerais que a equipe publicou sem Panorama, que s
 
 ## 7. Imagem
 
-Regra da skill-base. Ordem de busca do Panorama: imagem da própria agência → `buscar_imagens` recomendadas → editoriais → NX Fotos. Itens do Estadão Conteúdo costumam chegar sem imagem. Pessoa citada no título: foto dela. Tema de serviço ou clima: ilustrativa real com crédito.
+Regra da skill-base. Ordem de busca do Panorama: imagem da própria agência → `buscar_imagens` recomendadas → editoriais → NX Fotos. Itens do Estadão Conteúdo costumam chegar sem imagem. Pessoa citada no título: foto recente dela, do mesmo momento do fato e com o vínculo de hoje (cargo, clube, papel), conferido por WebSearch quando houver dúvida (9.6 da skill-base, decisão do Mário Fernando de 08/12/2026). Atleta, artista e autoridade seguem a mesma regra do esporte: nunca foto com camisa, cargo ou cenário antigo. Tema de serviço ou clima: ilustrativa real com crédito, de época atual (sem cenário que já mudou).
 
 ## 8. Publicação
 
