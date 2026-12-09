@@ -278,7 +278,7 @@ Pelo padrão (seção 8), com `prompt_do_nxfeed` (tipo seo) depois de `criar_mat
 
 ### Imagem
 
-Pelo padrão (seção 9): você escolhe e grava sozinho, olhando as fotos antes. Ordem de busca nesta rotina:
+Pelo padrão (seção 9): você escolhe e grava sozinho, olhando as fotos antes. Toda foto real, a destacada e as do corpo (inclusive as que vierem do texto antigo do site), passa pela skill `tratamento-fotos-next` antes de ir ao ar (padrao-publicacao-next 9.3 e 9.4): baixe o original, trate, suba no Studio com `tratamento="nao"` e confira. Nunca deixe no HTML a versão reduzida do CDN (`@w1600.webp`). Ordem de busca nesta rotina:
 
 1. Foto do acervo da casa da pessoa, do lugar ou do tema (`buscar_imagens` recomendadas, NX Fotos e imagem destacada de posts antigos do site que a NEIA traz em `featured_image`, quando o autor e a fonte forem da casa).
 2. História: foto histórica de acervo público com crédito (Arquivo Público do Estado, prefeitura, Iphan) ou divulgação oficial do lugar.
