@@ -7,6 +7,8 @@ description: "Matéria mensal da Comunhão sobre CNPJs de igrejas evangélicas a
 
 Roda logo depois da skill `atualizacao-cnpj-templos`, e só quando ela carregou uma base nova da Receita. Se não houve base nova, termine com "Sem fato novo nesta rodada".
 
+**Trava metodológica DataFé v2 (competência 2026-11):** antes de redigir, confirmar competência única, manifesto do lote, views reconciliadas e série comparável homologada. A base passa a incluir CNAE principal 9491000 ativo de qualquer natureza OU natureza 3220 em qualquer situação. Não comparar estoque v1 com v2 como crescimento; não chamar incorporados de aberturas nem excluídos de baixas. Para comparar janelas, recalcular com o mesmo universo observável e classificador, informar a censura (não ativos fora de 3220 não entram), competência, mês parcial e fonte. Se não houver série homologada, encerrar sem agendar/publicar e registrar bloqueio; eventual pauta de ampliação metodológica exige autorização editorial. Não usar exemplos numéricos antigos como dados atuais.
+
 **Antes de tudo, carregue a skill `padrao-publicacao-next`.** As regras comuns valem: publicação direta, pautas proibidas, matéria agendada, feed do Instagram só manual, duplicidade, fontes, direitos, texto, SEO, imagem, avisos e economia do plano. Nada em caixa alta.
 
 ## Dados (só do banco do Evangélicos em Números)

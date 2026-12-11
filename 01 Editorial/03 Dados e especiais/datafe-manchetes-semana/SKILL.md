@@ -52,7 +52,9 @@ Antes de consultar uma tabela, leia as colunas em `information_schema.columns`. 
 |---|---|---|
 | Censo 2022 (percentual, pessoas, ranking) | `religiao_censo`, `v_municipio_religiao`, `v_municipios_resumo` | Real |
 | Locais de culto (CNEFE) | `templos`, `mv_templos_municipio` | Estimativa (religião pelo nome) |
-| CNPJ de igrejas (ativos, aberturas, baixas) | `templos`, `mv_cnpj_aberturas_mes`, `mv_cnpj_baixas_mes` | Real |
+| CNPJ de igrejas (ativos, aberturas, baixas) | `templos`, `mv_cnpj_aberturas_mes`, `mv_cnpj_baixas_mes` | Real (cadastro); Estimativa (religião por nome) |
+
+Para manchetes de CNPJ, verificar competência única e método v2; não reaproveitar números da metodologia anterior como atuais nem transformar mudança de cobertura em crescimento. Aberturas/baixas requerem séries equivalentes homologadas. Se ausentes, omitir manchete comparativa e usar outra pauta.
 | Conversão × troca de gerações | `decomposicao_avanco` | Estimativa |
 | Igrejas em 2022 | `denominacoes_2022_estimativa` (sempre com faixa) | Estimativa |
 | Igrejas em 2010 | `denominacoes_2010` | Real |

@@ -61,7 +61,10 @@ c9 as (select count(*) n, string_agg(m.nome || '-' || m.uf || ' ' || dv.denomina
   from (select *, row_number() over (order by abs(p22 - p10) desc) rn from dv) dv join municipios m on m.codigo_ibge = dv.codigo),
 c10 as (select count(*) n, string_agg(t.origem || ' tabela ' || t.n || ' x visão ' || coalesce(v.n, 0), '; ') ex from (select origem, count(*) n from templos where codigo_ibge is not null group by 1) t
   left join (select origem, sum(total) n from mv_templos_municipio group by 1) v using (origem) where t.n <> coalesce(v.n, 0)),
-c11 as (select (select count(*) from templos where origem = 'cnefe') cnefe, (select max(referencia) from templos where origem = 'cnpj') base_cnpj),
+c11 as (select (select count(*) from templos where origem = 'cnefe') cnefe,
+  count(*) total_cnpj, count(distinct referencia) n_ref, count(*) filter (where referencia is null or referencia !~ '^CNPJ Receita Federal [0-9]{4}-(0[1-9]|1[0-2])$') ref_invalidas,
+  max(referencia) base_cnpj, count(*) filter (where religiao = 'evangelica' and situacao = 'ativa') ev_ativos
+  from templos where origem = 'cnpj'),
 c12 as (select count(*) n from (select rank_brasil, rank() over (order by pct_ev_2022 desc nulls last) r from v_municipio_religiao) x where rank_brasil <> r),
 c13 as (select count(*) n, max(escolhida_em) ultima from materias_home)
 select 1 ordem, 'Censo: estado = soma dos municípios (tolerância 0,01%)' checagem, case when n = 0 then 'ok' else 'erro' end status, coalesce(ex, '') detalhe from c1
@@ -76,7 +79,7 @@ union all select 9, 'Igrejas 2022: estado = soma dos municípios', case when n =
 union all select 10, 'Igreja com 10% ou mais escondida em "outras"', case when n = 0 and conhecidos <= 9 then 'ok' when n = 0 then 'alerta' else 'erro' end, n || ' casos novos ' || coalesce(ex, '') || ' · limite conhecido: ' || conhecidos || ' (linha de base 9: Casa da Bênção, Nova Vida e Comunidade Evangélica)' from c8
 union all select 11, 'Estimativa a mais de 20 pontos do Censo 2010', case when n <= 52 then 'ok' else 'alerta' end, n || ' casos (linha de base 17/11/2026: 52) ' || coalesce(ex, '') from c9
 union all select 12, 'Templos: visão em dia com a tabela', case when n = 0 then 'ok' else 'erro' end, coalesce(ex, '') from c10
-union all select 13, 'Templos: CNEFE e base do CNPJ', case when cnefe = 579798 then 'ok' else 'erro' end, 'CNEFE ' || cnefe || ' (esperado 579.798); base CNPJ: ' || base_cnpj from c11
+union all select 13, 'Templos: CNEFE e base do CNPJ', case when cnefe <> 579798 or total_cnpj = 0 or n_ref <> 1 or ref_invalidas <> 0 then 'erro' when base_cnpj = 'CNPJ Receita Federal 2026-11' and (total_cnpj <> 265195 or ev_ativos <> 162005) then 'alerta' else 'ok' end, 'CNEFE ' || cnefe || ' (esperado 579.798); base CNPJ: ' || coalesce(base_cnpj, 'sem referência') || '; referências distintas: ' || n_ref || '; inválidas: ' || ref_invalidas || '; linhas: ' || total_cnpj || '; evangélicos ativos: ' || ev_ativos from c11
 union all select 14, 'Ranking dos municípios = ordem do percentual', case when n = 0 then 'ok' else 'erro' end, n || ' municípios fora de ordem' from c12
 union all select 15, 'Matérias da home renovadas', case when n = 3 and ultima > now() - interval '26 hours' then 'ok' else 'alerta' end, n || ' matérias; última escolha ' || ultima from c13
 order by ordem;
@@ -91,6 +94,8 @@ O que cada checagem pega:
 10. Igreja escondida: igreja com 10% ou mais dos evangélicos (e 500 pessoas ou mais) em 2010 sem linha própria na estimativa. É o erro da Maranata. Limite conhecido: 9 cidades com Casa da Bênção, Nova Vida ou Comunidade Evangélica (não passam no teste de correlação; aparecem só nas barras de 2010).
 11. Estimativa a mais de 20 pontos do Censo 2010 numa igreja (cidades com mil evangélicos ou mais em 2010). Linha de base: 52 casos em 17/11/2026. Os piores costumam ser cidades pequenas com poucos templos no CNEFE.
 12–13. Templos: visão materializada em dia com a tabela; CNEFE com 579.798 endereços; base do CNPJ (a atualização mensal roda nos dias 16 e 26: se depois do dia 27 a base ainda for de dois meses antes, é alerta).
+
+CNPJ v2 (desde 2026-11): conferir manifesto de carga, competência única, referências inválidas e reconciliação de estoque e views. Para novembro, conferir 265.195 registros e 162.005 evangélicos ativos (registro de 07/12/2026), ES 5.513, Cariacica 755 e CNPJ 02834087000128 (ativa, assembleia-de-deus). Divergência deve ser explicada, não corrigida automaticamente. Confirmar texto Como Contamos, remoção das competências fixas antigas e ausência de comparação v1/v2 como crescimento. Natureza jurídica só existe no arquivo de auditoria do lote; não supor que o banco a persista. Bloquear recomendação editorial se houver erro de competência ou metodologia.
 14. Ranking dos municípios = ordem do percentual (empates são normais).
 15. Matérias da home renovadas nas últimas 26 horas (job das 6h05).
 
