@@ -393,6 +393,24 @@
     "sha": "51e5ac36e907297c0261c62437cb0b15bec8f6c76c7fbcaff54c9332eb05790f",
     "updatedAt": "2026-12-01T19:42:08.533355Z"
   },
+  "revisar-skill-editorial": {
+    "arquivos": [
+      "SKILL.md",
+      "docs/FLUXO-V5.png",
+      "docs/especificacao-nxfeed.md",
+      "references/acervo-impresso.md",
+      "references/base-mestra-atendimento.md",
+      "references/casos.md",
+      "references/divergencias.md",
+      "references/funcoes.md",
+      "references/mapa-cobertura.md",
+      "references/perfis-next.md",
+      "references/voz-editorial.md"
+    ],
+    "pasta": "01 Editorial/00 Padrão de publicação/revisar-skill-editorial",
+    "sha": "6a471868bfda2fff10a3362ff15baec3d6ed6c4a8febc2d85ef3222f0b57a934",
+    "updatedAt": "2026-12-11T15:47:16.085793Z"
+  },
   "revista-por-modelo-next": {
     "arquivos": [
       "SKILL.md"
